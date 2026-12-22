@@ -1,0 +1,582 @@
+{
+"506": [
+"Français",
+"Français",
+"Français"
+],
+"507": [
+"English",
+"English",
+"English"
+],
+"508": [
+"Português (BR)",
+"Português (BR)",
+"Português (BR)"
+],
+"509": [
+"Español",
+"Español",
+"Español"
+],
+"516": [
+"💾 NOR",
+"💾 NOR",
+"💾 NOR"
+],
+"522": [
+"⌨ Terminal",
+"⌨ Terminal",
+"⌨ Terminal"
+],
+"572": [
+"Langue / Language",
+"Langue / Language",
+"Langue / Language"
+],
+"576": [
+"OK 00000000 80801120 001D6232 FFFF0005 10000100 2013 001E 1892 15F9:24",
+"OK 00000000 80801120 001D6232 FFFF0005 10000100 2013 001E 1892 15F9:24",
+"OK 00000000 80801120 001D6232 FFFF0005 10000100 2013 001E 1892 15F9:24"
+],
+"580": [
+"<b>“AC IN DETECT Low” looping: the console does not see the 12 V mains supply.</b> This is not a silent UART. Follow 12V_MAIN up to the AC detection transistor. Case seen on EDM-033: a jumper from the 12 V of the fan connector made the log readable again.",
+"<b>“AC IN DETECT Low” em loop: o console não vê os 12 V da rede.</b> Não é um UART mudo. Siga o 12V_MAIN até o transistor de detecção da rede. Caso visto em EDM-033: um jumper a partir dos 12 V do conector do ventilador deixou o log legível de novo.",
+"<b>“AC IN DETECT Low” en bucle: la consola no ve los 12 V de red.</b> No es un UART mudo. Sigue el 12V_MAIN hasta el transistor de detección de red. Caso visto en EDM-033: un puente desde los 12 V del conector del ventilador volvió a hacer legible el registro."
+],
+"581": [
+"80810001 + 80C00136: Wi-Fi 3.3 V shorted, or broken line between the module and the southbridge",
+"80810001 + 80C00136: 3,3 V do Wi-Fi em curto ou linha cortada entre o módulo e o southbridge",
+"80810001 + 80C00136: 3,3 V del Wi-Fi en corto o línea cortada entre el módulo y el southbridge"
+],
+"582": [
+"80810001 + C002xxxx: short on 1.8V_SOC_VDDA or 0.75 V regulator (repaired cases)",
+"80810001 + C002xxxx: curto no 1.8V_SOC_VDDA ou regulador de 0,75 V (casos reparados)",
+"80810001 + C002xxxx: corto en 1.8V_SOC_VDDA o regulador de 0,75 V (casos reparados)"
+],
+"583": [
+"80810001 + C016xxxx: SSD PMIC and its fuse",
+"80810001 + C016xxxx: PMIC do SSD e seu fusível",
+"80810001 + C016xxxx: PMIC del SSD y su fusible"
+],
+"584": [
+"B0088108 / 808B00FF: XDPE controller (repaired case)",
+"B0088108 / 808B00FF: controlador XDPE (caso reparado)",
+"B0088108 / 808B00FF: controlador XDPE (caso reparado)"
+],
+"585": [
+"GPU VRM + silent APU: phase MOSFET (repaired cases)",
+"VRM da GPU + APU mudo: MOSFET de fase (casos reparados)",
+"VRM de la GPU + APU mudo: MOSFET de fase (casos reparados)"
+],
+"586": [
+"GDDR6 work had no effect in repaired cases: APU reballing",
+"Troca de GDDR6 sem efeito em casos reparados: reballing do APU",
+"GDDR6 sin efecto en casos reparados: reballing del APU"
+],
+"587": [
+"Step-by-step NOR programming preparation: two compared reads, dated backup, console identity checked, readback verification.",
+"Preparação passo a passo da gravação da NOR: duas leituras comparadas, backup datado, identidade do console verificada, verificação da releitura.",
+"Preparación paso a paso de la programación de la NOR: dos lecturas comparadas, copia de seguridad fechada, identidad de la consola comprobada, verificación de la relectura."
+],
+"588": [
+"The original file is never modified: Galaxy UART creates a copy. To write it to the chip, use “Program a NOR” at the top of the tab: two reads, dated backup, identity check, then readback verification.",
+"O arquivo original nunca é modificado: o Galaxy UART cria uma cópia. Para gravá-la no chip, use “Gravar uma NOR” no topo da aba: duas leituras, backup datado, verificação da identidade e depois verificação da releitura.",
+"El archivo original nunca se modifica: Galaxy UART crea una copia. Para escribirla en el chip, usa «Programar una NOR» arriba de la pestaña: dos lecturas, copia fechada, control de identidad y luego verificación de la relectura."
+],
+"589": [
+"Identity present in the file ({f})",
+"Identidade presente no arquivo ({f})",
+"Identidad presente en el archivo ({f})"
+],
+"590": [
+"Identity missing or unreadable in the file: a NOR is never written without an identity.",
+"Identidade ausente ou ilegível no arquivo: não se grava uma NOR sem identidade.",
+"Identidad ausente o ilegible en el archivo: nunca se escribe una NOR sin identidad."
+],
+"591": [
+"Different families ({a} / {b}): refused. A Slim needs a Slim NOR, a Pro needs a Pro NOR.",
+"Famílias diferentes ({a} / {b}): recusado. Um Slim precisa de uma NOR de Slim, um Pro de uma NOR de Pro.",
+"Familias diferentes ({a} / {b}): rechazado. Una Slim necesita una NOR de Slim, una Pro una NOR de Pro."
+],
+"592": [
+"Same identity as the chip that was read",
+"Mesma identidade que o chip lido",
+"Misma identidad que el chip leído"
+],
+"593": [
+"Identity differs from the chip that was read (donor NOR or damaged chip?): only the console label counts.",
+"Identidade diferente do chip lido (NOR doadora ou chip danificado?): só a etiqueta do console vale.",
+"Identidad distinta del chip leído (¿NOR donante o chip dañado?): solo cuenta la etiqueta de la consola."
+],
+"594": [
+"Label check still to do (last 4 characters).",
+"Falta verificar a etiqueta (4 últimos caracteres).",
+"Falta comprobar la etiqueta (4 últimos caracteres)."
+],
+"595": [
+"Console label: matches the file",
+"Etiqueta do console: corresponde ao arquivo",
+"Etiqueta de la consola: coincide con el archivo"
+],
+"596": [
+"The label does not match the file: this file carries another console's identity. Galaxy UART only prepares the console's own identity.",
+"A etiqueta não corresponde ao arquivo: este arquivo traz a identidade de outro console. O Galaxy UART só prepara a identidade do próprio console.",
+"La etiqueta no coincide con el archivo: este archivo lleva la identidad de otra consola. Galaxy UART solo prepara la identidad de la propia consola."
+],
+"597": [
+"The file is identical to the chip: nothing to write.",
+"O arquivo é idêntico ao chip: nada a gravar.",
+"El archivo es idéntico al chip: nada que escribir."
+],
+"598": [
+"{n} byte(s) to change compared with the chip, in {z} area(s)",
+"{n} byte(s) a mudar em relação ao chip, em {z} zona(s)",
+"{n} byte(s) a cambiar respecto al chip, en {z} zona(s)"
+],
+"599": [
+"bytes",
+"bytes",
+"bytes"
+],
+"600": [
+"none",
+"nenhuma",
+"ninguna"
+],
+"601": [
+"Galaxy UART does not write the chip itself: it prepares the file and checks every step. Writing is done with your programmer (CH341A + NeoProgrammer, XGecu…). Each step only opens once the previous one is good.",
+"O Galaxy UART não grava o chip sozinho: ele prepara o arquivo e verifica cada etapa. A gravação é feita com o seu programador (CH341A + NeoProgrammer, XGecu…). Cada etapa só abre se a anterior estiver boa.",
+"Galaxy UART no escribe el chip por sí mismo: prepara el archivo y comprueba cada paso. La escritura se hace con tu programador (CH341A + NeoProgrammer, XGecu…). Cada paso solo se abre si el anterior está bien."
+],
+"602": [
+"Read the chip twice",
+"Ler o chip duas vezes",
+"Leer el chip dos veces"
+],
+"603": [
+"12 V unplugged, clip at 3.3 V. In NeoProgrammer: Detect, Read, Save; then Read and Save a second time under another name.",
+"12 V desligado, garra em 3,3 V. No NeoProgrammer: Detect, Read, Save; depois Read e Save uma segunda vez com outro nome.",
+"12 V desconectado, pinza a 3,3 V. En NeoProgrammer: Detect, Read, Save; luego Read y Save una segunda vez con otro nombre."
+],
+"604": [
+"Read 1…",
+"Leitura 1…",
+"Lectura 1…"
+],
+"605": [
+"Read 2…",
+"Leitura 2…",
+"Lectura 2…"
+],
+"606": [
+"<b>Both reads are identical</b> byte for byte: the read is reliable.",
+"<b>As duas leituras são idênticas</b> byte a byte: a leitura é confiável.",
+"<b>Las dos lecturas son idénticas</b> byte a byte: la lectura es fiable."
+],
+"607": [
+"<b>The two reads differ</b> ({n} byte(s), {z} area(s)): the read is not reliable. Reseat the clip, check the 3.3 V and that the 12 V is unplugged, then read again.",
+"<b>As duas leituras são diferentes</b> ({n} byte(s), {z} zona(s)): a leitura não é confiável. Recoloque a garra, verifique os 3,3 V e se os 12 V estão desligados, depois leia de novo.",
+"<b>Las dos lecturas difieren</b> ({n} byte(s), {z} zona(s)): la lectura no es fiable. Recoloca la pinza, comprueba los 3,3 V y que los 12 V estén desconectados, y vuelve a leer."
+],
+"608": [
+"Reads identical but unusable: size is not 2 MB, or empty dump (all FF or all 00).",
+"Leituras idênticas mas inutilizáveis: tamanho diferente de 2 MB ou dump vazio (só FF ou só 00).",
+"Lecturas idénticas pero inutilizables: tamaño distinto de 2 MB o dump vacío (solo FF o solo 00)."
+],
+"609": [
+"Analyse read 1 (log, health, editor)",
+"Analisar a leitura 1 (log, saúde, editor)",
+"Analizar la lectura 1 (registro, salud, editor)"
+],
+"610": [
+"Back up the original, dated",
+"Salvar o original, com data",
+"Guardar el original, con fecha"
+],
+"611": [
+"Backup saved: {f} (CRC32 {c}). Keep it with the console's job sheet.",
+"Backup salvo: {f} (CRC32 {c}). Guarde-o com a ficha do console.",
+"Copia guardada: {f} (CRC32 {c}). Guárdala con la ficha de la consola."
+],
+"612": [
+"Save the dated backup",
+"Salvar o backup datado",
+"Guardar la copia fechada"
+],
+"613": [
+"Two identical reads first.",
+"Primeiro duas leituras idênticas.",
+"Primero dos lecturas idénticas."
+],
+"614": [
+"Prepare the file to write",
+"Preparar o arquivo a gravar",
+"Preparar el archivo a escribir"
+],
+"615": [
+"Only the console's own identity: its own original dump, or that identity restored onto a donor NOR with the editor below.",
+"Somente a identidade do próprio console: o seu próprio dump original, ou essa identidade restaurada numa NOR doadora com o editor abaixo.",
+"Solo la identidad de la propia consola: su propio dump original, o esa identidad restaurada en una NOR donante con el editor de abajo."
+],
+"616": [
+"Use the copy prepared in the editor",
+"Usar a cópia preparada no editor",
+"Usar la copia preparada en el editor"
+],
+"617": [
+"Choose a .bin file…",
+"Escolher um arquivo .bin…",
+"Elegir un archivo .bin…"
+],
+"618": [
+"Last 4 characters of the serial number on the console label (or the motherboard label)",
+"4 últimos caracteres do número de série na etiqueta do console (ou da placa-mãe)",
+"4 últimos caracteres del número de serie en la etiqueta de la consola (o de la placa base)"
+],
+"619": [
+"Changed areas",
+"Zonas alteradas",
+"Zonas cambiadas"
+],
+"620": [
+"The dated backup first.",
+"Primeiro o backup datado.",
+"Primero la copia fechada."
+],
+"621": [
+"Confirm and write with the programmer",
+"Confirmar e gravar com o programador",
+"Confirmar y escribir con el programador"
+],
+"622": [
+"Confirm and save the file to write",
+"Confirmar e salvar o arquivo a gravar",
+"Confirmar y guardar el archivo a escribir"
+],
+"623": [
+"File to write: {f} · CRC32 {c}.",
+"Arquivo a gravar: {f} · CRC32 {c}.",
+"Archivo a escribir: {f} · CRC32 {c}."
+],
+"624": [
+"NeoProgrammer: Detect, then open this file (Open).",
+"NeoProgrammer: Detect, depois abra este arquivo (Open).",
+"NeoProgrammer: Detect, luego abre este archivo (Open)."
+],
+"625": [
+"Erase, then Write.",
+"Erase, depois Write.",
+"Erase, luego Write."
+],
+"626": [
+"Verify in NeoProgrammer, then Read and Save: the readback is checked in step 5.",
+"Verify no NeoProgrammer, depois Read e Save: a releitura é verificada na etapa 5.",
+"Verify en NeoProgrammer, luego Read y Save: la relectura se comprueba en el paso 5."
+],
+"627": [
+"First a file to write without any ❌.",
+"Primeiro um arquivo a gravar sem nenhum ❌.",
+"Primero un archivo a escribir sin ningún ❌."
+],
+"628": [
+"Verify the readback",
+"Verificar a releitura",
+"Verificar la relectura"
+],
+"629": [
+"Readback after writing…",
+"Releitura após a gravação…",
+"Relectura tras la escritura…"
+],
+"630": [
+"<b>Verification passed</b>: the chip holds exactly the written file, byte for byte (CRC32 {c}). Plug the 12 V back in and read the UART log again.",
+"<b>Verificação aprovada</b>: o chip contém exatamente o arquivo gravado, byte a byte (CRC32 {c}). Religue os 12 V e leia de novo o log UART.",
+"<b>Verificación correcta</b>: el chip contiene exactamente el archivo escrito, byte a byte (CRC32 {c}). Vuelve a conectar los 12 V y lee de nuevo el registro UART."
+],
+"631": [
+"<b>Verification failed</b>: {n} byte(s) differ in {z} area(s). Do not reassemble the console: erase and write again, or put the original backup back.",
+"<b>Verificação falhou</b>: {n} byte(s) diferente(s) em {z} zona(s). Não remonte o console: apague e grave de novo, ou recoloque o backup original.",
+"<b>Verificación fallida</b>: {n} byte(s) distinto(s) en {z} zona(s). No vuelvas a montar la consola: borra y escribe de nuevo, o vuelve a poner la copia original."
+],
+"632": [
+"The file to write first.",
+"Primeiro o arquivo a gravar.",
+"Primero el archivo a escribir."
+],
+"633": [
+"Save the report",
+"Salvar o relatório",
+"Guardar el informe"
+],
+"634": [
+"Start again",
+"Recomeçar",
+"Empezar de nuevo"
+],
+"635": [
+"Read 1: {f}, CRC32 {c}",
+"Leitura 1: {f}, CRC32 {c}",
+"Lectura 1: {f}, CRC32 {c}"
+],
+"636": [
+"Read 2: {f}, CRC32 {c}",
+"Leitura 2: {f}, CRC32 {c}",
+"Lectura 2: {f}, CRC32 {c}"
+],
+"637": [
+"Reads differ: {n} byte(s)",
+"Leituras diferentes: {n} byte(s)",
+"Lecturas distintas: {n} byte(s)"
+],
+"638": [
+"Reads identical",
+"Leituras idênticas",
+"Lecturas idénticas"
+],
+"639": [
+"Dated backup: {f}",
+"Backup datado: {f}",
+"Copia fechada: {f}"
+],
+"640": [
+"Proposed file to write: {f}, CRC32 {c}",
+"Arquivo a gravar proposto: {f}, CRC32 {c}",
+"Archivo a escribir propuesto: {f}, CRC32 {c}"
+],
+"641": [
+"Write this NOR?",
+"Gravar esta NOR?",
+"¿Escribir esta NOR?"
+],
+"642": [
+"Before writing, check:",
+"Antes de gravar, verifique:",
+"Antes de escribir, comprueba:"
+],
+"643": [
+"the console's 12 V is unplugged;",
+"os 12 V do console estão desligados;",
+"los 12 V de la consola están desconectados;"
+],
+"644": [
+"the programmer is set to 3.3 V;",
+"o programador está em 3,3 V;",
+"el programador está a 3,3 V;"
+],
+"645": [
+"the dated backup of the original is stored safely;",
+"o backup datado do original está guardado em local seguro;",
+"la copia fechada del original está guardada en lugar seguro;"
+],
+"646": [
+"the file carries this console's identity (label checked).",
+"o arquivo traz a identidade deste console (etiqueta verificada).",
+"el archivo lleva la identidad de esta consola (etiqueta comprobada)."
+],
+"647": [
+"Confirm",
+"Confirmar",
+"Confirmar"
+],
+"648": [
+"Writing confirmed, file: {f}, CRC32 {c}",
+"Gravação confirmada, arquivo: {f}, CRC32 {c}",
+"Escritura confirmada, archivo: {f}, CRC32 {c}"
+],
+"649": [
+"Readback: {n} byte(s) differ",
+"Releitura: {n} byte(s) diferente(s)",
+"Relectura: {n} byte(s) distinto(s)"
+],
+"650": [
+"Readback identical to the written file",
+"Releitura idêntica ao arquivo gravado",
+"Relectura idéntica al archivo escrito"
+],
+"651": [
+"NOR programming",
+"Gravação de NOR",
+"Programación de NOR"
+],
+"652": [
+"Close to EDM-030 / 033. Little public information.",
+"Próxima das EDM-030 / 033. Pouca informação pública.",
+"Cercana a EDM-030 / 033. Poca información pública."
+],
+"653": [
+"F7004 replaces F7502 for storage. F7005 feeds the M.2, not the fan: the fan's 12 V comes straight from the power supply (fan without 12 V on a corroded board: wire from 12V_MAIN). Depending on the series, TLV62090 or TPS62821: reference measurements differ.",
+"F7004 substitui F7502 para o armazenamento. F7005 alimenta o M.2, não o ventilador: os 12 V do ventilador vêm direto da fonte (ventilador sem 12 V em placa oxidada: fio a partir do 12V_MAIN). Conforme a série, TLV62090 ou TPS62821: as medidas de referência mudam.",
+"F7004 sustituye a F7502 para el almacenamiento. F7005 alimenta el M.2, no el ventilador: los 12 V del ventilador vienen directos de la fuente (ventilador sin 12 V en placa oxidada: cable desde el 12V_MAIN). Según la serie, TLV62090 o TPS62821: las medidas de referencia cambian."
+],
+"654": [
+"Close to EDM-040. W25Q16JV 3.3 V NOR near the southbridge. Resistor near HDMI encoder pin 31: 100 kΩ 0402 (unconfirmed).",
+"Próxima da EDM-040. NOR W25Q16JV 3,3 V perto do southbridge. Resistor perto do pino 31 do encoder HDMI: 100 kΩ 0402 (a confirmar).",
+"Cercana a EDM-040. NOR W25Q16JV 3,3 V cerca del southbridge. Resistencia cerca del pin 31 del codificador HDMI: 100 kΩ 0402 (por confirmar)."
+],
+"655": [
+"RTD2175P. Close to EDM-040. Standby 5 V: TPS53219A, EN taken from a divider on the 12 V (≈ 50 kΩ to ground and ≈ 2.8 V in standby on a healthy board; EN at a few ohms: remove the TPS53219A before blaming its neighbours; probable, one case). No picture and no code: TPS2553 pin 6 at 0 V in standby, then a leaking RTD2175P; healthy port values: pin 13 at 2.9 V, pins 15, 16, 18 at 0 V in standby and 5 V when on.",
+"RTD2175P. Próxima da EDM-040. 5 V de standby: TPS53219A, EN vindo de um divisor no 12 V (≈ 50 kΩ ao terra e ≈ 2,8 V em standby numa placa boa; EN a poucos ohms: retire o TPS53219A antes de culpar os vizinhos; provável, um caso). Sem imagem e sem código: TPS2553 pino 6 a 0 V em standby, depois fuga do RTD2175P; valores bons da porta: pino 13 a 2,9 V, pinos 15, 16, 18 a 0 V em standby e 5 V ligado.",
+"RTD2175P. Cercana a EDM-040. 5 V de reposo: TPS53219A, EN tomado de un divisor sobre los 12 V (≈ 50 kΩ a masa y ≈ 2,8 V en reposo en una placa sana; EN a pocos ohmios: retira el TPS53219A antes de culpar a los vecinos; probable, un caso). Sin imagen y sin código: TPS2553 pin 6 a 0 V en reposo, luego fuga del RTD2175P; valores sanos del puerto: pin 13 a 2,9 V, pines 15, 16, 18 a 0 V en reposo y 5 V encendida."
+],
+"656": [
+"Close to EDM-050. 80050000 with 1 s BLOD: 5V_MAIN pulled to ground by VRM MOSFETs (repaired case). Only one MOSFET on the CPU side and four on the GPU side according to one repairer (unconfirmed).",
+"Próxima da EDM-050. 80050000 em BLOD 1 s: 5V_MAIN puxado ao terra por MOSFET do VRM (caso reparado). Só um MOSFET do lado da CPU e quatro do lado da GPU segundo um técnico (a confirmar).",
+"Cercana a EDM-050. 80050000 en BLOD 1 s: 5V_MAIN tirado a masa por MOSFET del VRM (caso reparado). Solo un MOSFET del lado de la CPU y cuatro del lado de la GPU según un reparador (por confirmar)."
+],
+"657": [
+"≈ 270 mA for 20 s then 2 mA",
+"≈ 270 mA por 20 s e depois 2 mA",
+"≈ 270 mA durante 20 s y luego 2 mA"
+],
+"658": [
+"“AC IN DETECT Low” looping on the UART",
+"“AC IN DETECT Low” em loop no UART",
+"“AC IN DETECT Low” en bucle en el UART"
+],
+"659": [
+"Fan stopped, the console overheats",
+"Ventilador parado, o console esquenta",
+"Ventilador parado, la consola se calienta"
+],
+"660": [
+"Shuts down a few minutes after a game starts",
+"Desliga alguns minutos depois de iniciar um jogo",
+"Se apaga unos minutos después de iniciar un juego"
+],
+"661": [
+"1.8V_SOC_VDDA (APU, GDDR6, XDPE): inject about 1.5 V / 1 A and look for the small capacitor that heats up.",
+"1.8V_SOC_VDDA (APU, GDDR6, XDPE): injetar cerca de 1,5 V / 1 A e procurar o pequeno capacitor que esquenta.",
+"1.8V_SOC_VDDA (APU, GDDR6, XDPE): inyectar unos 1,5 V / 1 A y buscar el pequeño condensador que se calienta."
+],
+"662": [
+"0.75 V regulators on the back of the APU: MM3504A00RRE (“504X”) and RT9048A (“RJ=”).",
+"Reguladores de 0,75 V atrás do APU: MM3504A00RRE (“504X”) e RT9048A (“RJ=”).",
+"Reguladores de 0,75 V detrás del APU: MM3504A00RRE («504X») y RT9048A («RJ=»)."
+],
+"663": [
+"“AC IN DETECT Low” looping: the 12 V does not reach the AC detection transistor.",
+"“AC IN DETECT Low” em loop: os 12 V não chegam ao transistor de detecção da rede.",
+"“AC IN DETECT Low” en bucle: los 12 V no llegan al transistor de detección de red."
+],
+"664": [
+"Storage fuse {F7502,F7004,F7001} (without F7502 the board gives 80810001 + C0160203 + C0160303).",
+"Fusível do armazenamento {F7502,F7004,F7001} (sem F7502 a placa dá 80810001 + C0160203 + C0160303).",
+"Fusible del almacenamiento {F7502,F7004,F7001} (sin F7502 la placa da 80810001 + C0160203 + C0160303)."
+],
+"665": [
+"Chips replaced with no effect, ZQ (120 Ω) and VPP good: APU reballing.",
+"Chips trocados sem efeito, ZQ (120 Ω) e VPP bons: reballing do APU.",
+"Chips cambiados sin efecto, ZQ (120 Ω) y VPP correctos: reballing del APU."
+],
+"666": [
+"Short on 5V_MAIN or 12 V: lift one inductor leg to isolate, then remove the MOSFETs one by one.",
+"Curto no 5V_MAIN ou 12 V: levantar uma perna do indutor para isolar, depois retirar os MOSFET um por um.",
+"Corto en 5V_MAIN o 12 V: levantar una pata de la bobina para aislar, luego retirar los MOSFET uno a uno."
+],
+"667": [
+"Replacement XDPE: check for solder bridges before fitting it.",
+"XDPE de reposição: verificar se não há pontes de solda antes de instalar.",
+"XDPE de repuesto: comprobar que no tenga puentes de soldadura antes de montarlo."
+],
+"668": [
+"Fan and its connector (12 V on pin 1).",
+"Ventilador e seu conector (12 V no pino 1).",
+"Ventilador y su conector (12 V en el pin 1)."
+],
+"669": [
+"No picture and no code: TPS2553 (pin 6 at 0 V in standby), then a leaking encoder.",
+"Sem imagem e sem código: TPS2553 (pino 6 a 0 V em standby), depois fuga do encoder.",
+"Sin imagen y sin código: TPS2553 (pin 6 a 0 V en reposo), luego fuga del codificador."
+],
+"670": [
+"Rails good and new module useless: continuity of the module ↔ southbridge lines (corrosion, vias).",
+"Trilhas de alimentação boas e módulo novo sem efeito: continuidade das linhas módulo ↔ southbridge (corrosão, vias).",
+"Raíles correctos y módulo nuevo sin efecto: continuidad de las líneas módulo ↔ southbridge (corrosión, vías)."
+],
+"671": [
+"Pads under the module, and the right module part number for the board.",
+"Pads sob o módulo, e a referência certa de módulo para a placa.",
+"Pads bajo el módulo, y la referencia de módulo correcta para la placa."
+],
+"672": [
+"Standby then power-on method: clear, replug without switching on and read (standby codes), then switch on and read again.",
+"Método standby e depois ligar: apagar, religar sem ligar e ler (códigos de standby), depois ligar e ler de novo.",
+"Método reposo y luego encendido: borrar, reconectar sin encender y leer (códigos de reposo), luego encender y volver a leer."
+],
+"673": [
+"Chip replaced with no effect and ZQ resistors good (120 Ω): APU reballing.",
+"Chip trocado sem efeito e resistores ZQ bons (120 Ω): reballing do APU.",
+"Chip cambiado sin efecto y resistencias ZQ correctas (120 Ω): reballing del APU."
+],
+"674": [
+"Unconfirmed: linked by public lists to the GPU-side XDPE.",
+"A confirmar: ligado por listas públicas ao XDPE do lado da GPU.",
+"Por confirmar: relacionado por listas públicas con el XDPE del lado de la GPU."
+],
+"675": [
+"Compare the heat of the 6 phase MOSFETs.",
+"Comparar o aquecimento dos 6 MOSFET de fase.",
+"Comparar el calentamiento de los 6 MOSFET de fase."
+],
+"676": [
+"Internal error (rare) — attributed to the XDPE, 6-phase GPU VRM",
+"Erro interno (raro) — atribuído ao XDPE, VRM de 6 fases da GPU",
+"Error interno (raro) — atribuido al XDPE, VRM de 6 fases de la GPU"
+],
+"677": [
+"Unconfirmed: read the neighbouring codes.",
+"A confirmar: ler os códigos vizinhos.",
+"Por confirmar: leer los códigos vecinos."
+],
+"678": [
+"APU supply, GDDR6, SSD controller.",
+"Alimentação do APU, GDDR6, controlador SSD.",
+"Alimentación del APU, GDDR6, controlador SSD."
+],
+"679": [
+"Power group 2 or SoC sync (8083 family)",
+"Grupo de alimentação 2 ou sincronização do SoC (família 8083)",
+"Grupo de alimentación 2 o sincronización del SoC (familia 8083)"
+],
+"680": [
+"Unconfirmed.",
+"A confirmar.",
+"Por confirmar."
+],
+"681": [
+"Read the neighbouring E1 / E2 codes.",
+"Ler os códigos E1 / E2 vizinhos.",
+"Leer los códigos E1 / E2 vecinos."
+],
+"682": [
+"Internal error (rare) — attributed to the core rail / VRM",
+"Erro interno (raro) — atribuído ao rail do núcleo / VRM",
+"Error interno (raro) — atribuido al raíl del núcleo / VRM"
+],
+"683": [
+"“AC IN DETECT Low” looping (12 V not detected)",
+"“AC IN DETECT Low” em loop (12 V não detectado)",
+"“AC IN DETECT Low” en bucle (12 V no detectado)"
+],
+"684": [
+"Galaxy UART does not write the chip itself: it prepares the NOR and checks the readback; writing is done with your programmer, after two reads and a dated backup.",
+"O Galaxy UART não grava o chip sozinho: ele prepara a NOR e verifica a releitura; a gravação é feita com o seu programador, após duas leituras e um backup datado.",
+"Galaxy UART no escribe el chip por sí mismo: prepara la NOR y comprueba la relectura; la escritura se hace con tu programador, tras dos lecturas y una copia fechada."
+],
+"685": [
+"NOR: error log, health check, repair, programming",
+"NOR: log de erros, verificação de saúde, reparo, gravação",
+"NOR: registro de errores, control de salud, reparación, programación"
+],
+"686": [
+"Open the 2 MB dump (.bin) read with the programmer: southbridge error log (even when the UART is silent), console identity, health check, safe repair of a donor NOR, then preparation and verification of the write. The original file is never modified and never leaves this PC.",
+"Abra o dump de 2 MB (.bin) lido no programador: log de erros do southbridge (mesmo com o UART mudo), identidade do console, verificação de saúde, reparo seguro de uma NOR doadora, depois preparação e verificação da gravação. O arquivo original nunca é modificado e não sai deste PC.",
+"Abre el dump de 2 MB (.bin) leído con el programador: registro de errores del southbridge (incluso con el UART mudo), identidad de la consola, control de salud, reparación segura de una NOR donante, y luego preparación y verificación de la escritura. El archivo original nunca se modifica ni sale de este PC."
+],
+"687": [
+"🔧 Program a NOR: two reads, dated backup, file to write, verification",
+"🔧 Gravar uma NOR: duas leituras, backup datado, arquivo a gravar, verificação",
+"🔧 Programar una NOR: dos lecturas, copia fechada, archivo a escribir, verificación"
+]
+}

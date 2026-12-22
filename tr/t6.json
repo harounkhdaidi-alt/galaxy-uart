@@ -1,0 +1,72 @@
+{
+"688": [
+"New console",
+"Novo console",
+"Nueva consola"
+],
+"689": [
+"Clears the form and the results. Past readings stay in the Workshop.",
+"Limpa a ficha e os resultados. As leituras já feitas ficam na Oficina.",
+"Vacía la ficha y los resultados. Las lecturas ya hechas quedan en el Taller."
+],
+"690": [
+"Same console or a new one?",
+"Mesmo console ou um novo?",
+"¿La misma consola o una nueva?"
+],
+"691": [
+"This form is already linked to a saved reading ({b}). “Correct the form” edits that reading. “New console” leaves it as it is and starts an empty form.",
+"Esta ficha já está ligada a uma leitura salva ({b}). “Corrigir a ficha” altera essa leitura. “Novo console” a mantém como está e começa uma ficha vazia.",
+"Esta ficha ya está vinculada a una lectura guardada ({b}). «Corregir la ficha» modifica esa lectura. «Nueva consola» la deja como está y empieza una ficha vacía."
+],
+"692": [
+"Correct the form",
+"Corrigir a ficha",
+"Corregir la ficha"
+],
+"693": [
+"Reading not saved",
+"Leitura não salva",
+"Lectura no guardada"
+],
+"694": [
+"The browser storage is full or blocked. Export the Workshop, delete old readings, then read the log again. Do not clear the console log before that.",
+"A memória do navegador está cheia ou bloqueada. Exporte a Oficina, apague leituras antigas e leia o log de novo. Não apague o log do console antes disso.",
+"La memoria del navegador está llena o bloqueada. Exporta el Taller, borra lecturas antiguas y vuelve a leer el registro. No borres el registro de la consola antes."
+],
+"695": [
+"<b>Incomplete reading:</b> the console stopped answering after {n} record(s). Read the log again before clearing it.",
+"<b>Leitura incompleta:</b> o console parou de responder após {n} registro(s). Leia o log de novo antes de apagá-lo.",
+"<b>Lectura incompleta:</b> la consola dejó de responder tras {n} registro(s). Vuelve a leer el registro antes de borrarlo."
+],
+"696": [
+"<b>Noisy reading:</b> {n} line(s) received with a wrong checksum, some codes may be missing. Redo the ground and shorten the wires, then read again before clearing.",
+"<b>Leitura com ruído:</b> {n} linha(s) recebida(s) com checksum errado, podem faltar códigos. Refaça o terra e encurte os fios, depois leia de novo antes de apagar.",
+"<b>Lectura con ruido:</b> {n} línea(s) recibida(s) con checksum incorrecto, pueden faltar códigos. Rehaz la masa y acorta los cables, y vuelve a leer antes de borrar."
+],
+"697": [
+"The console is not answering yet: wait for “Press the console's button now” before pressing it.",
+"O console ainda não responde: espere o aviso “Aperte agora o botão do console” antes de apertar.",
+"La consola aún no responde: espera el aviso «Pulsa ahora el botón de la consola» antes de pulsarlo."
+],
+"698": [
+"reading",
+"leitura",
+"lectura"
+],
+"699": [
+"test",
+"teste",
+"prueba"
+],
+"700": [
+"live",
+"ao vivo",
+"en directo"
+],
+"701": [
+"pasted",
+"colado",
+"pegado"
+]
+}
