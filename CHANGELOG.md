@@ -1,0 +1,51 @@
+# Changelog
+
+## 4.2 — first public release on GitHub
+
+- The community repository is set by default, so *Share with the community* and the code database update work without any setting. The app downloads the public code list at start-up; it never uploads anything by itself.
+- Simulator: in *Live* mode, pressing “I'm pressing the button” now triggers the simulated fault. Nothing changes with a real console.
+- Decoding, database (146 codes) and the NOR tab are the same as in 4.1.1.
+- New French documentation pack (PDF) in the release: PS5 diagnostic guide, UART code list, workshop sheet.
+
+## 4.1.1 — 2026-12-15
+
+Reliability release. Decoding, database (146 codes) and the NOR editor / programming guide are unchanged.
+
+- **The console log is never cleared after an incomplete read.** *Clear the log* and *Guided test* now refuse to clear when the console stopped answering, when lines arrived with a wrong checksum, or when the browser storage is full. A lost or garbled answer is asked again (3 tries), then reported (“Incomplete reading”, “Noisy reading”). In 4.1 the remaining codes were lost.
+- **No more frozen buttons** when the adapter is unplugged or *Disconnect* is pressed during a read or a wiring test.
+- **Live mode:** when the console is silent at the start, old codes are no longer announced as new; the app waits for a complete first read before saying “press the button”.
+- **One console, one record:** new *New console* button; replacing a board, symptom, bench value or client of a saved reading asks “same console or a new one?”. A second NOR dump starts an empty form. Old results are removed on connection and after a failed read. Client and notes typed after a reading are saved.
+- **Guided test:** the NEW tag compares with the log read just before the test.
+- **Security:** a crafted Workshop file can no longer run code when imported.
+- A downloaded database older than the built-in one is ignored.
+- App version shown in the header, narrow-screen layout, reading types translated in the Workshop.
+
+## 4.1 — 2026-12-15
+
+- **NOR programming, prepared step by step** (NOR tab → *Program a NOR*). Galaxy UART still does not drive the chip itself: it guides and checks the job done with a programmer (CH341A + NeoProgrammer, XGecu…), in a fixed order where no step can be skipped:
+  1. two reads of the chip, compared byte by byte (any difference blocks the next steps);
+  2. dated backup of the original (`NOR-origine-<family>-<date>.bin`, CRC32 shown);
+  3. file to write (the editor's prepared copy or a .bin): size, health check, identity present, same family as the chip (Fat / Slim / Pro mix refused), and a **console label check** (last 4 characters of the serial on the console or motherboard label must match the file). Only the console's own identity can be written: its own original dump, or that identity restored onto a donor NOR;
+  4. explicit confirmation (12 V unplugged, 3.3 V programmer, backup stored), then the file to write is saved with its CRC32 and NeoProgrammer steps;
+  5. readback after writing compared byte by byte with the written file; a text report of the whole job can be saved (no serial number in it).
+- **Database: 146 exact codes (+13)** from the 11 and 15 December watch reports, each with its reliability: 80060004 (confirmed), 80D004FD, 80D0FFFD (probable), 80050003, 80060080, 80830061, 80871060, 80830018, 80830019, 808300F1, 80097CE4, 80801002, C0028000 (unconfirmed).
+- **Corrections and new repair cases:** B0088108 is now the XDPE (VRM controller) bus error, not a generic Sonics bus error; 80810001 (1.8V_SOC_VDDA, 0.75 V regulators MM3504A00RRE / RT9048A, southbridge case), C0020303, 80C00136 (broken line module ↔ southbridge), 80050000, 80801F12, 80800022, 80870003, 808B00FF, 8081001A, 80000009, C0160203, E000000x.
+- **Families:** new 8083xxxx (power group 2 / SoC sync), E2xxxxxx and E3xxxxxx (unconfirmed); 80D0xxxx widened so 80D0FFFD is recognised; GDDR6 808015xx adds APU reballing; C0xxxxxx no longer shows an impossible attempt number (C0028000 used to read “attempt 128”).
+- **Cross diagnostic assistant:** the 80810001 + 80C00136 rule now says “Wi-Fi 3.3 V shorted **or broken line between the module and the southbridge**” (repaired case); new rules from repaired cases (80810001 + C002xxxx → 1.8V_SOC_VDDA / 0.75 V regulator, 80810001 + C016xxxx → SSD PMIC fuse, B0088108 / 808B00FF → XDPE, GPU VRM + silent APU → phase MOSFET, GDDR6 calibration → APU reballing); new symptoms (“AC IN DETECT Low” looping, fan stopped, shutdown minutes into a game) and bench reading (270 mA for 20 s then 2 mA); more check steps (power, VRM, memory, HDMI, Wi-Fi, SSD); boards EDM-032 and EDM-051 added, notes for EDM-040, 041, 044.
+- **“AC IN DETECT Low” recognised** on the UART: the app says the console does not see the 12 V mains instead of “silent UART”, and the wiring test reports it. New simulator case (ten in total).
+- Translations: all new texts in English, Português (Brasil) and Español. `tr/extract.js` now only appends new texts, so existing translation numbers never move.
+
+## 4.0 — 2026-12-10 (first public version)
+
+- Four languages: Français, English, Português (Brasil), Español (auto-detected, switchable).
+- NOR tab: error log from a 2 MB dump, console identity, health check (header, firmware containers, identity checksums, Wi-Fi MAC block, edition flag), safe identity restore from the original dump onto a donor NOR, Disc / Digital edition for original PS5, byte-range diff before saving a copy.
+- Community: anonymous *Share with the community* report with a pre-filled GitHub issue; optional database update from the repository.
+- GDDR6 families 808015xx (calibration) and 808016xx (hardware fault) decoded per chip.
+
+## 3.0
+
+- Live mode (black box), cross diagnostic assistant, incidents, workshop memory, wiring test, serial break, NOR error log, power-sequence steps, shareable image, nine-fault simulator.
+
+## 2.0
+
+- Direct UART connection (Web Serial), guided test, history, notes per code.

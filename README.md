@@ -1,0 +1,151 @@
+<p align="right"><b>English</b> | <a href="README.fr.md">Français</a></p>
+
+# GALAXY UART PRO — FREE DIAGNOSTICS | PS5
+
+## GALAXY ACADEMY 🇫🇷
+
+<p align="center">
+  <img src="docs/screenshots/summary.png" alt="Galaxy UART Pro: probable cause of the fault and suspect areas of the board" width="100%">
+</p>
+
+<p align="center">
+  <b><a href="../../releases/latest">⬇️ Download</a></b>
+  &nbsp;|&nbsp;
+  <b><a href="https://harounkhdaidi-alt.github.io/galaxy-uart/">🌐 Online version</a></b>
+</p>
+
+---
+
+## ✅ VERSION 4.2, FREE AND OPEN SOURCE
+
+**Galaxy UART Pro** reads the PS5 error log over UART and helps you decide where to look on the board.
+
+* PS5 Fat (EDM-01x, 02x, 03x), Slim (EDM-04x, 05x) and Pro (VSM-010)
+* English, French, Brazilian Portuguese and Spanish
+* No account, no licence key. The tool never uploads anything by itself: it only downloads the latest code list
+
+---
+
+## 🎯 WHY THIS TOOL
+
+A faulty PS5 keeps error codes in its southbridge. You need to read them, understand them, then know what to check first. Galaxy UART Pro handles all three steps, for repairers all over the world.
+
+> **Every fault you share helps the next repairer.**
+
+---
+
+## 🔧 WHAT IT DOES
+
+* **UART reader**: works with a 3.3 V USB-serial adapter (CH340, CP2102, FT232), reads the whole log and checks every line.
+* **Live**: press the power button and each code shows up the moment the board writes it.
+* **Full decoding**: 146 exact codes, plus code families (GDDR6, SSD PMIC, C0… access errors), with the boot stage reached and the temperatures.
+* **Diagnostic assistant**: combines the codes, the symptom, the bench current and the board revision. It ranks the suspect areas and gives the checks in order.
+* **Incidents**: separates the cause of the fault from the codes that are only consequences.
+* **NOR**: reads the log from a 2 MB dump, checks the health of the dump and guides programming step by step.
+* **Workshop memory**: remembers what actually fixed the board.
+* **Wiring test**: tells you if TX and RX are swapped or if the ground is bad.
+* **Simulator**: typical faults to practise without a console.
+
+---
+
+## 📸 THE TOOL IN PICTURES
+
+<p align="center">
+  <img src="docs/screenshots/live.png" alt="Live mode: a memory code appears two seconds after the button press" width="90%">
+</p>
+
+<p align="center"><i>Live: here, the code lands two seconds after the button press.</i></p>
+
+<p align="center">
+  <img src="docs/screenshots/assistant.png" alt="Assistant: suspect areas ranked by percentage with the list of checks" width="90%">
+</p>
+
+<p align="center"><i>Assistant: suspect areas ranked, and where to start.</i></p>
+
+---
+
+## 🚀 GETTING STARTED
+
+* **Windows**: download `GalaxyUART-4.2-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
+* **Mac and Linux**: download `index.html` and open it in Chrome or Edge.
+* **Documentation (in French)**: `Pack-PS5-Galaxy-Academy-FR.zip` in [Releases](../../releases/latest), with the diagnostic guide, the code list and a printable workshop sheet.
+* **Nothing to install**: open the [online version](https://harounkhdaidi-alt.github.io/galaxy-uart/) in Chrome or Edge, on a computer.
+
+---
+
+## 🔌 WIRING
+
+* Adapter set to **3.3 V**, never 5 V.
+* PS5 TX → adapter RX.
+* PS5 RX → adapter TX.
+* Ground → GND. **Never connect VCC.**
+* Power the board with 12 V **without pressing the button**, wait for `UART CMD READY`, then click *Read the log*.
+
+Pad locations change between revisions: check them on the boardview of your board.
+
+---
+
+## ⚠️ IMPORTANT
+
+This tool is made for repairers with microsoldering and electronic diagnostics skills. Wrong wiring can damage the console.
+
+* **NOR**: read the chip twice, keep the original, write, then verify the readback. Start with a console of your own.
+* The tool is not meant to unlock a console, bypass Sony's protections or copy one console's identity onto another.
+* Independent project, not affiliated with Sony. PlayStation and PS5 are trademarks of Sony Interactive Entertainment.
+
+---
+
+## 🧪 CHECKS AND WORKSHOP FEEDBACK
+
+48 automated checks passed on the 4.1.1 base, using the simulator and a fake PS5 on a serial port.
+
+**Got an EDM-010, 020, 033 or another board?** Read it with the tool and send your result in an [issue](../../issues): board revision, codes read, fault found. Feedback will be added here.
+
+---
+
+## 📷 NEXT VERSION: OUR OWN BOARD PHOTOS
+
+**If you like the tool**, the next version will add our own high-resolution photos of PS5 motherboards (EDM-010, 020, 033 and more). When a code points to an area, the tool will show you where it is on your board.
+
+**Want it?** ⭐ Star the repository and tell us which board you want first in an [issue](../../issues).
+
+---
+
+## 🤝 CONTRIBUTING
+
+* **An unknown code or a successful repair**: use the *Share with the community* button in the tool. The text is anonymous, with no customer name and no serial number.
+* **A fix or a translation**: open an [issue](../../issues) or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## ❤️ SUPPORT THE PROJECT
+
+Galaxy UART Pro is free. If it helped you save a board, you can support what comes next with a donation of any amount.
+
+<p align="center">
+  <b><a href="https://paypal.me/harounKHDAIDI">💳 Donate with PayPal</a></b>
+</p>
+
+A ⭐, a share or a fault report helps too.
+
+---
+
+## 👨‍🔧 WHO IS BEHIND IT
+
+**Galaxyphone / Galaxy Academy**, a microsoldering workshop in La Ferté-Saint-Aubin, France.
+
+Decoding relies on the public work of the community: psdevwiki, repair.wiki, GBAtemp, Badcaps, TronicsFix, TheCod3r, amoamare, andy-man and others. Thank you. The full list is in [CREDITS.md](CREDITS.md).
+
+**Licence**: [GNU GPL v3](LICENSE). You can use, share and improve the tool; a modified version that you distribute must keep the same licence.
+
+---
+
+# 🇫🇷 GALAXY ACADEMY
+
+## GALAXY UART PRO
+
+### ✅ FREE AND OPEN SOURCE
+
+### 🌍 IN 4 LANGUAGES
+
+### 🎮 MADE BY A REPAIRER, FOR REPAIRERS
