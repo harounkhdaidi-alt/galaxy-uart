@@ -34,6 +34,29 @@ A faulty PS5 keeps error codes in its southbridge. You need to read them, unders
 
 ---
 
+## 🌍 WHERE IT COMES FROM
+
+Everything we know about these faults, **we learned on the Internet**, thanks to repairers who share. That knowledge isn't ours: it belongs to everyone. We gathered it, explained it simply and added new features. Sources are credited in [CREDITS.md](CREDITS.md).
+
+* **To start with**: codes and faults already known to the community, including real repair cases.
+* **Then it's up to you**: every code or repair you share feeds the database.
+* **Depending on your feedback**: we will add our own motherboard photos.
+
+---
+
+## 🎁 THE FREE PS5 PACK
+
+For anyone getting started with PS5 repair, everything we prepared is in a single ZIP, in French:
+
+* **Diagnostic guide**: method, boot sequence, current draw, symptoms, fuses, components
+* **List of the 146 UART codes**, with the checks to do
+* **Workshop sheet** to print
+* **The software**
+
+**[⬇️ Download the pack](../../releases/latest)**
+
+---
+
 ## 🔧 WHAT IT DOES
 
 * **UART reader**: works with a 3.3 V USB-serial adapter (CH340, CP2102, FT232), reads the whole log and checks every line.
@@ -120,7 +143,7 @@ This tool is made for repairers with microsoldering and electronic diagnostics s
 
 ## ❤️ SUPPORT THE PROJECT
 
-Galaxy UART Pro is free. If it helped you save a board, you can support what comes next with a donation of any amount.
+The software and the pack are free, and will stay free. There is still a lot of work behind them: research, sorting, testing, translations. If they helped you save a board, you can support what comes next with a donation of any amount. Nothing is mandatory.
 
 <p align="center">
   <b><a href="https://paypal.me/harounKHDAIDI">💳 Donate with PayPal</a></b>

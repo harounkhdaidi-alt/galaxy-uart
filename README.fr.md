@@ -34,6 +34,29 @@ Une PS5 en panne garde des codes d'erreur dans son southbridge. Il faut pouvoir 
 
 ---
 
+## 🌍 D'OÙ ÇA VIENT
+
+Tout ce qu'on sait sur ces pannes, **on l'a appris sur Internet**, grâce aux réparateurs qui partagent. Ces connaissances ne sont pas à nous : elles sont à tout le monde. On les a réunies, expliquées simplement, et on a ajouté de nouvelles fonctions. Les sources sont citées dans [CREDITS.md](CREDITS.md).
+
+* **Au départ** : les codes et les pannes déjà connus de la communauté, dont des cas réels de réparation.
+* **Ensuite, c'est vous** : chaque code ou réparation que vous partagez vient nourrir la base.
+* **Selon vos retours** : on ajoutera nos propres photos de cartes mères.
+
+---
+
+## 🎁 LE PACK PS5, OFFERT
+
+Pour ceux qui démarrent dans la PS5, tout ce qu'on a préparé tient dans un seul ZIP, en français :
+
+* **Guide de diagnostic** : méthode, séquence de démarrage, consommations, symptômes, fusibles, composants
+* **Liste des 146 codes UART**, avec les contrôles à faire
+* **Fiche d'atelier** à imprimer
+* **Le logiciel**
+
+**[⬇️ Télécharger le pack](../../releases/latest)**
+
+---
+
 ## 🔧 CE QU'IL FAIT
 
 * **Lecture UART** : se branche sur un adaptateur USB-série 3,3 V (CH340, CP2102, FT232), lit tout le journal et vérifie chaque ligne.
@@ -120,7 +143,7 @@ Cet outil est fait pour des réparateurs qui maîtrisent la microsoudure et le d
 
 ## ❤️ SOUTENIR LE PROJET
 
-Galaxy UART Pro est gratuit. S'il t'a aidé à sauver une carte, tu peux soutenir la suite avec un don, du montant que tu veux.
+Le logiciel et le pack sont gratuits, et ils le resteront. Derrière, il y a quand même beaucoup de travail : recherches, tri, tests, traductions. Si ça t'a aidé à sauver une carte, tu peux soutenir la suite avec un don, du montant que tu veux. Rien n'est obligatoire.
 
 <p align="center">
   <b><a href="https://paypal.me/harounKHDAIDI">💳 Faire un don avec PayPal</a></b>
