@@ -4,14 +4,16 @@
 
 ## GALAXY ACADEMY 🇫🇷
 
+> **⚠️ TEST VERSION: NOT YET VALIDATED ON A REAL PS5.** So far it has only been checked with the simulator and a fake PS5 on a serial port. Double-check every result before you replace a part, and tell us what you find in an [issue](../../issues).
+
 <p align="center">
   <img src="docs/screenshots/summary.png" alt="Galaxy UART Pro: probable cause of the fault and suspect areas of the board" width="100%">
 </p>
 
 <p align="center">
-  <b><a href="../../releases/latest">⬇️ Download</a></b>
+  <b><a href="https://harounkhdaidi-alt.github.io/galaxy-uart/">🌐 Use it in your browser (recommended)</a></b>
   &nbsp;|&nbsp;
-  <b><a href="https://harounkhdaidi-alt.github.io/galaxy-uart/">🌐 Online version</a></b>
+  <a href="../../releases/latest">⬇️ Other downloads</a>
 </p>
 
 ---
@@ -89,10 +91,10 @@ For anyone getting started with PS5 repair, everything we prepared is in a singl
 
 ## 🚀 GETTING STARTED
 
-* **Windows**: download `GalaxyUART-4.2-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
+* **In your browser (recommended)**: open the [online version](https://harounkhdaidi-alt.github.io/galaxy-uart/) in Chrome or Edge, on a computer. Nothing to install.
+* **Windows program (optional)**: download `GalaxyUART-4.2-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
 * **Mac and Linux**: download `index.html` and open it in Chrome or Edge.
 * **Documentation (in French)**: `Pack-PS5-Galaxy-Academy-FR.zip` in [Releases](../../releases/latest), with the diagnostic guide, the code list and a printable workshop sheet.
-* **Nothing to install**: open the [online version](https://harounkhdaidi-alt.github.io/galaxy-uart/) in Chrome or Edge, on a computer.
 
 ---
 

@@ -4,14 +4,16 @@
 
 ## GALAXY ACADEMY 🇫🇷
 
+> **⚠️ VERSION DE TEST : PAS ENCORE VALIDÉE SUR UNE VRAIE PS5.** Pour l'instant, elle a seulement été contrôlée avec le simulateur et une fausse PS5 sur port série. Vérifie chaque résultat avant de changer une pièce, et dis-nous ce que tu trouves dans une [issue](../../issues).
+
 <p align="center">
   <img src="docs/screenshots/summary.png" alt="Galaxy UART Pro : la cause probable de la panne et les zones suspectes de la carte" width="100%">
 </p>
 
 <p align="center">
-  <b><a href="../../releases/latest">⬇️ Télécharger</a></b>
+  <b><a href="https://harounkhdaidi-alt.github.io/galaxy-uart/">🌐 Utiliser dans le navigateur (recommandé)</a></b>
   &nbsp;|&nbsp;
-  <b><a href="https://harounkhdaidi-alt.github.io/galaxy-uart/">🌐 Version en ligne</a></b>
+  <a href="../../releases/latest">⬇️ Autres téléchargements</a>
 </p>
 
 ---
@@ -89,10 +91,10 @@ Pour ceux qui démarrent dans la PS5, tout ce qu'on a préparé tient dans un se
 
 ## 🚀 DÉMARRER
 
-* **Windows** : télécharge `GalaxyUART-4.2-Windows.zip` dans les [Releases](../../releases/latest), décompresse-le et double-clique sur `GalaxyUART.exe`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires*, puis sur *Exécuter quand même* : le programme n'est pas signé.
+* **Dans le navigateur (recommandé)** : ouvre la [version en ligne](https://harounkhdaidi-alt.github.io/galaxy-uart/) dans Chrome ou Edge, sur un ordinateur. Rien à installer.
+* **Programme Windows (facultatif)** : télécharge `GalaxyUART-4.2-Windows.zip` dans les [Releases](../../releases/latest), décompresse-le et double-clique sur `GalaxyUART.exe`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires*, puis sur *Exécuter quand même* : le programme n'est pas signé.
 * **Mac et Linux** : télécharge `index.html` et ouvre-le dans Chrome ou Edge.
 * **Documentation en français** : `Pack-PS5-Galaxy-Academy-FR.zip` dans les [Releases](../../releases/latest), avec le guide de diagnostic, la liste des codes et une fiche d'atelier à imprimer.
-* **Sans rien installer** : ouvre la [version en ligne](https://harounkhdaidi-alt.github.io/galaxy-uart/) dans Chrome ou Edge, sur un ordinateur.
 
 ---
 
