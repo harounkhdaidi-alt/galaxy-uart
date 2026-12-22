@@ -1,0 +1,21 @@
+name: New or corrected code / Code nouveau ou corrigé
+description: Unknown code, or a description that is wrong / Code inconnu ou description fausse
+labels: [code]
+body:
+  - type: input
+    id: code
+    attributes: {label: "Code", placeholder: "80801120"}
+    validations: {required: true}
+  - type: textarea
+    id: raw
+    attributes: {label: "Raw line(s) / Ligne(s) brute(s)", render: text, placeholder: "OK 00000000 80801120 001D6232 FFFF0005 10000100 2013 001E 1892 15F9:24"}
+  - type: input
+    id: board
+    attributes: {label: "Board / Carte", placeholder: "EDM-020"}
+  - type: textarea
+    id: what
+    attributes: {label: "Symptom, findings and fix / Symptôme, constats, réparation"}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: "Source (forum link, own repair…) / Source"}
