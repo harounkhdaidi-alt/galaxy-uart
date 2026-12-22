@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxy UART Pro — PS5 diagnostics</title>
+<meta name="description" content="Free PS5 UART error code reader and diagnostic assistant: live black box, cross diagnosis, NOR log reader and safe NOR editor.">
+<style>/*CSS*/</style></head>
+<body>
+<header>
+ <div class="logo"><b>Galaxy UART Pro</b><span class="badge-pro">PS5</span><small><span id="appv"></span>par Galaxyphone · Galaxy Academy — base <span id="dbv"></span></small></div>
+ <div class="spacer"></div>
+ <select id="lang" title="Langue / Language"><option value="fr">Français</option><option value="en">English</option><option value="pt">Português (BR)</option><option value="es">Español</option></select>
+ <button class="btn" id="bAbout">À propos</button>
+ <div id="status" class="pill"><i></i><span>Déconnecté</span></div>
+</header>
+<div class="dossier">
+ <label class="f">Carte<select id="board"><option value="">? (inconnue)</option></select></label>
+ <label class="f">Symptôme<select id="sym"><option value="">—</option></select></label>
+ <label class="f">Banc 12 V au branchement<select id="mA"><option value="">—</option></select></label>
+ <label class="f">Client / référence<input type="text" id="client" placeholder="ex. Dupont #241"></label>
+ <label class="f" style="flex:1">Notes<input type="text" id="symptom" placeholder="ce que décrit le client"></label>
+ <button class="btn" id="bNewC" title="Vide la fiche et les résultats. Les lectures déjà faites restent dans l'Atelier.">Nouvelle console</button>
+</div>
+<main>
+<nav>
+ <button data-t="lecture" class="act">⚡ Lecture UART</button>
+ <button data-t="direct">⏺ En direct</button>
+ <button data-t="nor">💾 NOR</button>
+ <button data-t="coller">📋 Coller un journal</button>
+ <button data-t="assist">🧭 Assistant</button>
+ <button data-t="base">📖 Base de codes</button>
+ <button data-t="atelier">🗂 Atelier</button>
+ <button data-t="branch">🔌 Branchement</button>
+ <button data-t="terminal">⌨ Terminal</button>
+ <div class="foot">Galaxy UART n'écrit pas lui-même la puce : il prépare la NOR et vérifie la relecture ; l'écriture se fait avec ton programmateur, après double lecture et sauvegarde datée.</div>
+</nav>
+
+<section class="tab act" id="t-lecture">
+ <div class="card">
+  <div class="row">
+   <button class="btn pri" id="bConnect">Connecter l'adaptateur</button>
+   <select id="simSel"><option value="">— ou simulateur (formation) —</option></select>
+   <button class="btn" id="bDisc" disabled>Déconnecter</button>
+   <div class="spacer"></div>
+   <button class="btn" id="bWake" disabled title="Envoie un « break » série pour réveiller l'UART">Réveiller</button>
+   <button class="btn" id="bWire" disabled>Tester le branchement</button>
+   <label class="f">Fin de ligne<select id="eol"><option value="lf">LF</option><option value="crlf">CR+LF</option></select></label>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn pri" id="bRead" disabled>Lire le journal</button>
+   <button class="btn" id="bTrial" disabled>Essai guidé</button>
+   <button class="btn danger" id="bClear" disabled>Effacer le journal</button>
+   <span class="mut small" id="hint">Branche l'adaptateur USB-UART (3,3 V), puis clique sur « Connecter ».</span>
+  </div>
+  <div class="prog" id="prog"><div></div></div>
+  <div id="lmsg"></div>
+ </div>
+ <div id="results"></div>
+</section>
+
+<section class="tab" id="t-direct">
+ <h2>En direct — la boîte noire</h2>
+ <p class="mut" data-html>Le lecteur interroge le journal en continu. Appuie sur le bouton de la console : chaque nouveau code s'affiche à la seconde près, dans l'ordre où la carte l'écrit. Tu vois <b>à quel moment</b> la panne se produit après l'appui.</p>
+ <div class="row"><button class="btn pri" id="bLive" disabled>Démarrer l'enregistrement</button><button class="btn" id="bLiveMark" disabled>Repère : j'appuie sur le bouton</button><span id="liveSt" class="mut small"></span></div>
+ <div class="feed" id="feed" style="margin-top:12px"><span class="mut">Connecte l'adaptateur (onglet Lecture UART), puis démarre l'enregistrement.</span></div>
+ <div id="liveRes" style="margin-top:14px"></div>
+</section>
+
+<section class="tab" id="t-nor">
+ <h2>NOR : journal d'erreurs, contrôle de santé, réparation, programmation</h2>
+ <p class="mut">Ouvre le dump de 2 Mo (.bin) lu au programmateur : journal d'erreurs du southbridge (même quand l'UART est muet), identité de la console, contrôle de santé, réparation sûre d'une NOR donneuse, puis préparation et vérification de l'écriture. Le fichier d'origine n'est jamais modifié et ne quitte pas ce PC.</p>
+ <details class="card" id="norProgBox"><summary><b>🔧 Programmer une NOR : double lecture, sauvegarde datée, fichier à écrire, vérification</b></summary><div id="norProg" style="margin-top:10px"></div></details>
+ <label class="drop" id="drop"><input type="file" id="norFile" accept=".bin,.BIN" hidden>Glisse le dump .bin ici, ou clique pour le choisir</label>
+ <div id="norInfo" style="margin-top:12px"></div>
+ <div id="norEdit" style="margin-top:12px"></div>
+ <div id="norRes" style="margin-top:12px"></div>
+</section>
+
+<section class="tab" id="t-coller">
+ <h2>Coller un journal</h2>
+ <p class="mut">Sortie de PuTTY, Console Service Tool, UART-CL, ps5-wee-tools, d'un forum ou d'un message de collègue : les enregistrements complets et les codes seuls sont reconnus.</p>
+ <textarea id="paste" style="width:100%;height:160px" placeholder="OK 00000000 80801120 001D6232 FFFF0005 10000100 2013 001E 1892 15F9:24"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="bPaste">Analyser</button><button class="btn" id="bPasteSave">Enregistrer dans l'atelier</button></div>
+ <div id="presults" style="margin-top:14px"></div>
+</section>
+
+<section class="tab" id="t-assist">
+ <h2>Assistant de diagnostic croisé</h2>
+ <p class="mut" data-html>Il croise <b>les codes</b> de la dernière lecture, <b>le symptôme</b>, <b>la consommation sur banc</b>, <b>la carte</b> et <b>les réparations déjà faites dans ton atelier</b> pour classer les zones suspectes et donner l'ordre des contrôles, du moins cher au plus cher. Remplis la barre du haut ; ça marche même sans code.</p>
+ <div id="assistOut"></div>
+</section>
+
+<section class="tab" id="t-base">
+ <h2>Base de codes</h2>
+ <div class="row"><input type="text" id="bq" style="flex:1" placeholder="Code (ex. 80801120) ou mot (GDDR6, TPM, F7002…)"><select id="bz"><option value="">Toutes les zones</option></select></div>
+ <div class="grid2" style="margin-top:12px"><div class="card codelist" id="blist" style="max-height:70vh;overflow:auto;padding:0"></div><div id="bdet"></div></div>
+</section>
+
+<section class="tab" id="t-atelier">
+ <h2>Atelier</h2>
+ <div id="astats"></div>
+ <div class="row" style="margin:10px 0"><input type="text" id="hq" style="flex:1" placeholder="Chercher un client, une carte, un code…">
+  <button class="btn" id="hExp">Exporter (partage collègues)</button><label class="btn">Importer<input type="file" id="hImp" accept=".json" hidden></label></div>
+ <div id="hlist"></div>
+</section>
+
+<section class="tab" id="t-branch">
+ <h2>Branchement</h2>
+ <div class="grid2">
+ <div class="card"><h3>Matériel</h3><ul>
+   <li data-html>Adaptateur USB-série en <b>3,3 V</b> : CH340 avec cavalier 3,3 V, CP2102 ou FT232RL. Jamais en 5 V.</li>
+   <li>L'adaptateur doit apparaître comme port COM dans le Gestionnaire de périphériques.</li>
+   <li>Microsoft Edge ou Google Chrome (Firefox ne gère pas le port série).</li></ul>
+  <h3>Câblage</h3><ul>
+   <li data-html>TX de la PS5 → <b>RX</b> de l'adaptateur · RX de la PS5 → <b>TX</b> de l'adaptateur · masse → GND.</li>
+   <li>Ne jamais relier le VCC de l'adaptateur.</li>
+   <li>Les points changent selon la révision (EDM-01x, 03x, 04x, Pro) : les repérer sur le boardview.</li></ul>
+  <h3>Réglages</h3><p>115200 bauds, 8 bits, sans parité, 1 bit de stop.</p></div>
+ <div class="card"><h3>Procédure</h3><ol>
+   <li>« Connecter l'adaptateur » et choisir le port.</li>
+   <li data-html>Carte sous 12 V, <b>sans appuyer sur le bouton</b>. L'invite <kbd>$$ [MANU] UART CMD READY</kbd> arrive après quelques secondes : le voyant passe au vert.</li>
+   <li>Rien ? « Réveiller », puis « Tester le branchement » : il te dit quoi corriger.</li>
+   <li>« Lire le journal », puis « Essai guidé » ou l'onglet « En direct » pour la panne actuelle.</li></ol>
+  <h3>Si rien ne répond</h3><ol><li>Inverser TX et RX.</li><li>Vérifier la masse.</li><li>F7003 (grillé, l'UART reste muet).</li><li>NOR (souvent trois bips) : lire le journal depuis le dump NOR.</li><li>Southbridge.</li></ol>
+  <h3>Tensions</h3><p>RX et TX de la PS5 sont à 3,3 V au repos. S'ils tombent à 1–1,8 V une fois l'adaptateur branché, le problème vient de l'adaptateur ou d'une ligne chargée côté carte.</p></div></div>
+</section>
+
+<section class="tab" id="t-terminal">
+ <h2>Terminal</h2>
+ <div class="term" id="term"></div>
+ <div class="row" style="margin-top:10px">
+  <input type="text" id="tIn" style="flex:1" placeholder="Commande, ex. errlog 0 (checksum ajouté automatiquement)">
+  <label class="small"><input type="checkbox" id="tCs" checked> checksum</label><button class="btn pri" id="tSend">Envoyer</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" data-q="errlog 0">errlog 0</button><button class="btn" data-q="errlog 1">errlog 1</button><div class="spacer"></div>
+  <label class="small"><input type="checkbox" id="tTime"> horodater</label><button class="btn" id="tSave">Enregistrer le log</button><button class="btn" id="tClr">Vider</button></div>
+ <p class="mut small" data-html>Chaque ligne reçue est vérifiée : <span class="cs y">✓</span> checksum correct, <span class="cs n">✗</span> faux (masse, parasites, fils trop longs). <kbd>NG</kbd> = commande non comprise, pas une panne.</p>
+</section>
+</main>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div id="print"></div>
+<script>/*DB*/</script>
+<script>/*KB*/</script>
+<script>/*SEQ*/</script>
+<script>/*APP*/</script>
+</body></html>
