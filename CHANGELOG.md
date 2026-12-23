@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.2.2 — 2026-12-23
+
+Fix release. The code database (157 codes), decoding, the UART reader and the NOR tab are the same as in 4.2.1.
+
+- **Automatic code updates work again for people who used a version before 4.2.** In those versions, closing the *About* window saved an empty GitHub repository. 4.2 and 4.2.1 kept that empty setting: they silently stopped looking for new codes, and *Share with the community* could not open GitHub. An empty box now means the official repository, so there is nothing to set.
+- As before, the app only downloads the public code list at start-up; it never uploads anything by itself.
+- French pack updated: software 4.2.2.
+
 ## 4.2.1 — 2026-12-23
 
 Database release, built on the public 4.2. The program itself, the UART reader and the NOR tab are unchanged.
