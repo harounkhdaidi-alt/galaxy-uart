@@ -1,6 +1,6 @@
 {
- "version": "4.1 · 2026-12-15",
- "updated": "2026-12-15",
+ "version": "4.2.1 · 2026-12-23",
+ "updated": "2026-12-23",
  "codes": {
   "80000001": {
    "t": "Capteur thermique inaccessible, ou erreur d'initialisation de l'APU",
@@ -10,7 +10,8 @@
    "v": [
     "Métal liquide : fuite, manque, mauvais étalement.",
     "Capteur et son bus I2C.",
-    "Contact du dissipateur et serrage."
+    "Contact du dissipateur et serrage.",
+    "EDM-03x : vérifier que la plaque du dissipateur n'est pas décollée de son cadre."
    ]
   },
   "80000004": {
@@ -74,7 +75,7 @@
     "Lire les codes voisins, c'est eux qui donnent la cause."
    ],
    "cas": "Apparaît en boucle avec 80810001 sur une EDM-031.",
-   "n": "Avec la séquence 2074 et un départ tout seul au branchement : contrôler l'encodeur HDMI (à confirmer)."
+   "n": "Avec la séquence 2074 et un départ tout seul au branchement : contrôler l'encodeur HDMI (à confirmer). Vu sur une EDM-044 (RTD2175P) : l'encodeur chauffe dès le branchement (non résolu)."
   },
   "80000024": {
    "t": "Échec d'initialisation MEMIO du SoC",
@@ -151,7 +152,8 @@
    "v": [
     "Logiciel ou matériel : lire les codes qui suivent.",
     "Réinstaller le système en mode sans échec si la carte est saine."
-   ]
+   ],
+   "cas": "Cas rapporté : une seule GDDR6 défectueuse, remplacée, réparée (avec CE-108262-9)."
   },
   "80800014": {
    "t": "Arrêt demandé par le système, lié au TPM",
@@ -168,12 +170,14 @@
    "t": "Mauvaise communication APU ↔ GDDR6 (APU initialisé)",
    "z": "Mémoire",
    "g": 3,
-   "k": "p",
+   "k": "c",
    "v": [
     "GDDR6 : remplacer celles qui ne chauffent pas.",
-    "Chercher une fissure du die de l'APU."
+    "Chercher une fissure du die de l'APU.",
+    "Toutes les puces chauffent pareil : appuyer légèrement sur une puce à la fois pendant le démarrage ; celle qui change la durée du BLOD est suspecte.",
+    "Après un reflow de la puce suspecte, relire : le code peut devenir 808011xx et donner le banc."
    ],
-   "cas": "EDM-010 : GDDR6 du banc 3 à chauffe différente, remplacée, réparée."
+   "cas": "Carte non précisée : GDDR6 du banc 3 à chauffe différente, remplacée, réparée. EDM-010 (Micron), BLOD 2 s : chauffe normale partout, mais l'appui sur la puce 8 allongeait le BLOD à 4 s ; après son reflow le code est devenu 80801180, puce remplacée, réparée."
   },
   "80800023": {
    "t": "Mémoire GDDR6",
@@ -254,6 +258,46 @@
     "Billes du contrôleur SSD.",
     "Condensateurs au dos du contrôleur SSD.",
     "Pistes entre SSD et APU."
+   ]
+  },
+  "80802442": {
+   "t": "Arrêt demandé par le système, signification inconnue (alimentation DDR / SSD citée)",
+   "z": "Système",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent une alimentation côté DDR ou SSD, sans explication ni cas réparé.",
+    "Lire d'abord les codes voisins et la séquence."
+   ]
+  },
+  "80802471": {
+   "t": "Arrêt demandé par le système, signification inconnue (alimentation DDR / SSD citée)",
+   "z": "Système",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent une alimentation côté DDR ou SSD, sans explication ni cas réparé.",
+    "Lire d'abord les codes voisins et la séquence."
+   ]
+  },
+  "80802660": {
+   "t": "Arrêt demandé par le système, signification inconnue (alimentation DDR / SSD citée)",
+   "z": "Système",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent une alimentation côté DDR ou SSD, sans explication ni cas réparé.",
+    "Lire d'abord les codes voisins et la séquence."
+   ]
+  },
+  "80802669": {
+   "t": "Arrêt demandé par le système, signification inconnue (alimentation DDR / SSD citée)",
+   "z": "Système",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent une alimentation côté DDR ou SSD, sans explication ni cas réparé.",
+    "Lire d'abord les codes voisins et la séquence."
    ]
   },
   "80810001": {
@@ -419,7 +463,7 @@
     "Condensateur 1 µF de la broche 1 du régulateur 0,75 V RT9048A (marqué RJ=).",
     "Peut apparaître sur une console qui marche par ailleurs."
    ],
-   "cas": "Console qui marchait sauf les jeux dématérialisés (CE-105628-2). Ailleurs : carte morte avec un bip, F7001 et condensateurs en court."
+   "cas": "Console qui marchait sauf les jeux dématérialisés (CE-105628-2). Ailleurs : carte morte avec un bip, F7001 et condensateurs en court. EDM-033 avec 80910A02 : DDR4 en court, southbridge qui ne donnait plus le signal EN et DA9081 en panne sur une sortie, réparée."
   },
   "80870004": {
    "t": "Contrôleur SSD : démarrage impossible, pas d'info d'erreur",
@@ -492,7 +536,8 @@
    "v": [
     "Pistes entre contrôleur SSD et southbridge.",
     "Billes des deux puces."
-   ]
+   ],
+   "n": "Vu sur EDM-010 avec un bip, sans lumière, fusibles bons (non résolu)."
   },
   "80871064": {
    "t": "Contrôleur SSD : réponse de commande en erreur",
@@ -511,7 +556,8 @@
    "k": "c",
    "v": [
     "PMIC DA9081 et ses sorties.",
-    "Court sur DDR4."
+    "Court sur DDR4.",
+    "Avec 8089403A et des rails bons : chercher une résistance fissurée près du contrôleur SSD avant de changer des puces."
    ]
   },
   "80892003": {
@@ -520,7 +566,8 @@
    "g": 3,
    "k": "c",
    "v": [
-    "PMIC DA9081 et ses sorties."
+    "PMIC DA9081 et ses sorties.",
+    "Avec 8089403A et des rails bons : chercher une résistance fissurée près du contrôleur SSD avant de changer des puces."
    ]
   },
   "80894003": {
@@ -669,7 +716,8 @@
    "v": [
     "Bancs de GDDR6, en commençant par 1 et 2.",
     "Reflow léger avec flux fin avant de remplacer.",
-    "Reballing de l'APU si les GDDR6 sont bonnes."
+    "Reballing de l'APU si les GDDR6 sont bonnes.",
+    "Rail 1,8 V de la mémoire à la masse : 16-17 Ω sur une EDM-033 en panne, plus de 2 kΩ sur une autre qui marche, mais avec un régulateur différent (non résolu). Comparer avec une carte identique."
    ],
    "cas": "Après un changement de southbridge : RAM 2 et 5 remplacées, console réparée. Autre cas : BLOD 1 s, réglé par un simple reflow au flux fin des RAM 1 et 2. EDM-030 : huit GDDR6 rebillées sans effet, APU rebillé, réparée."
   },
@@ -681,7 +729,7 @@
    "v": [
     "Même démarche que 80810001."
    ],
-   "cas": "EDM-010 en BLOD 1 s, environ 4 A pendant 1 s, séquence 217F : fusibles et rails bons, southbridge soupçonné (non résolu)."
+   "cas": "EDM-010 en BLOD 1 s, environ 4 A pendant 1 s, séquence 217F : fusibles et rails bons, southbridge soupçonné (non résolu). EDM-052 en BLOD 2 s, 118 mA puis 25 mA, même séquence 217F : southbridge soupçonné (non résolu)."
   },
   "808300F0": {
    "t": "Erreur du chargeur sécurisé",
@@ -756,7 +804,8 @@
    "k": "c",
    "v": [
     "F7002 et tout ce qui est en aval.",
-    "Condensateurs de la branche 5 V."
+    "Condensateurs de la branche 5 V.",
+    "Aucun court et code seulement pendant une réinstallation : mesurer le 3,3 V et le 5 V à ce moment-là (à confirmer)."
    ],
    "n": "Un bip, aucune LED."
   },
@@ -1126,9 +1175,10 @@
     "Module Wi-Fi (MediaTek) et son 3,3 V.",
     "F7002.",
     "Rails bons et module changé sans effet : contrôler la continuité des lignes entre le module et le southbridge (corrosion, vias).",
-    "Apparaît aussi quand le module est retiré."
+    "Apparaît aussi quand le module est retiré.",
+    "3,3 V présent et lignes bonnes : remplacer le module Wi-Fi par la même référence."
    ],
-   "cas": "Accompagne 80810001 quand le 3,3 V du Wi-Fi est en court. EDM-010 avec 80810001, séquence 217C, 270 mA pendant 20 s puis 2 mA : ligne coupée par la corrosion, pontée, réparée."
+   "cas": "Accompagne 80810001 quand le 3,3 V du Wi-Fi est en court. EDM-010 avec 80810001, séquence 217C, 270 mA pendant 20 s puis 2 mA : ligne coupée par la corrosion, pontée, réparée. EDM-051 avec 80810001, un bip : module J20H104 V1.5 mort, remplacé par un V1.0, réparée."
   },
   "80C00137": {
    "t": "Bluetooth : erreur diverse",
@@ -1259,9 +1309,10 @@
    "k": "p",
    "v": [
     "XDPE14286A : soudure, alimentation, puis la puce elle-même.",
-    "Souvent accompagné de 808B00FF."
+    "Souvent accompagné de 808B00FF.",
+    "XDPE changé sans effet : alimentation puis billes de l'APU."
    ],
-   "cas": "XDPE défectueux : après remplacement, la console repart."
+   "cas": "XDPE défectueux : après remplacement, la console repart. Contre-exemple : EDM-010 qui coupe en jeu, XDPE remplacé, même panne (non résolu)."
   },
   "C0020103": {
    "t": "L'APU ne répond pas (I2C SB-TSI), 1re tentative",
@@ -1291,9 +1342,10 @@
     "Bus I2C SB-TSI entre southbridge et APU.",
     "Régulateur 0,75 V au dos de l'APU (MM3504A00RRE « 504X » ou RT9048A « RJ= »).",
     "Court sur 1.8V_SOC_VDDA (APU, GDDR6, XDPE) : injection basse tension + caméra thermique.",
-    "Alimentation de l'APU, billes, fissure du die."
+    "Alimentation de l'APU, billes, fissure du die.",
+    "Seulement deux ou trois lignes juste à l'extinction (séquence 217B) : elles peuvent venir du débranchement. Effacer, laisser la panne se produire, relire avant de débrancher."
    ],
-   "cas": "EDM-031 en boucle avec 80810001, BLOD 2 s : APU intact, XDPE changé sans effet (non résolu). EDM-030 avec 80810001 : petit condensateur en court près d'une GDDR6 sur 1.8V_SOC_VDDA, remplacé, réparée."
+   "cas": "EDM-031 en boucle avec 80810001, BLOD 2 s : APU intact, XDPE changé sans effet (non résolu). EDM-030 avec 80810001 : petit condensateur en court près d'une GDDR6 sur 1.8V_SOC_VDDA, remplacé, réparée. EDM-010 figée sur écran noir : trois C0020303 en séquence 217B, sans doute écrits au débranchement et non par la panne (non résolu)."
   },
   "C0028000": {
    "t": "Accès à l'APU impossible (I2C SB-TSI), variante rare",
@@ -1332,7 +1384,8 @@
    "g": 3,
    "k": "c",
    "v": [
-    "Même chemin que C00C0002."
+    "Même chemin que C00C0002.",
+    "XDPE changé sans effet : contrôler SDA et SCL entre le XDPE et l'APU ; un bus bloqué côté APU empêche le XDPE de répondre (à confirmer)."
    ]
   },
   "C0160203": {
@@ -1344,7 +1397,8 @@
    "v": [
     "F7502 sur les Fat, F7004 sur les Slim.",
     "RT5127 et sa broche EN (34).",
-    "Reprendre la soudure avant de changer la puce."
+    "Reprendre la soudure avant de changer la puce.",
+    "Signal EN du DA9081 absent : il vient du southbridge."
    ],
    "cas": "EDM-020 à 23 mA : F7502 bon, reprise de soudure du RT5127, la carte repart."
   },
@@ -1365,9 +1419,10 @@
    "v": [
     "Sur les Slim : vérifier d'abord la NOR (trois bips).",
     "Ligne 1,8 V de l'encodeur HDMI.",
-    "Encodeur HDMI (Realtek, Panasonic ou Nuvoton selon la Slim)."
+    "Encodeur HDMI (Realtek, Panasonic ou Nuvoton selon la Slim).",
+    "Trois bips et dump jugé bon ailleurs : vérifier les sommes de la zone d'identité."
    ],
-   "cas": "EDM-050 / 052 (CFI-2116) : trois bips, journal rempli de ce code ; la reprogrammation de la NOR les a remises en marche."
+   "cas": "EDM-050 / 052 (CFI-2116) : trois bips, journal rempli de ce code ; la reprogrammation de la NOR les a remises en marche. EDM-040 à trois bips (code non précisé) : encodeur changé sans effet, NOR réécrite avec un dump sain et le bon numéro de série de carte, réparée. EDM-052 : dump de donneuse, console repartie mais sans Wi-Fi (identifiants Wi-Fi à reporter)."
   },
   "C0810303": {
    "t": "Encodeur HDMI : lignes de données ou alimentation",
@@ -1376,8 +1431,12 @@
    "k": "c",
    "v": [
     "Encodeur HDMI MN864739 et ses lignes.",
-    "Alimentation 1,8 V de l'encodeur."
-   ]
+    "Alimentation 1,8 V de l'encodeur.",
+    "Diodes TVS sur SDA / SCL de l'encodeur : en court, elles se mesurent à 0 V dans les deux sens.",
+    "1,8 V et 0,9 V HDMI qui montent puis tombent : le southbridge peut couper leurs EN quand l'encodeur est en erreur. N'accuse pas tout de suite le régulateur.",
+    "Encodeur neuf sans effet : reprendre ses soudures, puis le port HDMI."
+   ],
+   "cas": "EDM-031 avec 80810001 : encodeur changé, deux diodes TVS du bus I2C en court remplacées, port HDMI refait ; l'image est revenue, et le dernier défaut était une mauvaise soudure sur une broche de données de l'encodeur."
   },
   "C0900002": {
    "t": "Contrôleur PD USB-C inaccessible (cité aussi côté HDMI)",
@@ -1396,6 +1455,72 @@
    "k": "p",
    "v": [
     "Redriver USB-C et son bus."
+   ]
+  },
+  "8089403A": {
+   "t": "Démarrage du contrôleur SSD impossible (EFC)",
+   "z": "SSD",
+   "g": 3,
+   "k": "p",
+   "v": [
+    "Sorties du PMIC du SSD, puis DDR4.",
+    "Rails bons : contrôler une par une, au microscope et à l'ohmmètre, les petites résistances autour du contrôleur SSD.",
+    "Vérifier l'activation du 0,75V_SOC_VDDP (EN de IC7102) : absente, l'APU ne démarre pas."
+   ],
+   "cas": "EDM-041, un bip, 110 mA, avec 80892003 et 80891001 : contrôleur SSD, DDR4 et southbridge changés sans effet ; une résistance fissurée était en cause, réparée."
+  },
+  "8089400B": {
+   "t": "Démarrage du contrôleur SSD impossible (EFC), détail inconnu",
+   "z": "SSD",
+   "g": 3,
+   "k": "i",
+   "v": [
+    "Sorties du PMIC du SSD (DA9081 / RT5127), comparées à une carte saine.",
+    "Quelques ohms à la masse côté contrôleur SSD peuvent être normaux : ne pas conclure trop vite à un court.",
+    "Lire les codes voisins (80891001, 80892003, 80910800)."
+   ],
+   "cas": "EDM-040, un bip puis rien, 80 mA puis 0, avec 80891001, 80892003 et 80910800 à chaque appui (non résolu)."
+  },
+  "8080001F": {
+   "t": "Arrêt demandé par le système, signification inconnue (alimentation ou court cité)",
+   "z": "Système",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent une alimentation ou un court, sans explication ni cas réparé.",
+    "Lire d'abord les codes voisins et la séquence."
+   ]
+  },
+  "808E0109": {
+   "t": "Communication avec l'EAP (contrôleur SSD), signification inconnue",
+   "z": "SSD",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent le TPM, sans explication ni cas réparé.",
+    "Contrôleur SSD ou logiciel, puis TPM et son alimentation.",
+    "Lire les codes voisins."
+   ]
+  },
+  "808C4E90": {
+   "t": "USB-C : signification inconnue (alimentation ou court cité)",
+   "z": "USB-C",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Même démarche que 808C4F90 : contrôleur PD USB-C et son bus I2C.",
+    "Lire les codes voisins."
+   ]
+  },
+  "C0900303": {
+   "t": "Contrôleur PD USB-C inaccessible, 3e tentative (cité aussi côté HDMI)",
+   "z": "USB-C",
+   "g": 3,
+   "k": "p",
+   "v": [
+    "Même démarche que C0900002.",
+    "Port USB-C avant : broches abîmées, ligne 5 V.",
+    "Pas d'image non plus : encodeur HDMI et son bus I2C."
    ]
   },
   "E0000001": {
@@ -1457,6 +1582,17 @@
     "Attendre et relire. Ce n'est pas une panne de la console.",
     "Si le code revient à chaque lecture : vérifier la NOR et son bus (hypothèse, à confirmer)."
    ]
+  },
+  "808E829A": {
+   "t": "Communication avec l'EAP (contrôleur SSD), signification inconnue",
+   "z": "SSD",
+   "g": 2,
+   "k": "i",
+   "v": [
+    "Des listes publiques citent le TPM, sans explication ni cas réparé.",
+    "Contrôleur SSD ou logiciel, puis TPM et son alimentation.",
+    "Lire les codes voisins."
+   ]
   }
  },
  "en": {
@@ -1465,7 +1601,8 @@
    "v": [
     "Liquid metal: leak, missing, poor spread.",
     "Sensor and its I2C bus.",
-    "Heatsink contact and clamping."
+    "Heatsink contact and clamping.",
+    "EDM-03x: check that the heatsink contact plate has not come loose from its frame."
    ]
   },
   "80000004": {
@@ -1511,7 +1648,7 @@
     "Read the neighbouring codes: they give the cause."
    ],
    "cas": "Loops with 80810001 on an EDM-031.",
-   "n": "With sequence 2074 and a self-start on plug-in: check the HDMI encoder (unconfirmed)."
+   "n": "With sequence 2074 and a self-start on plug-in: check the HDMI encoder (unconfirmed). Seen on an EDM-044 (RTD2175P): the encoder heats up as soon as it is plugged in (unsolved)."
   },
   "80000024": {
    "t": "SoC MEMIO initialisation failure",
@@ -1567,7 +1704,8 @@
    "v": [
     "Software or hardware: read the following codes.",
     "Reinstall the system in safe mode if the board is healthy."
-   ]
+   ],
+   "cas": "Reported case: a single faulty GDDR6, replaced, fixed (with CE-108262-9)."
   },
   "80800014": {
    "t": "Shutdown requested by the system, TPM related",
@@ -1581,9 +1719,11 @@
    "t": "Bad APU ↔ GDDR6 communication (APU initialised)",
    "v": [
     "GDDR6: replace the ones that don't heat up.",
-    "Look for a crack in the APU die."
+    "Look for a crack in the APU die.",
+    "All chips heat the same: press lightly on one chip at a time while booting; the one that changes the BLOD duration is the suspect.",
+    "After reflowing the suspect chip, read again: the code may become 808011xx and give the bank."
    ],
-   "cas": "EDM-010: bank 3 GDDR6 with a different heat pattern, replaced, fixed."
+   "cas": "Board not given: bank 3 GDDR6 with a different heat pattern, replaced, fixed. EDM-010 (Micron), 2 s BLOD: normal heat everywhere, but pressing chip 8 stretched the BLOD to 4 s; after its reflow the code became 80801180, chip replaced, fixed."
   },
   "80800023": {
    "t": "GDDR6 memory",
@@ -1640,6 +1780,34 @@
     "SSD controller balls.",
     "Capacitors behind the SSD controller.",
     "Traces between SSD and APU."
+   ]
+  },
+  "80802442": {
+   "t": "Shutdown requested by the system, meaning unknown (DDR / SSD supply cited)",
+   "v": [
+    "Public lists cite a DDR or SSD side supply, with no explanation and no repaired case.",
+    "Read the neighbouring codes and the sequence first."
+   ]
+  },
+  "80802471": {
+   "t": "Shutdown requested by the system, meaning unknown (DDR / SSD supply cited)",
+   "v": [
+    "Public lists cite a DDR or SSD side supply, with no explanation and no repaired case.",
+    "Read the neighbouring codes and the sequence first."
+   ]
+  },
+  "80802660": {
+   "t": "Shutdown requested by the system, meaning unknown (DDR / SSD supply cited)",
+   "v": [
+    "Public lists cite a DDR or SSD side supply, with no explanation and no repaired case.",
+    "Read the neighbouring codes and the sequence first."
+   ]
+  },
+  "80802669": {
+   "t": "Shutdown requested by the system, meaning unknown (DDR / SSD supply cited)",
+   "v": [
+    "Public lists cite a DDR or SSD side supply, with no explanation and no repaired case.",
+    "Read the neighbouring codes and the sequence first."
    ]
   },
   "80810001": {
@@ -1756,7 +1924,7 @@
     "1 µF capacitor on pin 1 of the RT9048A 0.75 V regulator (marked RJ=).",
     "Can appear on a console that otherwise works."
    ],
-   "cas": "Console working except digital games (CE-105628-2). Elsewhere: dead board with one beep, F7001 and shorted capacitors.",
+   "cas": "Console working except digital games (CE-105628-2). Elsewhere: dead board with one beep, F7001 and shorted capacitors. EDM-033 with 80910A02: shorted DDR4, southbridge no longer giving the EN signal and DA9081 faulty on one output, fixed.",
    "n": "Often no beep and no light when F7001 is open."
   },
   "80870004": {
@@ -1809,7 +1977,8 @@
    "v": [
     "Traces between SSD controller and southbridge.",
     "Balls of both chips."
-   ]
+   ],
+   "n": "Seen on EDM-010 with one beep, no light, fuses good (unsolved)."
   },
   "80871064": {
    "t": "SSD controller: command response error",
@@ -1822,13 +1991,15 @@
    "t": "SSD controller or DDR4: power or short",
    "v": [
     "DA9081 PMIC and its outputs.",
-    "Short on DDR4."
+    "Short on DDR4.",
+    "With 8089403A and good rails: look for a cracked resistor near the SSD controller before swapping chips."
    ]
   },
   "80892003": {
    "t": "SSD controller or DDR4: power or short",
    "v": [
-    "DA9081 PMIC and its outputs."
+    "DA9081 PMIC and its outputs.",
+    "With 8089403A and good rails: look for a cracked resistor near the SSD controller before swapping chips."
    ]
   },
   "80894003": {
@@ -1939,7 +2110,8 @@
    "v": [
     "GDDR6 banks, starting with 1 and 2.",
     "Light reflow with thin flux before replacing.",
-    "APU reballing if the GDDR6 are good."
+    "APU reballing if the GDDR6 are good.",
+    "Memory 1.8 V rail to ground: 16-17 Ω on a faulty EDM-033, over 2 kΩ on a working one, but with a different regulator (unsolved). Compare with an identical board."
    ],
    "cas": "After a southbridge replacement: RAM 2 and 5 replaced, console fixed. Another case: 1 s BLOD fixed by a simple reflow with thin flux of RAM 1 and 2. EDM-030: eight GDDR6 reballed without effect, APU reballed, fixed."
   },
@@ -1948,7 +2120,7 @@
    "v": [
     "Same approach as 80810001."
    ],
-   "cas": "EDM-010, 1 s BLOD, about 4 A for 1 s, sequence 217F: fuses and rails good, southbridge suspected (unsolved)."
+   "cas": "EDM-010, 1 s BLOD, about 4 A for 1 s, sequence 217F: fuses and rails good, southbridge suspected (unsolved). EDM-052, 2 s BLOD, 118 mA then 25 mA, same sequence 217F: southbridge suspected (unsolved)."
   },
   "808300F0": {
    "t": "Secure loader error",
@@ -1992,7 +2164,8 @@
    "t": "Short on the 5 V line (F7002)",
    "v": [
     "F7002 and everything downstream.",
-    "Capacitors on the 5 V branch."
+    "Capacitors on the 5 V branch.",
+    "No short and the code only appears during a reinstall: measure 3.3 V and 5 V at that moment (unconfirmed)."
    ],
    "n": "One beep, no LED."
   },
@@ -2245,9 +2418,10 @@
     "Wi-Fi module (MediaTek) and its 3.3 V.",
     "F7002.",
     "Rails good and module swap useless: check continuity between the module and the southbridge (corrosion, vias).",
-    "Also appears when the module is removed."
+    "Also appears when the module is removed.",
+    "3.3 V present and lines good: replace the Wi-Fi module with the same reference."
    ],
-   "cas": "Comes with 80810001 when the Wi-Fi 3.3 V is shorted. EDM-010 with 80810001, sequence 217C, 270 mA for 20 s then 2 mA: line broken by corrosion, bridged, fixed."
+   "cas": "Comes with 80810001 when the Wi-Fi 3.3 V is shorted. EDM-010 with 80810001, sequence 217C, 270 mA for 20 s then 2 mA: line broken by corrosion, bridged, fixed. EDM-051 with 80810001, one beep: dead J20H104 V1.5 module, replaced with a V1.0, fixed."
   },
   "80C00137": {
    "t": "Bluetooth: miscellaneous error",
@@ -2336,9 +2510,10 @@
    "t": "VRM controller (XDPE) bus error",
    "v": [
     "XDPE14286A: solder, power, then the chip itself.",
-    "Often seen with 808B00FF."
+    "Often seen with 808B00FF.",
+    "XDPE swapped without effect: APU supply, then APU solder balls."
    ],
-   "cas": "Faulty XDPE: console works again after replacement."
+   "cas": "Faulty XDPE: console works again after replacement. Counter-example: EDM-010 shutting down in game, XDPE replaced, same fault (unsolved)."
   },
   "C0020103": {
    "t": "APU not responding (SB-TSI I2C), attempt 1",
@@ -2359,9 +2534,10 @@
     "SB-TSI I2C bus between southbridge and APU.",
     "0.75 V regulator on the back of the APU (MM3504A00RRE “504X” or RT9048A “RJ=”).",
     "Short on 1.8V_SOC_VDDA (APU, GDDR6, XDPE): low-voltage injection + thermal camera.",
-    "APU supply, balls, die crack."
+    "APU supply, balls, die crack.",
+    "Only two or three lines right at shutdown (sequence 217B): they may come from unplugging. Clear, let the fault happen, read before unplugging."
    ],
-   "cas": "EDM-031 looping with 80810001, 2 s BLOD: APU intact, XDPE replaced without effect (unsolved). EDM-030 with 80810001: small shorted capacitor next to a GDDR6 on 1.8V_SOC_VDDA, replaced, fixed."
+   "cas": "EDM-031 looping with 80810001, 2 s BLOD: APU intact, XDPE replaced without effect (unsolved). EDM-030 with 80810001: small shorted capacitor next to a GDDR6 on 1.8V_SOC_VDDA, replaced, fixed. EDM-010 stuck on a black screen: three C0020303 at sequence 217B, probably written when unplugging and not by the fault (unsolved)."
   },
   "C0028000": {
    "t": "APU unreachable (I2C SB-TSI), rare variant",
@@ -2388,7 +2564,8 @@
   "C00C0303": {
    "t": "VRM controller access, attempt 3",
    "v": [
-    "Same path as C00C0002."
+    "Same path as C00C0002.",
+    "XDPE swapped without effect: check SDA and SCL between the XDPE and the APU; a bus held by the APU keeps the XDPE silent (unconfirmed)."
    ]
   },
   "C0160203": {
@@ -2397,7 +2574,8 @@
    "v": [
     "F7502 on Fat boards, F7004 on Slim.",
     "RT5127 and its EN pin (34).",
-    "Resolder before replacing the chip."
+    "Resolder before replacing the chip.",
+    "DA9081 EN signal missing: it comes from the southbridge."
    ],
    "cas": "EDM-020 at 23 mA: F7502 good, RT5127 resoldered, the board works again."
   },
@@ -2412,16 +2590,21 @@
    "v": [
     "On Slim boards: check the NOR first (three beeps).",
     "HDMI encoder 1.8 V line.",
-    "HDMI encoder (Realtek, Panasonic or Nuvoton depending on the Slim)."
+    "HDMI encoder (Realtek, Panasonic or Nuvoton depending on the Slim).",
+    "Three beeps and a dump other tools call good: verify the identity area checksums."
    ],
-   "cas": "EDM-050 / 052 (CFI-2116): three beeps, log full of this code; reprogramming the NOR brought them back."
+   "cas": "EDM-050 / 052 (CFI-2116): three beeps, log full of this code; reprogramming the NOR brought them back. EDM-040 with three beeps (code not given): encoder swapped without effect, NOR rewritten with a healthy dump and the right board serial, fixed. EDM-052: donor dump, console boots but no Wi-Fi (Wi-Fi identifiers must be carried over)."
   },
   "C0810303": {
    "t": "HDMI encoder: data lines or power",
    "v": [
     "MN864739 HDMI encoder and its lines.",
-    "Encoder 1.8 V supply."
-   ]
+    "Encoder 1.8 V supply.",
+    "TVS diodes on the encoder SDA / SCL: when shorted they read 0 V both ways.",
+    "HDMI 1.8 V and 0.9 V rising then falling: the southbridge may drop their enables when the encoder is in error. Do not blame the regulator straight away.",
+    "New encoder without effect: redo its solder joints, then the HDMI port."
+   ],
+   "cas": "EDM-031 with 80810001: encoder replaced, two shorted TVS diodes on the I2C bus replaced, HDMI port rebuilt; the picture came back, and the last fault was a bad solder joint on an encoder data pin."
   },
   "C0900002": {
    "t": "USB-C PD controller unreachable (also cited on the HDMI side)",
@@ -2434,6 +2617,54 @@
    "t": "USB-C redriver unreachable",
    "v": [
     "USB-C redriver and its bus."
+   ]
+  },
+  "8089403A": {
+   "t": "SSD controller cannot start (EFC)",
+   "v": [
+    "SSD PMIC outputs, then the DDR4.",
+    "Rails fine: check the small resistors around the SSD controller one by one, under the microscope and with a meter.",
+    "Check that 0.75V_SOC_VDDP is enabled (EN of IC7102): without it the APU never starts."
+   ],
+   "cas": "EDM-041, one beep, 110 mA, with 80892003 and 80891001: SSD controller, DDR4 and southbridge swapped without effect; a cracked resistor was the cause, fixed."
+  },
+  "8089400B": {
+   "t": "SSD controller cannot start (EFC), detail unknown",
+   "v": [
+    "SSD PMIC outputs (DA9081 / RT5127), compared with a healthy board.",
+    "A few ohms to ground on the SSD controller side can be normal: do not call it a short too soon.",
+    "Read the neighbouring codes (80891001, 80892003, 80910800)."
+   ],
+   "cas": "EDM-040, one beep then nothing, 80 mA then 0, with 80891001, 80892003 and 80910800 on every press (unsolved)."
+  },
+  "8080001F": {
+   "t": "Shutdown requested by the system, meaning unknown (supply or short cited)",
+   "v": [
+    "Public lists cite a supply or a short, with no explanation and no repaired case.",
+    "Read the neighbouring codes and the sequence first."
+   ]
+  },
+  "808E0109": {
+   "t": "Communication with the EAP (SSD controller), meaning unknown",
+   "v": [
+    "Public lists cite the TPM, with no explanation and no repaired case.",
+    "SSD controller or software, then the TPM and its supply.",
+    "Read the neighbouring codes."
+   ]
+  },
+  "808C4E90": {
+   "t": "USB-C: meaning unknown (supply or short cited)",
+   "v": [
+    "Same approach as 808C4F90: USB-C PD controller and its I2C bus.",
+    "Read the neighbouring codes."
+   ]
+  },
+  "C0900303": {
+   "t": "USB-C PD controller unreachable, attempt 3 (also cited on the HDMI side)",
+   "v": [
+    "Same approach as C0900002.",
+    "Front USB-C port: damaged pins, 5 V line.",
+    "No picture either: HDMI encoder and its I2C bus."
    ]
   },
   "E0000001": {
@@ -2476,6 +2707,14 @@
    "v": [
     "Wait and read again. Not a console fault.",
     "If the code comes back on every read: check the NOR and its bus (hypothesis, unconfirmed)."
+   ]
+  },
+  "808E829A": {
+   "t": "Communication with the EAP (SSD controller), meaning unknown",
+   "v": [
+    "Public lists cite the TPM, with no explanation and no repaired case.",
+    "SSD controller or software, then the TPM and its supply.",
+    "Read the neighbouring codes."
    ]
   }
  }
