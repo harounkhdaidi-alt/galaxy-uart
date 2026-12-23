@@ -1,0 +1,172 @@
+{
+"702": [
+"<b>“AC IN DETECT Low” looping: the console does not see the 12 V mains supply.</b> This is not a silent UART. Follow 12V_MAIN up to the AC detection transistor. Case seen on EDM-033: a jumper from the 12 V of the fan connector made the log readable again. Also look around the coin battery: a leak eats away the 12 V traces.",
+"<b>“AC IN DETECT Low” em loop: o console não vê os 12 V da rede.</b> Não é um UART mudo. Siga o 12V_MAIN até o transistor de detecção da rede. Caso visto em EDM-033: um jumper a partir dos 12 V do conector do ventilador deixou o log legível de novo. Olhe também em volta da bateria: um vazamento corrói as trilhas de 12 V.",
+"<b>“AC IN DETECT Low” en bucle: la consola no ve los 12 V de red.</b> No es un UART mudo. Sigue el 12V_MAIN hasta el transistor de detección de red. Caso visto en EDM-033: un puente desde los 12 V del conector del ventilador volvió a hacer legible el registro. Mira también alrededor de la pila: una fuga corroe las pistas de 12 V."
+],
+"703": [
+"80810001 + 80C00136: Wi-Fi 3.3 V shorted, broken line between the module and the southbridge, or dead Wi-Fi module",
+"80810001 + 80C00136: 3,3 V do Wi-Fi em curto, linha cortada entre o módulo e o southbridge, ou módulo Wi-Fi morto",
+"80810001 + 80C00136: 3,3 V del Wi-Fi en corto, línea cortada entre el módulo y el southbridge, o módulo Wi-Fi muerto"
+],
+"704": [
+"B0088108 / 808B00FF: XDPE controller (repaired case, but one case without effect)",
+"B0088108 / 808B00FF: controlador XDPE (caso reparado, mas um caso sem efeito)",
+"B0088108 / 808B00FF: controlador XDPE (caso reparado, pero un caso sin efecto)"
+],
+"705": [
+"First revision. Standby: TPS53219A then TLV62090 (IC7002). 5 V standby input: F7001. 0.9V_HDMI: made from the 5 V by an RT9048A.",
+"Primeira revisão. Standby: TPS53219A e depois TLV62090 (IC7002). Entrada 5 V de standby: F7001. 0.9V_HDMI: gerado a partir dos 5 V por um RT9048A.",
+"Primera revisión. Reposo: TPS53219A y luego TLV62090 (IC7002). Entrada de 5 V de reposo: F7001. 0.9V_HDMI: generado a partir de los 5 V por un RT9048A."
+],
+"706": [
+"Samsung K4ZAF325BC-SC14 GDDR6 on some boards. Heatsink: the plate sitting on the APU is sometimes only glued, check that it has not come loose.",
+"GDDR6 Samsung K4ZAF325BC-SC14 em algumas placas. Dissipador: a placa que encosta no APU às vezes é só colada, verifique se não se soltou.",
+"GDDR6 Samsung K4ZAF325BC-SC14 en algunas placas. Disipador: la placa que apoya en el APU a veces solo va pegada, comprueba que no se haya soltado."
+],
+"707": [
+"Very close to EDM-030 / 033. Few public schematics. Heatsink: the plate sitting on the APU is sometimes only glued, check that it has not come loose.",
+"Muito próxima das EDM-030 / 033. Poucos esquemas públicos. Dissipador: a placa que encosta no APU às vezes é só colada, verifique se não se soltou.",
+"Muy parecida a las EDM-030 / 033. Pocos esquemas públicos. Disipador: la placa que apoya en el APU a veces solo va pegada, comprueba que no se haya soltado."
+],
+"708": [
+"Close to EDM-030 / 033. Little public information. Heatsink: the plate sitting on the APU is sometimes only glued, check that it has not come loose. No beep and no UART: an open F7003 had cut the NOR's 3.3 V and damaged its data (one repaired case).",
+"Próxima das EDM-030 / 033. Pouca informação pública. Dissipador: a placa que encosta no APU às vezes é só colada, verifique se não se soltou. Sem bip e sem UART: F7003 aberto tinha cortado os 3,3 V da NOR e danificado os dados (um caso reparado).",
+"Cercana a EDM-030 / 033. Poca información pública. Disipador: la placa que apoya en el APU a veces solo va pegada, comprueba que no se haya soltado. Sin pitido ni UART: F7003 abierto había cortado los 3,3 V de la NOR y dañado sus datos (un caso reparado)."
+],
+"709": [
+"TPS2553D (15JL) under the HDMI encoder, opposite side. Extra F7102. Heatsink: the plate sitting on the APU is sometimes only glued, check that it has not come loose. No beep and no light: measure pin 18 of the DA9065 / RT5126 (3.3V_SS_PG2) to ground; about 2.5 Ω on a faulty board, 0.445 V in diode mode once the short was cleared (one case).",
+"TPS2553D (15JL) sob o encoder HDMI, lado oposto. F7102 a mais. Dissipador: a placa que encosta no APU às vezes é só colada, verifique se não se soltou. Sem bip e sem luz: meça o pino 18 do DA9065 / RT5126 (3.3V_SS_PG2) em relação ao terra; cerca de 2,5 Ω numa placa com defeito, 0,445 V em modo diodo depois de eliminado o curto (um caso).",
+"TPS2553D (15JL) bajo el codificador HDMI, lado opuesto. F7102 adicional. Disipador: la placa que apoya en el APU a veces solo va pegada, comprueba que no se haya soltado. Sin pitido ni luz: mide el pin 18 del DA9065 / RT5126 (3.3V_SS_PG2) a masa; unos 2,5 Ω en una placa averiada, 0,445 V en modo diodo una vez eliminado el corto (un caso)."
+],
+"710": [
+"RTD2175P. Close to EDM-040. Standby 5 V: TPS53219A, EN taken from a divider on the 12 V (≈ 50 kΩ to ground and ≈ 2.8 V in standby on a healthy board; EN at a few ohms: remove the TPS53219A before blaming its neighbours; probable, one case). No picture and no code: TPS2553 pin 6 at 0 V in standby, then a leaking RTD2175P; healthy port values: pin 13 at 2.9 V, pins 15, 16, 18 at 0 V in standby and 5 V when on. USB-C multiplexer: pins 4, 5 and 29 do not measure like on an EDM-041.",
+"RTD2175P. Próxima da EDM-040. 5 V de standby: TPS53219A, EN vindo de um divisor no 12 V (≈ 50 kΩ ao terra e ≈ 2,8 V em standby numa placa boa; EN a poucos ohms: retire o TPS53219A antes de culpar os vizinhos; provável, um caso). Sem imagem e sem código: TPS2553 pino 6 a 0 V em standby, depois fuga do RTD2175P; valores bons da porta: pino 13 a 2,9 V, pinos 15, 16, 18 a 0 V em standby e 5 V ligado. Multiplexador USB-C: os pinos 4, 5 e 29 não se medem como numa EDM-041.",
+"RTD2175P. Cercana a EDM-040. 5 V de reposo: TPS53219A, EN tomado de un divisor sobre los 12 V (≈ 50 kΩ a masa y ≈ 2,8 V en reposo en una placa sana; EN a pocos ohmios: retira el TPS53219A antes de culpar a los vecinos; probable, un caso). Sin imagen y sin código: TPS2553 pin 6 a 0 V en reposo, luego fuga del RTD2175P; valores sanos del puerto: pin 13 a 2,9 V, pines 15, 16, 18 a 0 V en reposo y 5 V encendida. Multiplexor USB-C: los pines 4, 5 y 29 no se miden como en una EDM-041."
+],
+"711": [
+"No beep and no UART answer: measure 3.3 V on pin 8 of the NOR, console plugged in and off. If it is missing, check {F7003}. Fuse replaced and still silent: the NOR may be corrupted, read it back and repair it (EDM-032, one repaired case).",
+"Sem bip e sem resposta UART: meça os 3,3 V no pino 8 da NOR, console na tomada e desligado. Se faltar, verifique {F7003}. Fusível trocado e continua mudo: a NOR pode ter se corrompido, releia e repare (EDM-032, um caso reparado).",
+"Sin pitido ni respuesta UART: mide los 3,3 V en el pin 8 de la NOR, consola enchufada y apagada. Si faltan, comprueba {F7003}. Fusible cambiado y sigue muda: la NOR puede haberse corrompido, vuelve a leerla y repárala (EDM-032, un caso reparado)."
+],
+"712": [
+"Reinstall failing with CE-120239-7 and a NOR without a serial number: start again from a healthy dump of the same model, with the console's own serial number and Wi-Fi MAC (PS5 Pro, one repaired case). Rewriting only these identifiers in the old dump was not enough on a Slim.",
+"Reinstalação que falha com CE-120239-7 e NOR sem número de série: recomece com um dump bom do mesmo modelo, com o número de série e o MAC do Wi-Fi do próprio console (PS5 Pro, um caso reparado). Reescrever só esses identificadores no dump antigo não bastou num Slim.",
+"Reinstalación que falla con CE-120239-7 y NOR sin número de serie: parte de un dump sano del mismo modelo, con el número de serie y la MAC Wi-Fi de la propia consola (PS5 Pro, un caso reparado). Reescribir solo esos identificadores en el dump antiguo no bastó en una Slim."
+],
+"713": [
+"EDM-04x: copying NOR section A over a damaged section B was not enough in the only published case. Always keep the original dump.",
+"EDM-04x: copiar a seção A da NOR sobre a seção B danificada não bastou no único caso publicado. Guarde sempre o dump original.",
+"EDM-04x: copiar la sección A de la NOR sobre la sección B dañada no bastó en el único caso publicado. Guarda siempre el dump original."
+],
+"714": [
+"New DA9065 / RT5126 whose 1.15 V (pins 31-32) drops straight away: check the capacitors of this output, then suspect the southbridge, even with no short measured (EDM-040, one case fixed by replacing both).",
+"DA9065 / RT5126 novo cujo 1,15 V (pinos 31-32) cai na hora: verifique os capacitores dessa saída e depois suspeite do southbridge, mesmo sem curto medido (EDM-040, um caso reparado trocando os dois).",
+"DA9065 / RT5126 nuevo cuyo 1,15 V (pines 31-32) cae enseguida: comprueba los condensadores de esa salida y luego sospecha del southbridge, aunque no se mida ningún corto (EDM-040, un caso reparado cambiando ambos)."
+],
+"715": [
+"After a replacement: too much flux under the chip can freeze the console (one case).",
+"Depois de uma troca: fluxo demais sob o chip pode travar o console (um caso).",
+"Tras un cambio: demasiado flux bajo el chip puede congelar la consola (un caso)."
+],
+"716": [
+"A few ohms to ground on the SSD controller or APU side can be normal: compare with a healthy board before calling it a short.",
+"Alguns ohms ao terra do lado do controlador SSD ou do APU podem ser normais: compare com uma placa boa antes de concluir que é curto.",
+"Unos pocos ohmios a masa en el lado del controlador SSD o del APU pueden ser normales: compara con una placa sana antes de concluir que hay un corto."
+],
+"717": [
+"All chips heat the same: press lightly on one chip at a time while booting; the one that changes the BLOD duration is the suspect (one repaired case).",
+"Todos os chips aquecem igual: pressione de leve um chip por vez durante a partida; o que muda a duração do BLOD é o suspeito (um caso reparado).",
+"Todos los chips calientan igual: presiona suavemente un chip cada vez durante el arranque; el que cambia la duración del BLOD es el sospechoso (un caso reparado)."
+],
+"718": [
+"Update always crashing at the same percentage, with no UART code: think of the GDDR6 (EDM-030, 27 %, SU-101265-5: stable after replacing the bank 2 chip).",
+"Atualização que sempre trava na mesma porcentagem, sem código UART: pense na GDDR6 (EDM-030, 27 %, SU-101265-5: estável após trocar o chip do banco 2).",
+"Actualización que siempre se cuelga en el mismo porcentaje, sin código UART: piensa en la GDDR6 (EDM-030, 27 %, SU-101265-5: estable tras cambiar el chip del banco 2)."
+],
+"719": [
+"Encoder SDA / SCL in diode mode: 0 V both ways, check the TVS diodes on this bus (one repaired case).",
+"SDA / SCL do encoder em modo diodo: 0 V nos dois sentidos, verifique os diodos TVS desse barramento (um caso reparado).",
+"SDA / SCL del codificador en modo diodo: 0 V en ambos sentidos, comprueba los diodos TVS de ese bus (un caso reparado)."
+],
+"720": [
+"New encoder and still no picture: redo its solder joints pin by pin, then the HDMI port; normal readings are not enough to clear it.",
+"Encoder novo e ainda sem imagem: refaça as soldas pino a pino, depois a porta HDMI; medidas normais não bastam para inocentá-lo.",
+"Codificador nuevo y sigue sin imagen: repasa sus soldaduras pin a pin, luego el puerto HDMI; unas medidas normales no bastan para descartarlo."
+],
+"721": [
+"EDM-010: a short on 0.9V_HDMI (RT9048A) may come from the encoder itself.",
+"EDM-010: um curto em 0.9V_HDMI (RT9048A) pode vir do próprio encoder.",
+"EDM-010: un corto en 0.9V_HDMI (RT9048A) puede venir del propio codificador."
+],
+"722": [
+"Slim with a dead RTD2175P: adapter board to an MN864739, with the NOR to be adapted (unconfirmed).",
+"Slim com RTD2175P morto: placa adaptadora para MN864739, com a NOR a adaptar (a confirmar).",
+"Slim con RTD2175P muerto: placa adaptadora a MN864739, con la NOR por adaptar (por confirmar)."
+],
+"723": [
+"One case fixed by reballing all eight GDDR6 (80802205).",
+"Um caso resolvido com reballing das oito GDDR6 (80802205).",
+"Un caso reparado con el reballing de las ocho GDDR6 (80802205)."
+],
+"724": [
+"Read the sequence (2013 = PG2 bus error) and the APU temperature in the line.",
+"Leia a sequência (2013 = erro do barramento PG2) e a temperatura do APU na linha.",
+"Lee la secuencia (2013 = error del bus PG2) y la temperatura del APU en la línea."
+],
+"725": [
+"APU at normal temperature: this is not overheating.",
+"APU em temperatura normal: não é superaquecimento.",
+"APU a temperatura normal: no es un sobrecalentamiento."
+],
+"726": [
+"To check: GDDR6 supply and heat pattern, then the APU.",
+"A verificar: alimentação e aquecimento das GDDR6, depois o APU.",
+"A comprobar: alimentación y calentamiento de las GDDR6, luego el APU."
+],
+"727": [
+"Seen on an EDM-010 with CE-108262-9 and on a Slim with a Realtek encoder. The EDM-010 repairer later reported fixing an 80802205 console by reballing all the GDDR6.",
+"Visto numa EDM-010 com CE-108262-9 e num Slim com encoder Realtek. O técnico da EDM-010 relatou depois ter resolvido um console com 80802205 fazendo reballing de todas as GDDR6.",
+"Visto en una EDM-010 con CE-108262-9 y en una Slim con codificador Realtek. El técnico de la EDM-010 cuenta después que reparó una consola con 80802205 haciendo reballing de todas las GDDR6."
+],
+"728": [
+"Shutdown requested by the system during use (808022 family)",
+"Desligamento pedido pelo sistema durante o uso (família 808022)",
+"Apagado pedido por el sistema durante el uso (familia 808022)"
+],
+"729": [
+"Meaning unknown: note the sequence and the state (FFFF0001 = standby).",
+"Significado desconhecido: anote a sequência e o estado (FFFF0001 = standby).",
+"Significado desconocido: anota la secuencia y el estado (FFFF0001 = reposo)."
+],
+"730": [
+"Unverified lead: SSD PMIC (DA9081) outputs, as with 8091xxxx.",
+"Pista não verificada: saídas do PMIC do SSD (DA9081), como nos 8091xxxx.",
+"Pista sin verificar: salidas del PMIC del SSD (DA9081), como en los 8091xxxx."
+],
+"731": [
+"Seen with a safe-mode loop and a failing reinstall.",
+"Visto com bloqueio no modo de segurança e reinstalação que falha.",
+"Visto con bloqueo en modo seguro y una reinstalación que falla."
+],
+"732": [
+"Same failure (CE-120239-7) fixed on a PS5 Pro with a healthy NOR dump carrying the console's own identifiers.",
+"Mesma falha (CE-120239-7) resolvida num PS5 Pro com um dump NOR bom com os identificadores do próprio console.",
+"Mismo fallo (CE-120239-7) reparado en una PS5 Pro con un dump NOR sano con los identificadores de la propia consola."
+],
+"733": [
+"Lead: on an EDM-030, a reinstall stuck around 27 % with no UART code came from a GDDR6.",
+"Pista: numa EDM-030, uma reinstalação travada por volta de 27 % sem código UART vinha de uma GDDR6.",
+"Pista: en una EDM-030, una reinstalación bloqueada hacia el 27 % sin código UART venía de una GDDR6."
+],
+"734": [
+"EDM-040 (CFI-2016): 80930110, 80930130, 80931103, sequence 2179 (unsolved).",
+"EDM-040 (CFI-2016): 80930110, 80930130, 80931103, sequência 2179 (não resolvido).",
+"EDM-040 (CFI-2016): 80930110, 80930130, 80931103, secuencia 2179 (sin resolver)."
+],
+"735": [
+"Unknown error (8093 family), logged in standby",
+"Erro desconhecido (família 8093), registrado em standby",
+"Error desconocido (familia 8093), registrado en reposo"
+]
+}

@@ -12,7 +12,7 @@ Object.keys(X.ZONES).forEach(add);Object.values(X.SYS_STATE).forEach(add);Object
 [0,1,5,0x10,0x20,0x40,0x41,0x50,0xC0,0xFF].forEach(v=>add(X.OS_STATE(v)));add("OS éteint");
 Object.values(X.UPCAUSE).forEach(add);Object.values(X.DEVPM).forEach(add);Object.values(X.BOARDS).forEach(b=>add(b.n));
 Object.values(X.CONSO).forEach(c=>add(c.lbl));Object.values(X.SYMPTOMS).forEach(c=>add(c.lbl));Object.values(X.ZONE_STEPS).flat().forEach(add);
-const famCodes=['80801120','808011F7','80801504','80801640','E1000000','E2000000','80050000','80060000','80800099','80830099','80871099','80870099','80880000','80890000','808A0050','808B0001','808C0001','808D0009','808E0009','808F0009','80900001','80910002','80C00199','80D00102','B0000001','C0010303','C00B0303','C0990303','E3000000','01234567'];
+const famCodes=['80801120','808011F7','80801504','80801640','E1000000','E2000000','80050000','80060000','80800099','80830099','80871099','80870099','80880000','80890000','808A0050','808B0001','808C0001','808D0009','808E0009','808F0009','80900001','80910002','80C00199','80D00102','B0000001','C0010303','C00B0303','C0990303','E3000000','01234567','80802205','80930110'];
 for(const c of famCodes){const f=X.FAMILIES.find(f=>f.re.test(c));if(!f)continue;const v=f.v(c);v.forEach(add);if(f.n)add(f.n);add(typeof f.t==='function'?f.t(c):f.t);}
 add("Code inconnu de la base");add("Noter le code avec la révision de carte et le symptôme, et l'ajouter dans « Mes notes ».");
 ["SoC principal (I2C)","SoC principal (I2C SB-TSI)","SoC principal (SB-RMI)","mémoire flash série (NOR)","contrôleur VRM","PMIC du sous-système","contrôleur SSD","potentiomètre","PCIe","PMIC du SSD","encodeur HDMI","contrôleur PD USB-C","multiplexeur USB/DP","redriver USB-C"].forEach(add);
