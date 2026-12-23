@@ -18,7 +18,7 @@
 
 ---
 
-## ✅ VERSION 4.2, FREE AND OPEN SOURCE
+## ✅ VERSION 4.2.1, FREE AND OPEN SOURCE
 
 **Galaxy UART Pro** reads the PS5 error log over UART and helps you decide where to look on the board.
 
@@ -51,7 +51,7 @@ Everything we know about these faults, **we learned on the Internet**, thanks to
 For anyone getting started with PS5 repair, everything we prepared is in a single ZIP, in French:
 
 * **Diagnostic guide**: method, boot sequence, current draw, symptoms, fuses, components
-* **List of the 146 UART codes**, with the checks to do
+* **List of the 157 UART codes**, with the checks to do
 * **Workshop sheet** to print
 * **The software**
 
@@ -63,7 +63,7 @@ For anyone getting started with PS5 repair, everything we prepared is in a singl
 
 * **UART reader**: works with a 3.3 V USB-serial adapter (CH340, CP2102, FT232), reads the whole log and checks every line.
 * **Live**: press the power button and each code shows up the moment the board writes it.
-* **Full decoding**: 146 exact codes, plus code families (GDDR6, SSD PMIC, C0… access errors), with the boot stage reached and the temperatures.
+* **Full decoding**: 157 exact codes, plus code families (GDDR6, SSD PMIC, C0… access errors), with the boot stage reached and the temperatures.
 * **Diagnostic assistant**: combines the codes, the symptom, the bench current and the board revision. It ranks the suspect areas and gives the checks in order.
 * **Incidents**: separates the cause of the fault from the codes that are only consequences.
 * **NOR**: reads the log from a 2 MB dump, checks the health of the dump and guides programming step by step.
@@ -92,7 +92,7 @@ For anyone getting started with PS5 repair, everything we prepared is in a singl
 ## 🚀 GETTING STARTED
 
 * **In your browser (recommended)**: open the [online version](https://harounkhdaidi-alt.github.io/galaxy-uart/) in Chrome or Edge, on a computer. Nothing to install.
-* **Windows program (optional)**: download `GalaxyUART-4.2-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
+* **Windows program (optional)**: download `GalaxyUART-4.2.1-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
 * **Mac and Linux**: download `index.html` and open it in Chrome or Edge.
 * **Documentation (in French)**: `Pack-PS5-Galaxy-Academy-FR.zip` in [Releases](../../releases/latest), with the diagnostic guide, the code list and a printable workshop sheet.
 

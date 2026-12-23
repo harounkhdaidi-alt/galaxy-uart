@@ -18,7 +18,7 @@
 
 ---
 
-## ✅ VERSION 4.2, GRATUITE ET OPEN SOURCE
+## ✅ VERSION 4.2.1, GRATUITE ET OPEN SOURCE
 
 **Galaxy UART Pro** lit le journal d'erreurs de la PS5 par l'UART et t'aide à savoir où chercher sur la carte.
 
@@ -51,7 +51,7 @@ Tout ce qu'on sait sur ces pannes, **on l'a appris sur Internet**, grâce aux r�
 Pour ceux qui démarrent dans la PS5, tout ce qu'on a préparé tient dans un seul ZIP, en français :
 
 * **Guide de diagnostic** : méthode, séquence de démarrage, consommations, symptômes, fusibles, composants
-* **Liste des 146 codes UART**, avec les contrôles à faire
+* **Liste des 157 codes UART**, avec les contrôles à faire
 * **Fiche d'atelier** à imprimer
 * **Le logiciel**
 
@@ -63,7 +63,7 @@ Pour ceux qui démarrent dans la PS5, tout ce qu'on a préparé tient dans un se
 
 * **Lecture UART** : se branche sur un adaptateur USB-série 3,3 V (CH340, CP2102, FT232), lit tout le journal et vérifie chaque ligne.
 * **En direct** : tu appuies sur le bouton de la console, et chaque code s'affiche au moment où la carte l'écrit.
-* **Décodage complet** : 146 codes exacts, plus les familles de codes (GDDR6, PMIC du SSD, erreurs d'accès C0…), avec l'étape de démarrage atteinte et les températures.
+* **Décodage complet** : 157 codes exacts, plus les familles de codes (GDDR6, PMIC du SSD, erreurs d'accès C0…), avec l'étape de démarrage atteinte et les températures.
 * **Assistant de diagnostic** : croise les codes, le symptôme, la consommation sur banc et la révision de la carte. Il classe les zones suspectes et donne l'ordre des contrôles.
 * **Incidents** : sépare la cause de la panne des codes qui n'en sont que la conséquence.
 * **NOR** : lit le journal dans un dump de 2 Mo, contrôle la santé du dump et guide la programmation étape par étape.
@@ -92,7 +92,7 @@ Pour ceux qui démarrent dans la PS5, tout ce qu'on a préparé tient dans un se
 ## 🚀 DÉMARRER
 
 * **Dans le navigateur (recommandé)** : ouvre la [version en ligne](https://harounkhdaidi-alt.github.io/galaxy-uart/) dans Chrome ou Edge, sur un ordinateur. Rien à installer.
-* **Programme Windows (facultatif)** : télécharge `GalaxyUART-4.2-Windows.zip` dans les [Releases](../../releases/latest), décompresse-le et double-clique sur `GalaxyUART.exe`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires*, puis sur *Exécuter quand même* : le programme n'est pas signé.
+* **Programme Windows (facultatif)** : télécharge `GalaxyUART-4.2.1-Windows.zip` dans les [Releases](../../releases/latest), décompresse-le et double-clique sur `GalaxyUART.exe`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires*, puis sur *Exécuter quand même* : le programme n'est pas signé.
 * **Mac et Linux** : télécharge `index.html` et ouvre-le dans Chrome ou Edge.
 * **Documentation en français** : `Pack-PS5-Galaxy-Academy-FR.zip` dans les [Releases](../../releases/latest), avec le guide de diagnostic, la liste des codes et une fiche d'atelier à imprimer.
 

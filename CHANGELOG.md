@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.2.1 — 2026-12-23
+
+Database release, built on the public 4.2. The program itself, the UART reader and the NOR tab are unchanged.
+
+- **Real repair cases added to existing codes:** 80800022 (now confirmed, two independent repairs: when every GDDR6 heats the same, pressing one chip at a time while booting points to the bad one, and the code may become 808011xx after a reflow), C0810303 (shorted TVS diodes on the HDMI encoder I2C bus, then a bad solder joint on a data pin), C0810002 (NOR rewritten with the right board serial; donor dump without Wi-Fi), 80C00136 (dead Wi-Fi module), 80870003, 80800000 (a single GDDR6), B0088108 (counter-example: XDPE swapped without effect), 8081001A.
+- **More checks on:** 80891001, 80892003, C00C0303, C0160203, C0020303 (lines that may be written by unplugging), 808B0027, 80000001, 80801F12, 80000009, 80871062.
+- **New codes (157 in total):** 8089403A (SSD controller cannot start, repaired case: a cracked resistor), 8089400B, C0900303, and eight codes that public lists only label without explaining them: 80802442, 80802471, 80802660, 80802669, 8080001F, 808E0109, 808E829A, 808C4E90. These say “meaning unknown” and are marked unconfirmed.
+- **New families (unconfirmed):** 808022xx (shutdown requested by the system during use; one case fixed by reballing all GDDR6) and 8093xxxx (unknown, logged in standby).
+- **Check steps from repaired cases:** NOR (console completely silent: check 3.3 V on NOR pin 8 and F7003 first, EDM-032; reinstall failing with CE-120239-7: healthy dump of the same model with the console's own serial and Wi-Fi MAC, PS5 Pro), memory (press one chip at a time; update always crashing at the same percentage with no code), HDMI (TVS diodes, encoder solder joints), southbridge (1.15 V of a new DA9065 / RT5126 dropping), SSD (a few ohms to ground can be normal). Notes for EDM-010, 030, 031, 032, 033 and 044.
+- **Cross diagnostic assistant:** “AC IN DETECT Low” also points to a leaking coin battery; 80810001 + 80C00136 includes a dead Wi-Fi module; the XDPE rule mentions the case without effect.
+- Translations: all new texts in English, Português (Brasil) and Español (`tr/t7.json`).
+- French pack updated: list of the 157 codes and software 4.2.1.
+
 ## 4.2 — first public release on GitHub
 
 - The community repository is set by default, so *Share with the community* and the code database update work without any setting. The app downloads the public code list at start-up; it never uploads anything by itself.
