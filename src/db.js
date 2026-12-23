@@ -4,7 +4,7 @@
    g : gravité 0 info · 1 faible · 2 moyenne · 3 forte
    k : fiabilité  c = confirmé (plusieurs sources ou cas réels) · p = probable · i = à confirmer
    z : zone · t : titre · v : à contrôler · cas : cas réels · n : note                */
-const DB_VERSION = "4.2.1 · 2026-12-23";
+const DB_VERSION = "4.2.2 · 2026-12-23";
 
 const ZONES = {
   "Info":"#64748b","Alim":"#f59e0b","VRM":"#f97316","Thermique":"#ef4444","Mémoire":"#a855f7",

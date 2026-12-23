@@ -3,8 +3,10 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
-const VERSION="4.2.1";
-const settings=()=>Object.assign({repo:"harounkhdaidi-alt/galaxy-uart",autoUpdate:true},store.get("gu_settings",{}));
+const VERSION="4.2.2";
+const REPO="harounkhdaidi-alt/galaxy-uart";
+// Case vide = dépôt officiel : avant la 4.2, fermer « À propos » enregistrait un dépôt vide, et les mises à jour s'arrêtaient.
+const settings=()=>{const s=Object.assign({repo:REPO,autoUpdate:true},store.get("gu_settings",{}));if(!s.repo)s.repo=REPO;return s;};
 translateStatic(document.body);
 $("#dbv").textContent=DB_VERSION;$("#appv").textContent="v"+VERSION+" · ";
 
