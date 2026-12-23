@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
-const VERSION="4.2";
+const VERSION="4.2.1";
 const settings=()=>Object.assign({repo:"harounkhdaidi-alt/galaxy-uart",autoUpdate:true},store.get("gu_settings",{}));
 translateStatic(document.body);
 $("#dbv").textContent=DB_VERSION;$("#appv").textContent="v"+VERSION+" · ";
@@ -97,7 +97,7 @@ function log(cls,txt,cs){const d=document.createElement("div");d.className=cls;
   d.textContent=($("#tTime").checked?`[${new Date().toLocaleTimeString()}] `:"")+(cls==="tx"?"→ ":cls==="rx"?"← ":"• ")+txt;
   if(cs!=null){const b=document.createElement("span");b.className="cs "+(cs?"y":"n");b.textContent=cs?"✓":"✗ checksum";d.appendChild(b);}
   term.appendChild(d);if(term.childNodes.length>4000)term.removeChild(term.firstChild);term.scrollTop=term.scrollHeight;}
-const ACIN_MSG=()=>T("<b>« AC IN DETECT Low » en boucle : la console ne voit pas le 12 V secteur.</b> Ce n'est pas un UART muet. Suis le 12V_MAIN jusqu'au transistor de détection secteur. Cas vu sur EDM-033 : un pont depuis le 12 V du connecteur ventilateur a rendu le journal lisible.");
+const ACIN_MSG=()=>T("<b>« AC IN DETECT Low » en boucle : la console ne voit pas le 12 V secteur.</b> Ce n'est pas un UART muet. Suis le 12V_MAIN jusqu'au transistor de détection secteur. Cas vu sur EDM-033 : un pont depuis le 12 V du connecteur ventilateur a rendu le journal lisible. Regarder aussi autour de la pile : une fuite ronge les pistes 12 V.");
 function onLine(l){
   rxLines++;const {text,ok}=splitCs(l);log("rx",l,ok);
   if(/UART CMD READY/i.test(text)){if(!ps5Seen){ps5Seen=true;setStatus(link.kind==="sim"?"sim ps5":"ps5",T("PS5 détectée"));$("#hint").textContent=T("PS5 prête : clique sur « Lire le journal ».");}if(liveHook)liveHook("ready");}
@@ -330,10 +330,10 @@ function diagnose(entries,d){
   const seen={};inc.forEach(g=>g.es.forEach(e=>{const w=e.info.g*(e===g.root?2:0.6)*(e.code==="80000009"?0.2:1);seen[e.code]=seen[e.code]||{w:0,e};seen[e.code].w+=w;}));
   Object.values(seen).forEach(({w,e})=>add(e.info.z,Math.min(w,14),T("code {c}",{c:e.code})));
   const has=re=>real.some(e=>re.test(e.code));
-  if(has(/^80810001$/)&&has(/^80C00136$/))add("Wi-Fi/BT",10,T("80810001 + 80C00136 : 3,3 V du Wi-Fi en court ou ligne coupée entre le module et le southbridge"));
+  if(has(/^80810001$/)&&has(/^80C00136$/))add("Wi-Fi/BT",10,T("80810001 + 80C00136 : 3,3 V du Wi-Fi en court, ligne coupée entre le module et le southbridge, ou module Wi-Fi mort"));
   if(has(/^80810001$/)&&has(/^C002/)){add("APU",6,"80810001 + C002xxxx");add("Alim",5,T("80810001 + C002xxxx : court sur 1.8V_SOC_VDDA ou régulateur 0,75 V (cas réparés)"));}
   if(has(/^80810001$/)&&has(/^C016/))add("SSD",6,T("80810001 + C016xxxx : PMIC du SSD et son fusible"));
-  if(has(/^B0088108$/)||(has(/^808B00FF$/)&&has(/^C002/)))add("VRM",8,T("B0088108 / 808B00FF : contrôleur XDPE (cas réparé)"));
+  if(has(/^B0088108$/)||(has(/^808B00FF$/)&&has(/^C002/)))add("VRM",8,T("B0088108 / 808B00FF : contrôleur XDPE (cas réparé, mais un cas sans effet)"));
   if(has(/^8006/)&&has(/^C002/))add("VRM",4,T("VRM du GPU + APU muet : MOSFET de phase (cas réparés)"));
   if(has(/^808015/)||has(/^80801F12$/))add("APU",4,T("GDDR6 sans effet dans des cas réparés : rebillage de l'APU"));
   if(has(/^80(87|89)/)&&has(/^8091/))add("SSD",8,T("contrôleur + PMIC du SSD"));
