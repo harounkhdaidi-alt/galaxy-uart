@@ -4,6 +4,8 @@
 
 ## GALAXY ACADEMY 🇫🇷
 
+**Créé par Haroun Khdaidi**, réparateur en microsoudure
+
 > **⚠️ VERSION DE TEST : PAS ENCORE VALIDÉE SUR UNE VRAIE PS5.** Pour l'instant, elle a seulement été contrôlée avec le simulateur et une fausse PS5 sur port série. Vérifie chaque résultat avant de changer une pièce, et dis-nous ce que tu trouves dans une [issue](../../issues).
 
 <p align="center">
@@ -157,9 +159,9 @@ Une ⭐, un partage ou un cas de panne, ça aide aussi.
 
 ## 👨‍🔧 QUI EST DERRIÈRE
 
-**Galaxyphone / Galaxy Academy**, atelier de microsoudure à La Ferté-Saint-Aubin, en France.
+**Haroun Khdaidi**, réparateur en microsoudure, atelier **Galaxyphone / Galaxy Academy** à La Ferté-Saint-Aubin, en France.
 
-Le décodage s'appuie sur le travail public de la communauté : psdevwiki, repair.wiki, GBAtemp, Badcaps, TronicsFix, TheCod3r, amoamare, andy-man et d'autres. Merci à eux. La liste complète est dans [CREDITS.md](CREDITS.md).
+Le décodage s'appuie sur le travail public de la communauté : psdevwiki, repair.wiki, GBAtemp, Badcaps, TronicsFix, TheCod3r, amoamare, andy-man et d'autres. Merci à eux. La liste complète, avec les membres qui ont partagé leurs réparations, est dans [CREDITS.md](CREDITS.md).
 
 **Licence** : [GNU GPL v3](LICENSE). Tu peux utiliser, partager et améliorer l'outil ; une version modifiée que tu distribues doit garder la même licence.
 

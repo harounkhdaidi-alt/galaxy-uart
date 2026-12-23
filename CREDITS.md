@@ -1,6 +1,6 @@
 # Credits
 
-Galaxy UART Pro is written by **Galaxyphone / Galaxy Academy** (La Ferté-Saint-Aubin, France). The code is original; the technical knowledge it relies on was published by the community. Thank you to:
+Galaxy UART Pro is created by **Haroun Khdaidi**, **Galaxyphone / Galaxy Academy** (La Ferté-Saint-Aubin, France). The code is original; the technical knowledge it relies on was published by the community. Thank you to:
 
 - **psdevwiki** and **repair.wiki** — southbridge error codes, EMC errlogs, UART fault-finding guides.
 - **gbatemp** (PS5 UART commands thread, stetofix and contributors), **Badcaps**, **TronicsFix**, **iFixit Answers** — protocol discovery, real repair cases.
@@ -12,5 +12,34 @@ Galaxy UART Pro is written by **Galaxyphone / Galaxy Academy** (La Ferté-Saint-
 - **Liams-Electronics-Lab** (PS5-Error-Codes) and **Dejan-Port** (PS5-UART-GUI) — public code lists used to spot codes missing from our database (E2/E3 families, 8083xxxx).
 - **Console Therapy** (Simon) — PS5 repair videos ([YouTube](https://www.youtube.com/@ConsoleTherapy)), [PS5 UART code database](https://consoletherapy.co.uk/ps5-uart-database/), and feedback on version 4.2: clearer test warning, browser version first.
 - **MeoWDev-MOD** (ps5-hdmi-tool) and **InfinityGames** (PS5-HDMI-Converter) — identity block checksums.
+
+## Repairs shared by the community
+
+These members posted the repairs behind some of our codes and check steps. Each link leads to their own words.
+
+| Fault | Board | Shared by | Source |
+|---|---|---|---|
+| 80800022: bad GDDR6 found by pressing one chip at a time | EDM-010 | **GTI_Hatzer** | [TronicsFix](https://www.tronicsfixforum.com/t/solution-ps5-edm-010-80800022-2-second-blod/17410) |
+| 80800022: GDDR6 of bank 3 heating differently | not stated | **karatefeet** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-with-uart-error-80800022-edm-010/17526) |
+| 80801F12: APU reballed | EDM-030 | **laotoulyh** | [GBAtemp](https://gbatemp.net/threads/ps5-digital-edm-030-2-sec-blod-cracked-gddr6-ram-80800022.680328/) |
+| C0020303 + 80810001: shorted capacitor next to a GDDR6 | EDM-030 | **Jucadt** | [TronicsFix](https://www.tronicsfixforum.com/t/help-needed-shorted-pad-behind-f7502-edm-030/16632) |
+| 80050000: VRM MOSFETs replaced | EDM-051 | **Repairman** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-edm-051-blood-1-second/16560) |
+| 80060004: one GPU phase MOSFET | EDM-033 | **Takezo-San** | [GBAtemp](https://gbatemp.net/threads/uart-code-80060004-1sec-blod-unknown-code-solved.670378/) |
+| B0088108: faulty XDPE | not stated | **stetofix** | [GBAtemp](https://gbatemp.net/threads/ps5-edm-031-uart-error-80050003-more.680132/) |
+| 80870003 + 80910A02: DDR4, southbridge and DA9081 | EDM-033 | **AleMar** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-edm-033-no-power-no-beep-repeated-ac-in-detect-low-over-uart/17369) |
+| 8089403A: cracked resistor | EDM-041 | see the thread | [Badcaps](https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3855086-ps5-slim-edm-041-1-beep-no-power-uart-8089403a) |
+| 1.15 V of the DA9065 dropping: capacitors and southbridge | EDM-040 | **dahan** | [GBAtemp](https://gbatemp.net/threads/ps5-edm-040-no-boot-da9065-defect.683668/) |
+| C0810303: TVS diodes, then a solder joint of the HDMI encoder | EDM-031 | **Zico56** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-with-c0810303-uart-error-replaced-hdmi-ic-but-problem-not-solved/16913) |
+| Three beeps: NOR rewritten with the right board serial | EDM-040 | **TeoKarafou**, helped by **stetofix** | [GBAtemp](https://gbatemp.net/threads/ps5-edm-040-3-beep-when-plug-power.686231/) |
+| CE-120239-7: NOR without a serial number | PS5 Pro | **Jrd5962** | [GBAtemp](https://gbatemp.net/threads/ps5-slim-stuck-in-safe-mode-ce-120239-7.673407/page-4) |
+| No beep, no UART: F7003 and damaged NOR | EDM-032 | **gmorb** | [NOR Studio](https://github.com/gmorb/nor-studio) |
+| 80C00136: broken line to the Wi-Fi module | EDM-010 | **gentleginger** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-edm-010-standby-270ma-for-20s-then-drops-to-2ma/17524) |
+| 80C00136: dead Wi-Fi module | EDM-051 | **Eemil** | [GBAtemp](https://gbatemp.net/threads/ps5-slim-cfi-2116-wifi-module.686543/) |
+| 80D004FD: ripped pad under the Wi-Fi module | EDM-040 | **stetofix** | [GBAtemp](https://gbatemp.net/threads/ps5-slim-edm-040-error-80d004fd.681262/) |
+| SU-101265-5: update always stopping at the same percentage | EDM-030 | see the thread | [Badcaps](https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3911927-ps5-stuck-in-safe-mode-su-101265-5-while-preparing-to-update-system-software) |
+
+Thank you also to **jkyoho** and **stetofix** (GBAtemp) and **Calvin** (TronicsFix), who answer in many of these threads.
+
+This list is not complete. If one of your repairs is in the tool and your name is missing, tell us in an [issue](https://github.com/harounkhdaidi-alt/galaxy-uart/issues).
 
 Descriptions in the database are rewritten in our own words. If you are one of these authors and want something changed, open an issue.

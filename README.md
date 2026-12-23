@@ -4,6 +4,8 @@
 
 ## GALAXY ACADEMY 🇫🇷
 
+**Created by Haroun Khdaidi**, microsoldering repairer
+
 > **⚠️ TEST VERSION: NOT YET VALIDATED ON A REAL PS5.** So far it has only been checked with the simulator and a fake PS5 on a serial port. Double-check every result before you replace a part, and tell us what you find in an [issue](../../issues).
 
 <p align="center">
@@ -157,9 +159,9 @@ A ⭐, a share or a fault report helps too.
 
 ## 👨‍🔧 WHO IS BEHIND IT
 
-**Galaxyphone / Galaxy Academy**, a microsoldering workshop in La Ferté-Saint-Aubin, France.
+**Haroun Khdaidi**, microsoldering repairer, **Galaxyphone / Galaxy Academy** workshop in La Ferté-Saint-Aubin, France.
 
-Decoding relies on the public work of the community: psdevwiki, repair.wiki, GBAtemp, Badcaps, TronicsFix, TheCod3r, amoamare, andy-man and others. Thank you. The full list is in [CREDITS.md](CREDITS.md).
+Decoding relies on the public work of the community: psdevwiki, repair.wiki, GBAtemp, Badcaps, TronicsFix, TheCod3r, amoamare, andy-man and others. Thank you. The full list, with the members who shared their repairs, is in [CREDITS.md](CREDITS.md).
 
 **Licence**: [GNU GPL v3](LICENSE). You can use, share and improve the tool; a modified version that you distribute must keep the same licence.
 
