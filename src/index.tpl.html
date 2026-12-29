@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<!-- La page ne peut rien envoyer : le navigateur bloque toute connexion autre que la liste des codes sur GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: 'self'; connect-src 'self' https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Galaxy UART Pro — PS5 diagnostics</title>
 <meta name="description" content="Free PS5 UART error code reader and diagnostic assistant: live black box, cross diagnosis, NOR log reader and safe NOR editor.">
 <style>/*CSS*/</style></head>
@@ -8,6 +10,7 @@
  <div class="logo"><b>Galaxy UART Pro</b><span class="badge-pro">PS5</span><small><span id="appv"></span>par Galaxyphone · Galaxy Academy — base <span id="dbv"></span></small></div>
  <div class="spacer"></div>
  <select id="lang" title="Langue / Language"><option value="fr">Français</option><option value="en">English</option><option value="pt">Português (BR)</option><option value="es">Español</option></select>
+ <button class="btn" id="bInst" title="Installe Galaxy UART sur cet appareil : il s'ouvre aussi sans Internet." hidden>Installer</button>
  <button class="btn" id="bAbout">À propos</button>
  <div id="status" class="pill"><i></i><span>Déconnecté</span></div>
 </header>
@@ -15,8 +18,9 @@
  <label class="f">Carte<select id="board"><option value="">? (inconnue)</option></select></label>
  <label class="f">Symptôme<select id="sym"><option value="">—</option></select></label>
  <label class="f">Banc 12 V au branchement<select id="mA"><option value="">—</option></select></label>
- <label class="f">Client / référence<input type="text" id="client" placeholder="ex. Dupont #241"></label>
- <label class="f" style="flex:1">Notes<input type="text" id="symptom" placeholder="ce que décrit le client"></label>
+ <label class="f opt">Client / référence<input type="text" id="client" placeholder="ex. Dupont #241"></label>
+ <label class="f opt" style="flex:1">Notes<input type="text" id="symptom" placeholder="ce que décrit le client"></label>
+ <button class="btn" id="bPlus" aria-expanded="false">Client et notes</button>
  <button class="btn" id="bNewC" title="Vide la fiche et les résultats. Les lectures déjà faites restent dans l'Atelier.">Nouvelle console</button>
 </div>
 <main>
@@ -26,6 +30,8 @@
  <button data-t="nor">💾 NOR</button>
  <button data-t="coller">📋 Coller un journal</button>
  <button data-t="assist">🧭 Assistant</button>
+ <button data-t="mesures">🎯 Mesures</button>
+ <button data-t="photos">🖼 Photos de cartes</button>
  <button data-t="base">📖 Base de codes</button>
  <button data-t="atelier">🗂 Atelier</button>
  <button data-t="branch">🔌 Branchement</button>
@@ -88,6 +94,27 @@
  <div id="assistOut"></div>
 </section>
 
+<section class="tab" id="t-mesures">
+ <h2>Mesures : du courant à la panne</h2>
+ <p class="mut">Tape le courant lu au banc, puis suis les mesures dans l'ordre. Chaque valeur est jugée, et les zones suspectes se reclassent toutes seules. Ça marche même quand la console n'écrit aucun code.</p>
+ <div class="card"><div class="row" style="align-items:flex-end">
+  <label class="f">Au branchement (mA)<input type="text" id="cA" inputmode="decimal" autocomplete="off" class="min" placeholder="ex. 320"></label>
+  <label class="f">Quelques secondes après (mA)<input type="text" id="cB" inputmode="decimal" autocomplete="off" class="min" placeholder="ex. 8"></label>
+  <span class="mut small" style="flex:1;min-width:220px">Alimentation de labo réglée sur 12 V et 2 A, sans appuyer sur le bouton. Regarde 10 à 15 secondes.</span></div>
+  <div id="cOut"></div></div>
+ <div id="mesOut"></div>
+</section>
+
+<section class="tab" id="t-photos">
+ <h2>Photos de cartes</h2>
+ <p class="mut">Une photo par face, avec tes repères posés dessus. Pendant les mesures, la photo s'affiche au bon endroit. Les photos restent sur ce PC tant que tu ne les exportes pas.</p>
+ <div class="row" style="margin-bottom:12px"><label class="f">Carte<select id="phB"></select></label>
+  <div class="tabs2" style="margin:0;align-self:flex-end"><button data-phf="A">Face A, côté APU</button><button data-phf="B">Face B, dos</button></div>
+  <button class="btn pri" id="phAdd" style="align-self:flex-end">Ajouter une photo</button><button class="btn danger" id="phDel" style="align-self:flex-end">Supprimer</button><input type="file" id="phFile" accept="image/jpeg,image/png,image/webp" hidden>
+  <div class="spacer"></div><button class="btn" id="phExp" style="align-self:flex-end">Exporter mes photos</button><label class="btn" style="align-self:flex-end">Importer<input type="file" id="phImp" accept=".json" hidden></label></div>
+ <div id="phOut"></div>
+</section>
+
 <section class="tab" id="t-base">
  <h2>Base de codes</h2>
  <div class="row"><input type="text" id="bq" style="flex:1" placeholder="Code (ex. 80801120) ou mot (GDDR6, TPM, F7002…)"><select id="bz"><option value="">Toutes les zones</option></select></div>
@@ -134,7 +161,8 @@
  <p class="mut small" data-html>Chaque ligne reçue est vérifiée : <span class="cs y">✓</span> checksum correct, <span class="cs n">✗</span> faux (masse, parasites, fils trop longs). <kbd>NG</kbd> = commande non comprise, pas une panne.</p>
 </section>
 </main>
-<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="modal" id="modal"><div class="box" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
 <div id="print"></div>
 <script>/*DB*/</script>
 <script>/*KB*/</script>

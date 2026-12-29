@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
-const VERSION="4.2.2";
+const VERSION="4.3";
 const REPO="harounkhdaidi-alt/galaxy-uart";
 // Case vide = dépôt officiel : avant la 4.2, fermer « À propos » enregistrait un dépôt vide, et les mises à jour s'arrêtaient.
 const settings=()=>{const s=Object.assign({repo:REPO,autoUpdate:true},store.get("gu_settings",{}));if(!s.repo)s.repo=REPO;return s;};
@@ -17,20 +17,25 @@ function fillDossier(){
   $("#sym").innerHTML=`<option value="">—</option>`+Object.entries(SYMPTOMS).map(([k,s])=>`<option value="${k}">${esc(T(s.lbl))}</option>`).join("");
 }
 fillDossier();
-const dossier=()=>({board:$("#board").value,sym:$("#sym").value,mA:$("#mA").value,client:$("#client").value.trim(),symptom:$("#symptom").value.trim()});
+const dossier=()=>({board:$("#board").value,sym:$("#sym").value,mA:$("#mA").value,client:$("#client").value.trim(),symptom:$("#symptom").value.trim(),mes:mesActuelles()});
 function setDossier(s){$("#board").value=s.board||"";$("#sym").value=s.sym||"";$("#mA").value=s.mA||"";$("#client").value=s.client||"";$("#symptom").value=s.symptom||"";}
-/* Remplacer une valeur déjà notée dans une lecture enregistrée : on demande si c'est une correction ou la console suivante. */
-function clearViews(){current=null;lastTarget=null;["#results","#liveRes","#norRes"].forEach(id=>$(id).innerHTML="");}
-function newConsole(keep={}){clearViews();setDossier(keep);lmsg("","");renderAssist();}
+function clearViews(){if(current)mesLibres=mesDe(current.mes); // une lecture ratée ne fait pas perdre les mesures
+  current=null;lastTarget=null;["#results","#liveRes","#norRes"].forEach(id=>$(id).innerHTML="");}
+function newConsole(keep={}){const g=mesGarde();clearViews();mesLibres={};mesNeuf=false;mesOublie();setDossier(keep);montreCourant();lmsg("","");renderAssist();if(g)toast(T("Mesures de la console précédente enregistrées dans l'Atelier."));}
 $("#bNewC").onclick=()=>newConsole();
-Object.entries({"#board":"board","#sym":"sym","#mA":"mA","#client":"client","#symptom":"symptom"}).forEach(([id,k])=>$(id).addEventListener("change",async()=>{
-  const v=$(id).value.trim(),s=current,old=s&&s[k];
-  if(s&&(old||"")===v)return;
-  if(old&&v&&!(link&&link.kind==="sim")&&old!==T("Simulation")&&!(k==="symptom"&&v.includes(old))&&store.get("gu_sessions",[]).some(x=>x.id===s.id)){
-    const fix=await confirmBox(T("Même console ou nouvelle console ?"),`<p>${T("Cette fiche est déjà liée à une lecture enregistrée ({b}). « Corriger la fiche » modifie cette lecture. « Nouvelle console » la garde telle quelle et repart d'une fiche vide.",{b:esc([s.client,s.board].filter(Boolean).join(" · ")||"?")})}</p>`,T("Corriger la fiche"),"pri",T("Nouvelle console"));
-    if(!fix){newConsole({[k]:v});return;}}
+/* Changer une valeur déjà notée : une correction, ou la console suivante ? Rend false si la fenêtre est fermée sans choisir. */
+let ficheVue={};
+async function ficheChange(k,v,direct){const s=current,mesures=!s&&mesNeuf,vue=ficheVue,old=s?s[k]:mesures?vue[k]:"";
+  if(s&&(old||"")===v)return true;
+  if(!direct&&old&&v&&old!==v&&!(link&&link.kind==="sim")&&old!==T("Simulation")&&!(k==="symptom"&&v.includes(old))&&(mesures?/^(board|client)$/.test(k):atelier().h.some(x=>x.id===s.id))){
+    const b=esc([(s||vue).client,(s||vue).board].filter(Boolean).join(" · ")||"?");
+    const fix=await confirmBox(T("Même console ou nouvelle console ?"),`<p>${mesures?T("Cette fiche contient déjà des mesures ({b}). « Corriger la fiche » les garde. « Nouvelle console » les enregistre dans l'Atelier et repart d'une fiche vide.",{b}):T("Cette fiche est déjà liée à une lecture enregistrée ({b}). « Corriger la fiche » modifie cette lecture. « Nouvelle console » la garde telle quelle et repart d'une fiche vide.",{b})}</p>`,T("Corriger la fiche"),"pri",T("Nouvelle console"));
+    if(fix===null){setDossier(s||vue);return false;}
+    if(!fix){if(mesures)setDossier(vue);newConsole({[k]:v});return true;}}
   if(s){s[k]=v;updateSession(s);if(s===current)rerender();}
-  renderAssist();}));
+  if(k==="mA"&&!direct){const m=mesActuelles();if(m.cA!=null&&palierDe(m.cA,m.cB).k!==v){mesEcrire({cA:null,cB:null});montreCourant();}} // la liste a changé : les chiffres tapés ne vont plus avec
+  renderAssist();return true;}
+Object.entries({"#board":"board","#sym":"sym","#mA":"mA","#client":"client","#symptom":"symptom"}).forEach(([id,k])=>$(id).addEventListener("change",()=>ficheChange(k,$(id).value.trim())));
 
 /* ===== Protocole ===== */
 const checksum=s=>{let n=0;for(const c of s)n+=c.charCodeAt(0);return (n&0xFF).toString(16).toUpperCase().padStart(2,"0");};
@@ -124,20 +129,21 @@ const statusLine=r=>r.lines.map(l=>splitCs(l)).find(x=>/^(OK|NG)\b/i.test(x.text
 $("#bConnect").onclick=async()=>{
   const sim=$("#simSel").value;
   try{
+    if(sim||$("#client").value===T("Simulation"))newConsole();
     if(sim){link=new SimLink(sim);const sc=SCENARIOS[sim];if(sc.board!==undefined)setDossier({board:sc.board,sym:sc.sym,mA:sc.mA,client:T("Simulation"),symptom:T(sc.n)});}
     else{if(!("serial" in navigator)){lmsg("bad",T("Ce navigateur ne sait pas parler au port série. Ouvre Galaxy UART dans <b>Edge</b> ou <b>Chrome</b> (le lanceur <kbd>GalaxyUART.exe</kbd> le fait tout seul)."));return;}
       link=new SerialLink(await navigator.serial.requestPort());}
-    clearViews();if(!sim&&$("#client").value===T("Simulation"))setDossier({});renderAssist();
+    clearViews();renderAssist();
     link.onLine=onLine;ps5Seen=false;rxLines=0;acinSeen=0;await link.open();
     setStatus(sim?"sim":"on",sim?T("Simulateur connecté"):T("Adaptateur connecté"));
     $("#hint").textContent=T("Mets la carte sous 12 V sans appuyer sur le bouton et attends l'invite. Rien après 10 s ? « Réveiller » puis « Tester le branchement ».");
     lmsg("","");log("sys",sim?T("Simulateur : {n}",{n:T(SCENARIOS[sim].n)}):T("Port ouvert à 115200 bauds"));
-    if(link.kind==="serial")navigator.serial.addEventListener("disconnect",e=>{if(link&&e.target===link.port){log("er",T("Adaptateur débranché"));disconnect();}},{once:true});
   }catch(e){link=null;if(e.name!=="NotFoundError")lmsg("bad",T("Connexion impossible : {e}",{e:esc(e.message)})+"<br>"+T("Le port est peut-être ouvert dans un autre logiciel (PuTTY, Console Service Tool…). Ferme-le et réessaie."));}
   setBtns();
 };
 async function disconnect(){if(live)await stopLive();const l=link;link=null;finish(true);busy=false;if(l)await l.close();ps5Seen=false;setStatus("",T("Déconnecté"));$("#hint").textContent=T("Déconnecté.");setBtns();}
 $("#bDisc").onclick=disconnect;
+if("serial" in navigator)navigator.serial.addEventListener("disconnect",e=>{if(link&&link.port&&e.target===link.port){log("er",T("Adaptateur débranché"));disconnect();}});
 $("#bWake").onclick=async()=>{log("sys",T("Break série envoyé (réveil de l'UART)"));const ok=await link.sendBreak();if(!ok)log("er",T("L'adaptateur ne gère pas le break ; débranche puis rebranche le 12 V."));};
 
 /* ===== Test de branchement ===== */
@@ -164,13 +170,16 @@ $("#bWire").onclick=async()=>{
 
 /* ===== Décodage ===== */
 const RTC0=Date.UTC(2012,0,1);
+const FD={year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"},FD_UTC=new Intl.DateTimeFormat(LOCALE,{...FD,timeZone:"UTC"}),FD_ICI=new Intl.DateTimeFormat(LOCALE,FD);
+/* Le code seul, sans décoder tout l'enregistrement */
+const codeDe=raw=>{const m=String(raw).trim().match(/^(?:OK\s+\S+\s+)?([^\s:]+)/i);return m?m[1].toUpperCase():"";};
 function temp(h){if(!h||/^F{4}$/i.test(h))return null;const v=parseInt(h,16);if(isNaN(v))return null;const t=(v>>8)+(v&0xFF)/256;return t>0&&t<150?Math.round(t*10)/10:null;}
 function decodeRecord(raw){
   const {text,ok}=splitCs(String(raw).trim());const p=text.trim().split(/\s+/);let f=/^OK$/i.test(p[0])?p.slice(2):p;
   const [code,rtc,pow,up,seq,dev,ts,te]=f.map(x=>x.toUpperCase());
   const e={raw:String(raw),csOk:ok,code,rtc,pow,up,seq,dev,ts,te};
   if(rtc&&/^[0-9A-F]{8}$/.test(rtc)&&rtc!=="FFFFFFFF"){const s=parseInt(rtc,16);e.secs=s;const d=new Date(RTC0+s*1000);
-    e.date=d.getUTCFullYear()>=2019?d.toLocaleString(LOCALE,{timeZone:"UTC"}):T("horloge non réglée (+{d} j {h} h)",{d:Math.floor(s/86400),h:Math.floor(s%86400/3600)});}
+    e.date=d.getUTCFullYear()>=2019?FD_UTC.format(d):T("horloge non réglée (+{d} j {h} h)",{d:Math.floor(s/86400),h:Math.floor(s%86400/3600)});}
   if(pow&&/^[0-9A-F]{8}$/.test(pow)&&pow!=="FFFFFFFF"){const v=parseInt(pow,16);let s=v&0xFFFF;if(s>10)s=s&0x0F;e.sys=s;e.sysTxt=SYS_STATE[s]?T(SYS_STATE[s]):("state "+s);const o=(v>>>24)&0xFF;e.osTxt=T(o===0xFF?"OS éteint":OS_STATE(o));}
   if(up&&/^[0-9A-F]{8}$/.test(up)&&up!=="FFFFFFFF"){const v=parseInt(up,16);e.upTxt=Object.entries(UPCAUSE).filter(([b])=>v&(1<<b)).map(x=>T(x[1])).join(", ")||"—";}
   if(dev&&/^[0-9A-F]{4}$/.test(dev)&&dev!=="FFFF"){const v=parseInt(dev,16);e.devTxt=Object.entries(DEVPM).filter(([b])=>v&(1<<b)).map(x=>T(x[1])).join(", ")||T("aucun");}
@@ -233,10 +242,14 @@ async function doRead(save=true){
 $("#bRead").onclick=()=>doRead();
 
 /* ===== Effacement, essai guidé ===== */
-function modal(html){$("#mbox").innerHTML=html;$("#modal").classList.add("on");}
-function closeModal(){$("#modal").classList.remove("on");}
+let modalFin=null,modalAvant=null;
+function modal(html){const f=modalFin;modalFin=null;if(f)f();if(!$("#modal").classList.contains("on"))modalAvant=document.activeElement;$("#mbox").innerHTML=html;$("#modal").classList.add("on");const p=$("#mbox").querySelector("input,select,textarea,button,a");if(p)p.focus({preventScroll:true});$("#mbox").scrollTop=0;}
+function closeModal(){$("#modal").classList.remove("on");const f=modalFin;modalFin=null;if(modalAvant&&modalAvant.isConnected)modalAvant.focus({preventScroll:true});modalAvant=null;if(f)f();}
 window.closeModal=closeModal;
-function confirmBox(title,body,okTxt,cls="danger",noTxt){return new Promise(res=>{modal(`<h2>${title}</h2>${body}<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="mNo">${noTxt||T("Annuler")}</button><button class="btn ${cls}" id="mYes">${okTxt}</button></div>`);$("#mNo").onclick=()=>{closeModal();res(false);};$("#mYes").onclick=()=>{closeModal();res(true);};});}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contains("on"))closeModal();});
+/* true, false, ou null si la fenêtre est fermée sans choisir */
+function confirmBox(title,body,okTxt,cls="danger",noTxt){return new Promise(res=>{modal(`<h2>${title}</h2>${body}<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="mNo">${noTxt||T("Annuler")}</button><button class="btn ${cls}" id="mYes">${okTxt}</button></div>`);const fin=v=>{modalFin=null;closeModal();res(v);};modalFin=()=>res(null);$("#mNo").onclick=()=>fin(false);$("#mYes").onclick=()=>fin(true);});}
+let toastT=0;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),5000);}
 async function doClear(){
   if(!await confirmBox(T("Effacer le journal de la console ?"),`<p>${T("Les codes enregistrés dans le southbridge seront supprimés pour de bon. Galaxy UART les lit et les <b>sauvegarde dans l'atelier</b> juste avant.")}</p>`,T("Sauvegarder puis effacer")))return false;
   if(!await doRead(true)||!link)return false;
@@ -303,7 +316,7 @@ function parseNorLog(buf){
 let norSerial="";
 async function openNor(file){
   if(!file)return;const buf=await file.arrayBuffer(),u=new Uint8Array(buf);const {recs,off}=parseNorLog(buf);const info=norInfo(u);
-  if($("#client").value===T("Simulation")||(norSerial&&info.serial!==norSerial&&current&&current.type==="NOR"))setDossier({}); // autre console : fiche vide
+  if($("#client").value===T("Simulation")||(norSerial&&info.serial!==norSerial&&current&&current.type==="NOR"))newConsole(); // autre console : fiche vide
   norSerial=info.serial||"";
   if(info.serial&&(!$("#client").value||$("#client").value===T("Simulation")))$("#client").value=info.serial;
   if(info.board&&BOARDS[info.board.replace("x","0")]&&!$("#board").value)$("#board").value=info.board.replace("x","0");
@@ -318,12 +331,21 @@ drop.addEventListener("drop",e=>openNor(e.dataTransfer.files[0]));
 
 /* ===== Sessions ===== */
 function newSession(raw,type,source){return Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:new Date().toISOString(),type,source,raw},dossier());}
-function saveSession(s){const h=store.get("gu_sessions",[]);h.unshift(s);const ok=store.set("gu_sessions",h.slice(0,800));
-  if(!ok)modal(`<h2>${T("Lecture non enregistrée")}</h2><p>${T("La mémoire du navigateur est pleine ou bloquée. Exporte l'Atelier, supprime d'anciennes lectures, puis relis le journal. N'efface pas le journal de la console avant.")}</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="closeModal()">OK</button></div>`);
-  return ok;}
-const typeName=s=>({lecture:T("lecture"),essai:T("essai"),direct:T("en direct"),"collé":T("collé")})[s.type]||s.type;
-function updateSession(s){const h=store.get("gu_sessions",[]);const i=h.findIndex(x=>x.id===s.id);if(i>=0){h[i]=s;store.set("gu_sessions",h);}}
-function atelierFor(code){return store.get("gu_sessions",[]).filter(s=>s.closure&&s.raw.some(r=>decodeRecord(r).code===code));}
+const memPleine=()=>modal(`<h2>${T("Lecture non enregistrée")}</h2><p>${T("La mémoire du navigateur est pleine ou bloquée. Exporte l'Atelier, supprime d'anciennes lectures, puis relis le journal. N'efface pas le journal de la console avant.")}</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="closeModal()">OK</button></div>`);
+/* Demande au navigateur de ne pas effacer nos données quand le disque se remplit. */
+const garderIci=()=>{try{navigator.storage.persist().catch(()=>{});}catch(e){}};
+const MAX_LECTURES=800;
+function saveSession(s){const h=store.get("gu_sessions",[]);h.unshift(s);garderIci();
+  for(let i=h.length-1;i>0&&h.length>MAX_LECTURES;i--)if(!h[i].closure)h.splice(i,1); // les réparations clôturées partent en dernier
+  const ok=store.set("gu_sessions",h.slice(0,MAX_LECTURES));if(!ok)memPleine();return ok;}
+const typeName=s=>({lecture:T("lecture"),essai:T("essai"),direct:T("en direct"),"collé":T("collé"),mesures:T("mesures")})[s.type]||s.type;
+function updateSession(s){const h=store.get("gu_sessions",[]);const i=h.findIndex(x=>x.id===s.id);if(i>=0){h[i]=s;if(!store.set("gu_sessions",h))memPleine();}}
+/* L'Atelier en mémoire, relu seulement quand il a changé, avec un index code → réparations clôturées. À lire, jamais à modifier. */
+let atelierVu={s:null,h:[],idx:new Map()};
+function atelier(){let s=null;try{s=localStorage.getItem("gu_sessions");}catch(e){}
+  if(s!==atelierVu.s){const h=store.get("gu_sessions",[]),idx=new Map();h.forEach(x=>{if(x.closure)new Set(x.raw.map(codeDe)).forEach(c=>{const l=idx.get(c);if(l)l.push(x);else idx.set(c,[x]);});});atelierVu={s,h,idx};}
+  return atelierVu;}
+const atelierFor=code=>atelier().idx.get(code)||[];
 
 /* ===== Diagnostic croisé ===== */
 function diagnose(entries,d){
@@ -347,16 +369,16 @@ function diagnose(entries,d){
   if(conso&&conso.ok)["Alim","Southbridge","NOR"].forEach(z=>{if(sc[z])sc[z]*=0.5;});
   const B=BOARDS[d.board];if(B&&B.type==="Slim"&&has(/^C0810002$/))add("NOR",3,"Slim");
   if(B&&B.type==="Pro"&&has(/^808C/))add("USB-C",3,"PS5 Pro");
-  const closed=store.get("gu_sessions",[]).filter(s=>s.closure&&s.closure.ok);const learn={};
-  const codesNow=Object.keys(seen).filter(c=>c!=="80000009"&&lookupCode(c).g>0);
-  closed.forEach(s=>{if(s.raw.some(r=>codesNow.includes(decodeRecord(r).code)))learn[s.closure.zone]=(learn[s.closure.zone]||0)+1;});
+  const learn={},vues=new Set();
+  Object.keys(seen).filter(c=>c!=="80000009"&&lookupCode(c).g>0).forEach(c=>atelierFor(c).forEach(s=>{if(s.closure.ok&&!vues.has(s.id)){vues.add(s.id);learn[s.closure.zone]=(learn[s.closure.zone]||0)+1;}}));
   Object.entries(learn).forEach(([z,n])=>add(z,3*n,T("{n} réparation(s) de ton atelier",{n})));
+  mesEffets(d.mes,add,(z,f)=>{if(sc[z])sc[z]*=f;});
   const tot=Object.values(sc).reduce((a,b)=>a+b,0);
   const rank=Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([z,v])=>({z,v,p:tot?Math.round(v/tot*100):0,why:[...new Set(why[z])]}));
   return {rank,conso,inc,real,tmax,learn};
 }
 function assistHTML(s){
-  const entries=(s?s.raw:[]).map(decodeRecord);const d=s?{board:s.board,sym:s.sym,mA:s.mA}:dossier();
+  const entries=(s?s.raw:[]).map(decodeRecord);const d=s?{board:s.board,sym:s.sym,mA:s.mA,mes:s.mes}:dossier();
   const a=diagnose(entries,d);
   if(!a.rank.length)return `<div class="msg info">${T("Renseigne au moins un symptôme ou une consommation sur banc dans la barre du haut, ou fais une lecture.")}</div>`;
   const top=a.rank[0],B=BOARDS[d.board];
@@ -364,11 +386,12 @@ function assistHTML(s){
    ${a.conso?`<div class="piste ${a.conso.ok?"":"mid"}">${T("Banc")}${COLON}${esc(T(a.conso.lbl))}${a.conso.ok?" → "+T("veille saine : la panne survient après l'appui (APU, VRM, mémoire, SSD)."):""}</div>`:""}
    ${a.rank.slice(0,6).map(r=>`<div class="rank"><span class="nm">${tag(r.z)}</span><div class="bar"><div style="width:${r.p}%;background:${ZONES[r.z]||"#94a3b8"}"></div></div><span class="pct">${r.p}%</span></div><div class="why">${esc(r.why.slice(0,5).join(" · "))}</div>`).join("")}
    <h3>${T("Par où commencer : {z}",{z:T(top.z)})}</h3><ol>${stepsFor(top.z,d.board).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+   <button class="btn" onclick="show('mesures')">🎯 ${T("Mesurer pas à pas")}</button>
    ${a.rank[1]&&a.rank[1].p>=20?`<h3>${T("Ensuite : {z}",{z:T(a.rank[1].z)})}</h3><ol>${stepsFor(a.rank[1].z,d.board).slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
    ${B?`<div class="small mut">${esc(d.board)}${COLON}${esc(T(B.n))}</div>`:""}
    ${Object.keys(a.learn).length?`<div class="piste small">🧠 ${T("Ton atelier a déjà réparé des cartes avec ces codes : {l}. Plus tu clôtures de réparations, plus ce classement colle à ta réalité.",{l:Object.entries(a.learn).map(([z,n])=>`${esc(T(z))} (${n})`).join(", ")})}</div>`:""}</div>`;
 }
-function renderAssist(){$("#assistOut").innerHTML=assistHTML(current&&current.raw.length?current:Object.assign({raw:current?current.raw:[]},dossier()));}
+function renderAssist(){$("#assistOut").innerHTML=assistHTML(current&&current.raw.length?current:Object.assign({raw:current?current.raw:[]},dossier()));if($("#t-mesures").classList.contains("act"))renderMes();ficheVue=dossier();garderFiche();}
 
 /* ===== Rendu ===== */
 const sevCol=g=>["#64748b","#22c55e","#f59e0b","#ef4444"][g]||"#64748b";
@@ -391,11 +414,12 @@ let lastTarget=null;
 function showResults(){render($("#results"),current);}
 function rerender(){if(lastTarget&&current)render(lastTarget,current);}
 function render(el,s){
-  lastTarget=el;current=s;setDossier(s);renderAssist();
+  const autre=current!==s,vue=!autre&&el.dataset.vue||"syn";if(autre)mesOublie();lastTarget=el;current=s;mesNeuf=false;setDossier(s);if(autre)montreCourant();renderAssist();
   const entries=s.raw.map(decodeRecord).filter(e=>!isEmpty(e));const inc=incidents(entries);
-  const title=T({lecture:"Journal",essai:"Résultat de l'essai",direct:"Codes capturés en direct",NOR:"Journal lu dans la NOR","collé":"Journal collé"}[s.type]||"Journal");
+  const title=T({lecture:"Journal",essai:"Résultat de l'essai",direct:"Codes capturés en direct",NOR:"Journal lu dans la NOR","collé":"Journal collé",mesures:"Mesures sans lecture UART"}[s.type]||"Journal");
   const head=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">${title}${s.board?" · "+esc(s.board):""}${s.client?" · "+esc(s.client):""}</h2><div class="spacer"></div>
    <button class="btn" data-act="close">${s.closure?"✔ "+T("Réparation clôturée"):T("Clôturer la réparation")}</button><button class="btn" data-act="share">${T("Partager avec la communauté")}</button><button class="btn" data-act="img">${T("Image à partager")}</button><button class="btn" data-act="txt">${T("Copier le compte rendu")}</button><button class="btn" data-act="print">${T("Imprimer")}</button></div>`;
+  if(!entries.length&&s.type==="mesures"){const L=mesTexte(s);el.innerHTML=head+`<div class="synth"><div class="card"><div class="mut small">${T("Mesures relevées")}</div>${L.map(x=>`<div style="margin:4px 0">${esc(x.slice(2))}</div>`).join("")||"—"}</div><div>${assistHTML(s)}</div></div>`;bindRes(el,s);return;}
   if(!entries.length){el.innerHTML=head+`<div class="msg ok">${T("<b>Journal vide</b> : aucune erreur enregistrée. Si la console est en panne, fais un <b>essai guidé</b> ou passe en <b>direct</b> : la panne n'a peut-être pas été journalisée, ou elle survient avant le southbridge (veille, NOR).")}</div>`+assistHTML(s);bindRes(el,s);return;}
   el.innerHTML=head+`<div class="tabs2"><button data-v="syn" class="act">${T("Synthèse")}</button><button data-v="inc">${T("Incidents")} (${inc.length})</button><button data-v="ent">${T("Toutes les entrées")} (${entries.length})</button></div>
   <div data-p="syn">${synthHTML(s,entries,inc)}</div>
@@ -404,7 +428,8 @@ function render(el,s){
   ${entries.map((e,i)=>`<tr class="ent"><td class="mut">${i}</td><td><span class="sev" style="background:${sevCol(e.info.g)}"></span><span class="code">${e.code}</span>${s.prevCodes&&!s.prevCodes.includes(e.code)?`<span class="new">${T("NOUVEAU")}</span>`:""}</td><td>${esc(e.info.t)} ${tag(e.info.z)}</td><td class="small">${esc(e.sysTxt||"—")}</td><td class="small"><span class="code">${esc(e.seq||"")}</span> ${esc((e.seqTxt||"").split(" / ")[0])}</td><td class="small">${e.tsoc!=null?e.tsoc+" °C":"—"}</td><td class="small mut">${esc(e.date||"—")}</td></tr><tr style="display:none"><td colspan="7" class="det">${infoBlock(e.info,e)}</td></tr>`).join("")}
   </tbody></table></div></div>`;
   el.querySelectorAll("tr.ent").forEach(tr=>tr.onclick=()=>{const d=tr.nextElementSibling;d.style.display=d.style.display==="none"?"":"none";});
-  el.querySelectorAll(".tabs2 button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".tabs2 button").forEach(x=>x.classList.toggle("act",x===b));el.querySelectorAll("[data-p]").forEach(p=>p.style.display=p.dataset.p===b.dataset.v?"":"none");});
+  el.querySelectorAll(".tabs2 button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".tabs2 button").forEach(x=>x.classList.toggle("act",x===b));el.querySelectorAll("[data-p]").forEach(p=>p.style.display=p.dataset.p===b.dataset.v?"":"none");el.dataset.vue=b.dataset.v;});
+  el.dataset.vue="syn";if(vue!=="syn")el.querySelector(`.tabs2 [data-v="${vue}"]`).click();
   bindRes(el,s);
 }
 function synthHTML(s,entries,inc){
@@ -435,17 +460,20 @@ function incHTML(inc){
    <div>${g.es.map(e=>`<span class="code ${e===g.root?"":"mut"}" title="${esc(e.info.t)}">${e===g.root?"★ ":""}${e.code}</span>`).join(" → ")}</div>
    <div class="small">${esc(g.root.info.t)} ${tag(g.root.info.z)}${g.root.sysTxt?" · "+esc(g.root.sysTxt):""}${g.tmax>0?" · SoC "+g.tmax+" °C":""}${g.root.seqTxt?` · ${T("séq.")} <span class="code">${esc(g.root.seq)}</span> ${esc(g.root.seqTxt.split(" / ")[0])}`:""}</div></div>`).join("")+`</div>`;
 }
+/* Le nom de l'atelier du réparateur, puis l'outil et son auteur */
+const signature=()=>[settings().atelier,T("Fait avec Galaxy UART Pro, outil gratuit de Galaxyphone (La Ferté-Saint-Aubin)")].filter(Boolean);
 function report(s,anon){
   const entries=s.raw.map(decodeRecord).filter(e=>!isEmpty(e)),inc=incidents(entries),a=diagnose(entries,s);
   const L=[`GALAXY UART PRO ${VERSION} — ${T("compte rendu du {d}",{d:new Date(s.date).toLocaleString(LOCALE)})}`,`${T("Carte")}${COLON}${s.board||"?"}${anon?"":` · ${T("Client")}${COLON}${s.client||"-"}`} · ${T("Symptôme")}${COLON}${s.sym?T(SYMPTOMS[s.sym].lbl):"-"}${anon?"":" "+(s.symptom||"")} · ${T("Banc")}${COLON}${CONSO[s.mA]?T(CONSO[s.mA].lbl):"-"}`,`${T("Source")}${COLON}${typeName(s)}`,""];
-  if(!entries.length)L.push(T("Journal vide : aucune erreur enregistrée."));
+  const LM=mesTexte(s);if(LM.length)L.push(T("Mesures")+COLON.trimEnd(),...LM,"");
+  if(!entries.length){if(s.type!=="mesures")L.push(T("Journal vide : aucune erreur enregistrée."));if(a.rank.length)L.push(T("Zones suspectes")+COLON+a.rank.slice(0,4).map(r=>`${T(r.z)} ${r.p}%`).join(", "));}
   else{const last=[...inc].reverse().find(g=>!g.onlyAc)||inc[inc.length-1];L.push(T("Cause probable")+COLON+last.root.code+" — "+last.root.info.t+" ["+T(last.root.info.z)+"]","");
     L.push(T("Zones suspectes")+COLON+a.rank.slice(0,4).map(r=>`${T(r.z)} ${r.p}%`).join(", "),"");
-    L.push(T("Incidents")+" :");[...inc].reverse().forEach(g=>L.push(`- ${g.root.date||"?"} : ${g.es.map(e=>e.code).join(" > ")}`));
-    L.push("",T("Codes")+" :");const u={};entries.forEach(e=>u[e.code]=(u[e.code]||0)+1);Object.entries(u).forEach(([c,n])=>L.push(`- ${c} x${n} : ${lookupCode(c).t}`));}
+    L.push(T("Incidents")+COLON.trimEnd());[...inc].reverse().forEach(g=>L.push(`- ${g.root.date||"?"}${COLON}${g.es.map(e=>e.code).join(" > ")}`));
+    L.push("",T("Codes")+COLON.trimEnd());const u={};entries.forEach(e=>u[e.code]=(u[e.code]||0)+1);Object.entries(u).forEach(([c,n])=>L.push(`- ${c} x${n}${COLON}${lookupCode(c).t}`));}
   if(s.closure)L.push("",`${T("Réparation")}${COLON}${s.closure.fix||T(s.closure.zone)} — ${s.closure.ok?T("réparée"):T("non réparée")}`);
-  if(anon){L.push("",T("Lignes brutes")+" :");entries.forEach(e=>L.push("    "+e.raw.replace(/:[0-9A-F]{2}$/i,"")));}
-  else L.push("","Galaxyphone — La Ferté-Saint-Aubin");
+  if(anon){L.push("",T("Lignes brutes")+COLON.trimEnd());entries.forEach(e=>L.push("    "+e.raw.replace(/:[0-9A-F]{2}$/i,"")));}
+  else L.push("",...signature());
   return L.join("\n");
 }
 function bindRes(el,s){
@@ -471,10 +499,12 @@ function closeRepair(s,el){
 
 /* ===== Partage communautaire (anonyme) ===== */
 function shareCommunity(s){
-  const body=report(s,true)+`\n\n_${T("Envoyé depuis Galaxy UART Pro {v}",{v:VERSION})}_`;
-  const repo=settings().repo;const title=`[${T("Cas")}] ${s.board||"PS5"} — ${[...new Set(s.raw.map(r=>decodeRecord(r).code))].filter(c=>!/^F{8}$/.test(c)).slice(0,3).join(", ")}`;
-  const url=repo?`https://github.com/${repo}/issues/new?labels=cas&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body).slice(0,7000)}`:"";
-  modal(`<h2>${T("Partager avec la communauté")}</h2><p class="small mut">${T("Texte anonyme : ni nom de client, ni numéro de série, ni notes privées. Seulement la carte, le symptôme, le banc, les codes et la réparation. Relis-le avant d'envoyer.")}</p>
+  partager(`[${T("Cas")}] ${s.board||"PS5"} — ${[...new Set(s.raw.map(codeDe))].filter(c=>!/^F{8}$/.test(c)).slice(0,3).join(", ")}`,report(s,true),"cas");
+}
+function partager(title,txt,label){
+  const body=txt+`\n\n_${T("Envoyé depuis Galaxy UART Pro {v}",{v:VERSION})}_`,repo=settings().repo;
+  const url=repo?`https://github.com/${repo}/issues/new?labels=${label}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body.slice(0,2500))}`:"";
+  modal(`<h2>${T("Partager avec la communauté")}</h2><p class="small mut">${T("Texte anonyme : ni nom de client, ni numéro de série, ni notes privées. Seulement la carte, le symptôme, le banc, les mesures, les codes et la réparation. Relis-le avant d'envoyer.")}</p>
    <textarea id="shTxt" style="width:100%;height:240px">${esc(body)}</textarea>
    <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn" onclick="closeModal()">${T("Fermer")}</button><button class="btn" id="shCopy">${T("Copier")}</button>${url?`<a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">${T("Ouvrir sur GitHub")}</a>`:`<span class="small mut">${T("Dépôt GitHub non configuré (À propos → Réglages).")}</span>`}</div>`);
   $("#shCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#shTxt").value);$("#shCopy").textContent=T("Copié ✓");}catch(e){$("#shTxt").select();}};
@@ -488,7 +518,7 @@ function shareImage(s){
   const t=(txt,x,y,sz,col="#e6ebf5",w="600",font="Segoe UI")=>{g.font=`${w} ${sz}px ${font}, sans-serif`;g.fillStyle=col;g.fillText(txt,x,y);};
   const wrap=(txt,x,y,maxW,sz,col,lh)=>{g.font=`500 ${sz}px Segoe UI, sans-serif`;g.fillStyle=col;let line="";for(const w of String(txt).split(" ")){if(g.measureText(line+w).width>maxW){g.fillText(line,x,y);y+=lh;line="";}line+=w+" ";}g.fillText(line,x,y);return y+lh;};
   const lg=g.createLinearGradient(70,0,600,0);lg.addColorStop(0,"#6d8cff");lg.addColorStop(1,"#a78bfa");g.font="800 64px Segoe UI, sans-serif";g.fillStyle=lg;g.fillText("Galaxy UART Pro",70,130);
-  t(T("Diagnostic PS5 · Galaxyphone"),72,180,30,"#8b97b5","500");
+  t(settings().atelier||T("Diagnostic PS5 · Galaxyphone"),72,180,30,"#8b97b5","500");
   t(`${s.board||"PS5"}  ·  ${new Date(s.date).toLocaleDateString(LOCALE)}`,72,250,34,"#e6ebf5","600");
   let y=330;
   if(!entries.length){t(T("Journal vide"),72,y+40,56,"#22c55e","800");y+=110;}
@@ -521,7 +551,9 @@ function renderBase(){
   const q=$("#bq").value.trim().toUpperCase(),z=$("#bz").value,notes=store.get("gu_notes",{});
   if(/^[0-9A-F]{8}$/.test(q))$("#bdet").innerHTML=`<div class="card">${infoBlock(lookupCode(q))}</div>`;
   const items=Object.keys(CODES).filter(c=>c!=="FFFFFFFF").map(c=>[c,lookupCode(c)]).filter(([c,v])=>(!z||v.z===z)&&(!q||c.includes(q)||(v.t+" "+(v.v||[]).join(" ")+" "+(v.cas||"")+" "+(notes[c]||"")).toUpperCase().includes(q)));
-  $("#blist").innerHTML=`<div class="it mut small">${T("{n} codes exacts · + familles décodées automatiquement (GDDR6 808011/15/16xx, PMIC 8091xxxx, accès C0xxxxxx, VRM 8005/8006xxxx…)",{n:items.length})}</div>`+items.map(([c,v])=>`<div class="it" data-c="${c}"><span class="sev" style="background:${sevCol(v.g)}"></span><span class="code">${c}</span><span>${esc(v.t)}</span>${notes[c]?"✎":""}${atelierFor(c).length?"🧠":""}</div>`).join("");
+  const comp=z?[]:compTrouve(q);
+  $("#blist").innerHTML=comp.map(([k,id,t])=>`<div class="it" data-k="${k}" data-id="${id}"><span>${k==="f"?"⚡":"🎯"}</span><span class="code">${k==="f"?id:T("Mesure")}</span><span>${esc(t)}</span></div>`).join("")+`<div class="it mut small">${T("{n} codes exacts · + familles décodées automatiquement (GDDR6 808011/15/16xx, PMIC 8091xxxx, accès C0xxxxxx, VRM 8005/8006xxxx…)",{n:items.length})}</div>`+items.map(([c,v])=>`<div class="it" data-c="${c}"><span class="sev" style="background:${sevCol(v.g)}"></span><span class="code">${c}</span><span>${esc(v.t)}</span>${notes[c]?"✎":""}${atelierFor(c).length?"🧠":""}</div>`).join("");
+  $$("#blist .it[data-k]").forEach(d=>d.onclick=()=>{if(d.dataset.k==="f")$("#bdet").innerHTML=ficheFusible(d.dataset.id);else{mesChoix=d.dataset.id;show("mesures");}});
   $$("#blist .it[data-c]").forEach(d=>d.onclick=()=>$("#bdet").innerHTML=`<div class="card">${infoBlock(lookupCode(d.dataset.c))}</div>`);
 }
 $("#bq").oninput=renderBase;$("#bz").onchange=renderBase;
@@ -539,23 +571,28 @@ $("#bPasteSave").onclick=()=>{if(!pasted)$("#bPaste").click();saveSession(pasted
 
 /* ===== Atelier ===== */
 function renderAtelier(){
-  const h=store.get("gu_sessions",[]),cl=h.filter(s=>s.closure),ok=cl.filter(s=>s.closure.ok);
+  const h=atelier().h,cl=h.filter(s=>s.closure),ok=cl.filter(s=>s.closure.ok);
   const byZone={};ok.forEach(s=>byZone[s.closure.zone]=(byZone[s.closure.zone]||0)+1);
-  const codeCount={};h.filter(s=>s.source!=="sim").forEach(s=>new Set(s.raw.map(r=>decodeRecord(r).code)).forEach(c=>{if(!/^F{8}$/.test(c))codeCount[c]=(codeCount[c]||0)+1;}));
+  const codeCount={};h.filter(s=>s.source!=="sim").forEach(s=>new Set(s.raw.map(codeDe)).forEach(c=>{if(!/^F{8}$/.test(c))codeCount[c]=(codeCount[c]||0)+1;}));
   $("#astats").innerHTML=`<div><span class="stat"><b>${h.length}</b>${T("lectures")}</span><span class="stat"><b>${cl.length}</b>${T("réparations clôturées")}</span><span class="stat"><b class="ok-t">${cl.length?Math.round(ok.length/cl.length*100):0} %</b>${T("réussite")}</span></div>
    ${Object.keys(byZone).length?`<div class="card"><div class="mut small">${T("Pannes réparées par zone")}</div>${Object.entries(byZone).sort((a,b)=>b[1]-a[1]).map(([z,n])=>`<div class="zbar"><span>${esc(T(z))}</span><div style="width:${n/Math.max(...Object.values(byZone))*200}px;background:${ZONES[z]}"></div> ${n}</div>`).join("")}</div>`:""}
    ${Object.keys(codeCount).length?`<div class="card"><div class="mut small">${T("Codes les plus vus dans ton atelier")}</div>${Object.entries(codeCount).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<div class="small"><span class="code">${c}</span> ×${n} — ${esc(lookupCode(c).t)}</div>`).join("")}</div>`:""}`;
-  const q=$("#hq").value.trim().toLowerCase();const f=h.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));
-  $("#hlist").innerHTML=f.length?`<div class="card" style="padding:0"><table><thead><tr><th>${T("Date")}</th><th>${T("Source")}</th><th>${T("Carte")}</th><th>${T("Client")}</th><th>${T("Codes")}</th><th>${T("Réparation")}</th><th></th></tr></thead><tbody>${f.map(s=>{const cs=[...new Set(s.raw.map(r=>decodeRecord(r).code))].filter(c=>!/^F{8}$/.test(c));return `<tr><td class="small">${new Date(s.date).toLocaleString(LOCALE)}</td><td class="small">${esc(typeName(s))}${s.source==="sim"?" (simu)":""}</td><td>${esc(s.board||"?")}</td><td>${esc(s.client||"")}</td><td class="code small">${cs.slice(0,4).join(" ")}${cs.length>4?" …":""}${cs.length?"":T("vide")}</td><td class="small">${s.closure?(s.closure.ok?"✅ ":"❌ ")+esc(s.closure.fix||T(s.closure.zone)):"—"}</td><td><button class="btn" data-o="${esc(s.id)}">${T("Ouvrir")}</button> <button class="btn danger" data-d="${esc(s.id)}">✕</button></td></tr>`;}).join("")}</tbody></table></div>`:`<p class="mut">${T("Aucune lecture pour l'instant.")}</p>`;
-  $$("[data-o]").forEach(b=>b.onclick=()=>{const s=h.find(x=>x.id===b.dataset.o);show("lecture");render($("#results"),s);});
-  $$("[data-d]").forEach(b=>b.onclick=async()=>{if(await confirmBox(T("Supprimer cette lecture ?"),`<p>${T("Elle disparaîtra de l'atelier sur ce PC.")}</p>`,T("Supprimer"))){store.set("gu_sessions",h.filter(x=>x.id!==b.dataset.d));renderAtelier();}});
+  const q=$("#hq").value.trim().toLowerCase();const mots=s=>[s.client,s.board,s.symptom,SYMPTOMS[s.sym]&&T(SYMPTOMS[s.sym].lbl),s.closure&&s.closure.fix,s.closure&&T(s.closure.zone),typeName(s),FD_ICI.format(new Date(s.date)),...s.raw].join(" ").toLowerCase();const f=h.filter(s=>!q||mots(s).includes(q));
+  $("#hlist").innerHTML=f.length?`<div class="card" style="padding:0"><table><thead><tr><th>${T("Date")}</th><th>${T("Source")}</th><th>${T("Carte")}</th><th>${T("Client")}</th><th>${T("Codes")}</th><th>${T("Réparation")}</th><th></th></tr></thead><tbody>${f.map(s=>{const cs=[...new Set(s.raw.map(codeDe))].filter(c=>!/^F{8}$/.test(c));return `<tr><td class="small">${FD_ICI.format(new Date(s.date))}</td><td class="small">${esc(typeName(s))}${s.source==="sim"?" (simu)":""}</td><td>${esc(s.board||"?")}</td><td>${esc(s.client||"")}</td><td class="code small">${cs.slice(0,4).join(" ")}${cs.length>4?" …":""}${cs.length?"":T("vide")}</td><td class="small">${s.closure?(s.closure.ok?"✅ ":"❌ ")+esc(s.closure.fix||T(s.closure.zone)):"—"}</td><td><button class="btn" data-o="${esc(s.id)}">${T("Ouvrir")}</button> <button class="btn danger" data-d="${esc(s.id)}">✕</button></td></tr>`;}).join("")}</tbody></table></div>`:`<p class="mut">${T("Aucune lecture pour l'instant.")}</p>`;
+  $$("[data-o]").forEach(b=>b.onclick=()=>{const s=store.get("gu_sessions",[]).find(x=>x.id===b.dataset.o);if(!s){renderAtelier();return;}show("lecture");render($("#results"),s);});
+  $$("[data-d]").forEach(b=>b.onclick=async()=>{if(await confirmBox(T("Supprimer cette lecture ?"),`<p>${T("Elle disparaîtra de l'atelier sur ce PC.")}</p>`,T("Supprimer"))){store.set("gu_sessions",store.get("gu_sessions",[]).filter(x=>x.id!==b.dataset.d));renderAtelier();}});
 }
 $("#hq").oninput=renderAtelier;
-$("#hExp").onclick=()=>download("galaxy-uart-atelier-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({app:"Galaxy UART Pro",version:VERSION,sessions:store.get("gu_sessions",[]),notes:store.get("gu_notes",{})},null,1));
+$("#hExp").onclick=()=>download("galaxy-uart-atelier-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({app:"Galaxy UART Pro",version:VERSION,sessions:store.get("gu_sessions",[]),notes:store.get("gu_notes",{}),saines:sainesDe()},null,1));
 /* Fichier reçu d'un collègue : on n'importe que des lectures bien formées. */
 const okSession=s=>s&&/^[a-z0-9]{6,24}$/i.test(s.id)&&typeof s.date==="string"&&!isNaN(Date.parse(s.date))&&Array.isArray(s.raw)&&s.raw.every(x=>/^[\w\s:]*$/.test(x));
-$("#hImp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const h=store.get("gu_sessions",[]),ids=new Set(h.map(x=>x.id));let n=0;(d.sessions||[]).filter(okSession).forEach(s=>{if(!ids.has(s.id)){ids.add(s.id);h.push(s);n++;}});h.sort((a,b)=>b.date.localeCompare(a.date));store.set("gu_sessions",h);
-  const notes=store.get("gu_notes",{});let k=0;Object.entries(d.notes||{}).forEach(([c,t])=>{if(!notes[c]){notes[c]=t;k++;}else if(!notes[c].includes(t)){notes[c]+="\n— "+T("importé")+COLON+t;k++;}});store.set("gu_notes",notes);
+const court=(v,n)=>typeof v==="string"?v.slice(0,n):"",connu=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k)?k:"";
+function propreSession(s){const o={id:s.id,date:s.date,type:["lecture","essai","direct","NOR","mesures"].includes(s.type)?s.type:"collé",source:court(s.source,40),raw:s.raw.slice(0,600),board:connu(BOARDS,s.board),sym:connu(SYMPTOMS,s.sym),mA:connu(CONSO,s.mA),client:court(s.client,120),symptom:court(s.symptom,400),mes:mesDe(s.mes)};
+  if(Array.isArray(s.prevCodes))o.prevCodes=s.prevCodes.filter(x=>typeof x==="string"&&/^[0-9A-F]{8}$/.test(x)).slice(0,600);
+  const c=s.closure;if(c&&connu(ZONES,c.zone))o.closure={zone:c.zone,fix:court(c.fix,300),ok:!!c.ok,date:court(c.date,40)};return o;}
+$("#hImp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const h=store.get("gu_sessions",[]),ids=new Set(h.map(x=>x.id));let n=0;(Array.isArray(d.sessions)?d.sessions:[]).filter(okSession).map(propreSession).forEach(s=>{if(!ids.has(s.id)){ids.add(s.id);h.push(s);n++;}});h.sort((a,b)=>b.date.localeCompare(a.date));store.set("gu_sessions",h);
+  const notes=store.get("gu_notes",{});let k=0;Object.entries(d.notes||{}).filter(([c,t])=>/^[0-9A-F]{8}$/.test(c)&&typeof t==="string").forEach(([c,t])=>{if(!notes[c]){notes[c]=t;k++;}else if(!notes[c].includes(t)){notes[c]+="\n— "+T("importé")+COLON+t;k++;}});store.set("gu_notes",notes);
+  const sa=sainesDe();for(const b in d.saines||{})if(connu(BOARDS,b))sa[b]={...mesDe(d.saines[b]),...sa[b]};store.set("gu_saines",sa);
   modal(`<h2>${T("Import terminé")}</h2><p>${T("{n} lecture(s) et {k} note(s) ajoutées. Les réparations clôturées importées enrichissent l'Assistant.",{n,k})}</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="closeModal()">OK</button></div>`);renderAtelier();}catch(err){modal(`<h2>${T("Fichier illisible")}</h2><p>${esc(err.message)}</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">${T("Fermer")}</button></div>`);}e.target.value="";};
 
 /* ===== Mise à jour de la base depuis GitHub ===== */
@@ -568,7 +605,8 @@ async function checkDbUpdate(manual){
 }
 /* Une base téléchargée plus ancienne que la base intégrée est ignorée. */
 const dbDay=v=>(String(v||"").match(/\d{4}-\d\d-\d\d/)||[""])[0];
-function applyRemoteDb(d){if(!d||!d.codes)return;if(dbDay(d.version)&&dbDay(d.version)<dbDay(DB_VERSION))return;Object.entries(d.codes).forEach(([c,v])=>{CODES[c]=Object.assign({},CODES[c]||{},v);});if(d.en)Object.entries(d.en).forEach(([c,v])=>{DB_EN[c]=Object.assign({},DB_EN[c]||{},v);});if(d.version)$("#dbv").textContent=d.version;}
+function applyRemoteDb(d){if(!d||!d.codes)return;if(dbDay(d.version)&&dbDay(d.version)<dbDay(DB_VERSION))return;const bon=([c,v])=>/^[0-9A-F]{8}$/.test(c)&&v&&typeof v==="object"&&(!v.z||Object.hasOwn(ZONES,v.z));
+  Object.entries(d.codes).filter(bon).forEach(([c,v])=>{CODES[c]=Object.assign({},CODES[c]||{},v);});if(d.en)Object.entries(d.en).filter(bon).forEach(([c,v])=>{DB_EN[c]=Object.assign({},DB_EN[c]||{},v);});if(d.version)$("#dbv").textContent=d.version;}
 applyRemoteDb(store.get("gu_remote_db",null));
 
 /* ===== À propos, réglages, langue ===== */
@@ -576,18 +614,32 @@ $("#bAbout").onclick=()=>{const st=settings();modal(`<h2>Galaxy UART Pro ${VERSI
  <ul><li>${T("Lecture UART directe, en direct (boîte noire), depuis un dump NOR ou un journal collé.")}</li><li>${T("Décodage complet : étape, séquence, températures, cause du démarrage, incidents.")}</li><li>${T("Assistant croisé : codes + symptôme + banc + carte + mémoire de l'atelier.")}</li><li>${T("Éditeur de NOR sécurisé : contrôle de santé, restauration de l'identité, édition Disque / Numérique.")}</li><li>${T("Programmation de la NOR préparée pas à pas : double lecture comparée, sauvegarde datée, identité de la console contrôlée, vérification de la relecture.")}</li></ul>
  <p class="small mut">${T("Merci à la communauté dont le travail public a rendu ce décodage possible : psdevwiki, repair.wiki, gbatemp, Badcaps, TronicsFix, TheCod3r (uartcodes, PS5 NOR Modifier), amoamare (Console Service Tool), andy-man (ps5-wee-tools), apewalkers / dony, gmorb (NOR Studio), MeoWDev-MOD, InfinityGames.")}</p>
  <p class="small mut">${T("Base {v} · {n} codes exacts + familles · {s} étapes de séquence.",{v:esc($("#dbv").textContent),n:Object.keys(CODES).length,s:Object.keys(SEQ).length})}</p>
- <h3>${T("Réglages")}</h3><label class="f">${T("Dépôt GitHub de la communauté (propriétaire/nom)")}<input type="text" id="stRepo" value="${esc(st.repo)}" placeholder="harounkhdaidi-alt/galaxy-uart"></label>
+ <h3>${T("Réglages")}</h3><label class="f" style="margin-bottom:8px">${T("Nom de ton atelier, affiché sur tes comptes rendus et tes images")}<input type="text" id="stNom" maxlength="60" value="${esc(st.atelier||"")}" placeholder="${T("ex. Atelier Dupont, Orléans")}"></label><label class="f">${T("Dépôt GitHub de la communauté (propriétaire/nom)")}<input type="text" id="stRepo" value="${esc(st.repo)}" placeholder="harounkhdaidi-alt/galaxy-uart"></label>
  <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="stUpd">${T("Mettre à jour la base")}</button><button class="btn pri" id="stOk">${T("Fermer")}</button></div>`);
- $("#stOk").onclick=()=>{store.set("gu_settings",Object.assign(settings(),{repo:$("#stRepo").value.trim()}));closeModal();};
- $("#stUpd").onclick=()=>{store.set("gu_settings",Object.assign(settings(),{repo:$("#stRepo").value.trim()}));checkDbUpdate(true);};};
+ $("#stOk").onclick=()=>{store.set("gu_settings",Object.assign(settings(),{repo:$("#stRepo").value.trim(),atelier:$("#stNom").value.trim()}));closeModal();};
+ $("#stUpd").onclick=()=>{store.set("gu_settings",Object.assign(settings(),{repo:$("#stRepo").value.trim(),atelier:$("#stNom").value.trim()}));checkDbUpdate(true);};};
 $("#lang").value=LANG;$("#lang").onchange=()=>{store.set("gu_lang",$("#lang").value);location.reload();};
 
 /* ===== Navigation ===== */
 function show(t){$$("nav button[data-t]").forEach(b=>b.classList.toggle("act",b.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
-  if(t==="base")renderBase();if(t==="atelier")renderAtelier();if(t==="assist")renderAssist();}
+  if(t==="base")renderBase();if(t==="atelier")renderAtelier();if(t==="assist")renderAssist();if(t==="mesures")renderMes();
+  if(t==="photos"){if(!$("#phB").value)$("#phB").value=$("#board").value;phVue.cle=null;renderPhotos();}
+  garderFiche();}
 $$("nav button[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 if(!("serial" in navigator))lmsg("warn",T("Ce navigateur ne permet pas la connexion série. Simulateur, dump NOR, collage, base et assistant fonctionnent ; pour brancher une console, ouvre Galaxy UART dans <b>Edge</b> ou <b>Chrome</b>."));
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){const ping=()=>fetch("/ping").catch(()=>{});ping();setInterval(ping,15000);}
 if(settings().repo&&settings().autoUpdate)checkDbUpdate(false);
-setBtns();renderAssist();renderNorProg();
+/* Fiche en cours : retrouvée si la page se recharge (F5, téléphone qui décharge l'onglet). Fermer la fenêtre l'oublie. */
+let fichePrete=false;
+function garderFiche(){if(!fichePrete)return;try{const d=dossier();if(d.client===T("Simulation"))sessionStorage.removeItem("gu_fiche");else sessionStorage.setItem("gu_fiche",JSON.stringify({...d,id:current?current.id:"",neuf:mesNeuf,t:document.querySelector("section.tab.act").id.slice(2)}));}catch(e){}}
+function rendreFiche(){let f=null;try{f=JSON.parse(sessionStorage.getItem("gu_fiche"));}catch(e){}fichePrete=true;if(!f||typeof f!=="object")return;
+  const s=f.id&&store.get("gu_sessions",[]).find(x=>x.id===f.id);if(s){render($("#results"),s);}
+  else{setDossier({board:connu(BOARDS,f.board),sym:connu(SYMPTOMS,f.sym),mA:connu(CONSO,f.mA),client:court(f.client,120),symptom:court(f.symptom,400)});mesLibres=mesDe(f.mes);mesNeuf=!!f.neuf;montreCourant();}
+  if(typeof f.t==="string"&&document.getElementById("t-"+f.t))show(f.t);}
+setBtns();renderAssist();renderNorProg();initMes();initPhotos();rendreFiche();
+if(location.protocol==="https:"&&"serviceWorker" in navigator){
+  const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l);navigator.serviceWorker.register("sw.js").catch(()=>{});
+  let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;$("#bInst").hidden=false;});addEventListener("appinstalled",()=>{$("#bInst").hidden=true;});
+  $("#bInst").onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice;inst=null;$("#bInst").hidden=true;};}
+$("#bPlus").onclick=()=>{const t=$(".dossier").classList.toggle("tout");$("#bPlus").setAttribute("aria-expanded",t);};

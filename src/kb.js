@@ -62,7 +62,7 @@ const ZONE_STEPS = {
  "Southbridge":["Horloges 25 MHz et 32 kHz du southbridge.","Tensions du PMIC DA9065.","DA9065 / RT5126 neuf dont le 1,15 V (broches 31-32) retombe aussitôt : contrôler les condensateurs de cette sortie, puis suspecter le southbridge, même sans court mesuré (EDM-040, un cas réparé en changeant les deux).","Accès à la NOR.","Reflow, puis remplacement du southbridge CXD90061GG.","Après un remplacement : trop de flux sous la puce peut figer la console (un cas)."],
  "SSD":["Fusible de stockage {F7502,F7004,F7001} (sans F7502, la carte donne 80810001 + C0160203 + C0160303).","Sorties du PMIC DA9081 (0,8 V, 1,2 V, 1,8 / 2 V, 2,5 V) à la masse puis en marche.","Quelques ohms à la masse côté contrôleur SSD ou APU peuvent être normaux : comparer avec une carte saine avant de conclure à un court.","RT5127 et sa broche EN (34) : reprise de soudure.","Condensateurs au dos du contrôleur SSD.","Contrôleur SSD CXD90062GG, puis NAND."],
  "Mémoire":["Caméra thermique : la GDDR6 qui ne chauffe pas.","Toutes les puces chauffent pareil : appuyer légèrement sur une puce à la fois pendant le démarrage ; celle qui change la durée du BLOD est suspecte (un cas réparé).","Coins des puces : fissures, billes brillantes ou plus grosses.","Rail de la mémoire (1,35 V) à la masse.","Reflow au flux fin, puis remplacement par la même référence.","Puces changées sans effet, ZQ (120 Ω) et VPP bons : rebillage de l'APU.","Mise à jour qui plante toujours au même pourcentage, sans code UART : penser à la GDDR6 (EDM-030, 27 %, SU-101265-5 : stable après remplacement de la puce du banc 2)."],
- "APU":["Fusibles {F3501,F3502,F7501}.","Bus I2C SB-TSI entre southbridge et APU.","VCORE à la masse (≈ 0,3 Ω = APU suspect).","Die de l'APU au microscope, puis reballing."],
+ "APU":["Fusibles {F3501,F3502,F7501}.","Bus I2C SB-TSI entre southbridge et APU.","VCORE à la masse : toujours très bas, à comparer avec une carte saine du même modèle.","Die de l'APU au microscope, puis reballing."],
  "VRM":["MOSFET de phase : chauffe comparée à la caméra thermique.","XDPE14286A : broche 55 (3,3V_VRM) à la masse.","MOSFET 6414A côté A.","Court sur 5V_MAIN ou 12 V : lever une patte de la self pour isoler, puis retirer les MOSFET un par un.","XDPE de remplacement : vérifier l'absence de pont de soudure avant de le poser.","Carte voilée ? La redresser avant tout reballing."],
  "Thermique":["Métal liquide : fuite, manque, étalement.","Ventilateur et son connecteur (12 V sur la broche 1).","Serrage du dissipateur, planéité de la carte.","Capteurs : carte LED (capteur 2) et sa nappe."],
  "HDMI":["Port HDMI : broches et soudures.","Selfs entre encodeur et port, mode diode comparé à une carte saine.","Alimentation 1,8 V de l'encodeur.","SDA / SCL de l'encodeur en mode diode : 0 V dans les deux sens, contrôler les diodes TVS de ce bus (un cas réparé).","Pas d'image sans code : TPS2553 (broche 6 à 0 V en veille), puis fuite de l'encodeur.","Encodeur MN864739 (Fat) / encodeur de la Slim.","Encodeur neuf et toujours pas d'image : reprendre ses soudures broche par broche, puis le port HDMI ; des mesures normales ne suffisent pas à l'innocenter.","EDM-010 : un court sur 0.9V_HDMI (RT9048A) peut venir de l'encodeur lui-même.","Slim avec RTD2175P mort : carte d'adaptation vers MN864739, avec la NOR à adapter (à confirmer)."],
@@ -73,6 +73,7 @@ const ZONE_STEPS = {
  "Système":["Lire les codes voisins.","Réinstaller le système en mode sans échec si la carte est saine."],
  "Info":["Faire un essai guidé pour obtenir les codes de la panne actuelle.","Méthode veille puis allumage : effacer, rebrancher sans allumer et relire (codes de veille), puis allumer et relire."]
 };
+const calibre=x=>LANG==="en"?String(x).replace(",","."):x;
 function stepsFor(zone,board){
   const b=BOARDS[board],slim=b&&b.type==="Slim";
   return (ZONE_STEPS[zone]||[]).map(s=>T(s).replace(/\{([^}]+)\}/g,(_,l)=>{
@@ -80,6 +81,6 @@ function stepsFor(zone,board){
     if(b&&Object.keys(b.f).length)fs=fs.filter(f=>b.f[f]);
     else if(slim)fs=fs.filter(f=>f!=="F7502"); else if(b)fs=fs.filter(f=>f!=="F7004");
     if(!fs.length)fs=l.split(",");
-    return fs.map(f=>f+(b&&b.f[f]?` (${b.f[f]})`:"")).join(", ");
+    return fs.map(f=>f+(b&&b.f[f]?` (${calibre(b.f[f])})`:"")).join(", ");
   }));
 }
