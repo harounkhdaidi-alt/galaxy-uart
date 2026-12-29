@@ -1,0 +1,842 @@
+{
+"910": [
+"good",
+"bom",
+"bien"
+],
+"911": [
+"open",
+"aberto",
+"abierto"
+],
+"912": [
+"12 V at the input",
+"12 V na entrada",
+"12 V en la entrada"
+],
+"913": [
+"Filter capacitors, next to the power connector.",
+"Capacitores de filtro, ao lado do conector de alimentação.",
+"Condensadores de filtrado, junto al conector de alimentación."
+],
+"914": [
+"12 V",
+"12 V",
+"12 V"
+],
+"915": [
+"The 12 V is not coming in. Check the power supply, the connector, then a short on the 12 V input.",
+"Os 12 V não entram. Verifique a fonte, o conector e depois um curto na entrada de 12 V.",
+"Los 12 V no entran. Revisa la fuente, el conector y luego un corto en la entrada de 12 V."
+],
+"916": [
+"Missing",
+"Ausente",
+"Ausente"
+],
+"917": [
+"The voltage is there but too low: something is pulling it down. Measure this line to ground, board unplugged, and look for what heats up.",
+"A tensão existe, mas está baixa demais: algo a puxa para baixo. Meça esta linha ao terra, com a placa desligada, e procure o que esquenta.",
+"La tensión está, pero es demasiado baja: algo tira de ella hacia abajo. Mide esta línea a masa, con la placa desconectada, y busca lo que se calienta."
+],
+"918": [
+"Too low",
+"Baixo demais",
+"Demasiado bajo"
+],
+"919": [
+"A bit low: compare with a good board.",
+"Um pouco baixo: compare com uma placa boa.",
+"Un poco bajo: compáralo con una placa sana."
+],
+"920": [
+"Too high: check the point and the range, then this line's regulator.",
+"Alto demais: verifique o ponto e a escala, depois o regulador desta linha.",
+"Demasiado alto: revisa el punto y el rango, y luego el regulador de esta línea."
+],
+"921": [
+"5 V standby",
+"5 V de standby",
+"5 V de reposo"
+],
+"922": [
+"Large inductor marked 1R0, next to the HDMI encoder.",
+"Indutor grande com a marcação 1R0, ao lado do encoder HDMI.",
+"Bobina grande marcada 1R0, junto al codificador HDMI."
+],
+"923": [
+"On both sides of {F7001} and {F7002}, then on the large inductor marked 1R0.",
+"Nos dois lados de {F7001} e {F7002}, depois no indutor grande com a marcação 1R0.",
+"A ambos lados de {F7001} y {F7002}, y luego en la bobina grande marcada 1R0."
+],
+"924": [
+"5.0 to 5.1 V",
+"5,0 a 5,1 V",
+"5,0 a 5,1 V"
+],
+"925": [
+"No 5 V standby: either it is shorted, or its TPS53219A regulator does not start. First measure the 5 V to ground, board unplugged.",
+"Sem 5 V de standby: ou está em curto, ou o regulador TPS53219A não parte. Meça primeiro os 5 V ao terra, com a placa desligada.",
+"Sin 5 V de reposo: o está en corto, o su regulador TPS53219A no arranca. Mide primero los 5 V a masa, con la placa desconectada."
+],
+"926": [
+"5 V standby to ground",
+"5 V de standby ao terra",
+"5 V de reposo a masa"
+],
+"927": [
+"Same inductor as the 5 V standby, other probe to ground.",
+"Mesmo indutor dos 5 V de standby, a outra ponta no terra.",
+"La misma bobina que los 5 V de reposo, la otra punta a masa."
+],
+"928": [
+"several kΩ",
+"vários kΩ",
+"varios kΩ"
+],
+"929": [
+"No short on the 5 V: suspect the TPS53219A regulator or whatever enables it.",
+"Sem curto nos 5 V: é o regulador TPS53219A ou o que autoriza a partida dele.",
+"Sin corto en los 5 V: es el regulador TPS53219A o lo que le autoriza a arrancar."
+],
+"930": [
+"Short on the 5 V. First look at the capacitor right next to the TPS2553D (marked 15JL), under the HDMI encoder. Otherwise inject 1 V, current-limited, and look for what heats up with a thermal camera.",
+"Curto nos 5 V. Olhe primeiro o capacitor colado ao TPS2553D (marcação 15JL), sob o encoder HDMI. Senão, injete 1 V com corrente limitada e procure o que esquenta com a câmera térmica.",
+"Corto en los 5 V. Mira primero el condensador pegado al TPS2553D (marcado 15JL), bajo el codificador HDMI. Si no, inyecta 1 V con corriente limitada y busca lo que se calienta con la cámara térmica."
+],
+"931": [
+"Short on the 5 V. Inject 1 V, current-limited, and look for what heats up with a thermal camera.",
+"Curto nos 5 V. Injete 1 V com corrente limitada e procure o que esquenta com a câmera térmica.",
+"Corto en los 5 V. Inyecta 1 V con corriente limitada y busca lo que se calienta con la cámara térmica."
+],
+"932": [
+"Doubtful value: neither healthy nor a hard short. Compare with a good board of the same model.",
+"Valor duvidoso: nem bom, nem curto franco. Compare com uma placa boa do mesmo modelo.",
+"Valor dudoso: ni sano ni corto franco. Compáralo con una placa sana del mismo modelo."
+],
+"933": [
+"EN pin of the TPS53219A",
+"Pino EN do TPS53219A",
+"Pin EN del TPS53219A"
+],
+"934": [
+"Chip marked 3219A, next to the 1R0 inductor.",
+"CI com a marcação 3219A, ao lado do indutor 1R0.",
+"Chip marcado 3219A, junto a la bobina 1R0."
+],
+"935": [
+"about 2.8 V",
+"cerca de 2,8 V",
+"unos 2,8 V"
+],
+"936": [
+"EN good and 12 V present, but no 5 V: TPS53219A or its MOSFET.",
+"EN bom e 12 V presentes, mas sem 5 V: TPS53219A ou o MOSFET dele.",
+"EN bien y 12 V presentes, pero sin 5 V: TPS53219A o su MOSFET."
+],
+"937": [
+"The regulator is not allowed to start. Check the resistor divider coming from the 12 V. EN almost at ground: remove the TPS53219A and measure again before blaming its neighbours.",
+"O regulador não tem autorização para partir. Verifique o divisor de resistores que vem dos 12 V. EN quase no terra: retire o TPS53219A e meça de novo antes de culpar os vizinhos.",
+"El regulador no tiene permiso para arrancar. Revisa el divisor de resistencias que viene de los 12 V. EN casi a masa: retira el TPS53219A y vuelve a medir antes de culpar a los vecinos."
+],
+"938": [
+"5 V after {F7001} and {F7002}",
+"5 V depois de {F7001} e {F7002}",
+"5 V después de {F7001} y {F7002}"
+],
+"939": [
+"On both sides of each fuse. Write down the lowest value.",
+"Nos dois lados de cada fusível. Anote o menor valor.",
+"A ambos lados de cada fusible. Anota el valor más bajo."
+],
+"940": [
+"5.0 to 5.1 V everywhere",
+"5,0 a 5,1 V em todos",
+"5,0 a 5,1 V en todos"
+],
+"941": [
+"5 V on one side only: the fuse is open. Find the short downstream before replacing it.",
+"5 V só de um lado: o fusível está aberto. Ache o curto depois dele antes de trocá-lo.",
+"5 V en un solo lado: el fusible está abierto. Busca el corto aguas abajo antes de cambiarlo."
+],
+"942": [
+"3.3 V standby",
+"3,3 V de standby",
+"3,3 V de reposo"
+],
+"943": [
+"Inductor of the TLV62090, above {F7002}.",
+"Indutor do TLV62090, acima de {F7002}.",
+"Bobina del TLV62090, encima de {F7002}."
+],
+"944": [
+"Not in the same place as on EDM-010: here, near {F7002}, it would be the 1.8 V. Locate the 3.3 V inductor on the boardview.",
+"Não fica no mesmo lugar que na EDM-010: aqui, perto de {F7002}, seria o 1,8 V. Localize o indutor de 3,3 V no boardview.",
+"No está en el mismo sitio que en la EDM-010: aquí, cerca de {F7002}, sería el 1,8 V. Localiza la bobina de 3,3 V en el boardview."
+],
+"945": [
+"RT5126 / DA9065, near the southbridge: pins 25 and 26.",
+"RT5126 / DA9065, perto do southbridge: pinos 25 e 26.",
+"RT5126 / DA9065, cerca del southbridge: pines 25 y 26."
+],
+"946": [
+"{F7003} area: this is where the 3.3 V is made.",
+"Região de {F7003}: é ali que os 3,3 V são gerados.",
+"Zona de {F7003}: ahí se generan los 3,3 V."
+],
+"947": [
+"3.3 V standby inductor: its place changes with the board, locate it on the boardview.",
+"Indutor dos 3,3 V de standby: muda de lugar conforme a placa, localize-o no boardview.",
+"Bobina de los 3,3 V de reposo: cambia de sitio según la placa, localízala en el boardview."
+],
+"948": [
+"3.3 V",
+"3,3 V",
+"3,3 V"
+],
+"949": [
+"About 1.8 V: you may be on the line next to it, the 1.8 V one.",
+"Cerca de 1,8 V: talvez você esteja na linha ao lado, a de 1,8 V.",
+"Unos 1,8 V: quizá estés en la línea de al lado, la de 1,8 V."
+],
+"950": [
+"No 3.3 V standby. Most reported cause: a shorted capacitor on the back of the Wi-Fi module, or the module itself.",
+"Sem 3,3 V de standby. Causa mais citada: um capacitor em curto no verso do módulo Wi-Fi, ou o próprio módulo.",
+"Sin 3,3 V de reposo. Causa más citada: un condensador en corto detrás del módulo Wi-Fi, o el propio módulo."
+],
+"951": [
+"3.3 V standby to ground",
+"3,3 V de standby ao terra",
+"3,3 V de reposo a masa"
+],
+"952": [
+"Same point as the 3.3 V standby, other probe to ground.",
+"Mesmo ponto dos 3,3 V de standby, a outra ponta no terra.",
+"El mismo punto que los 3,3 V de reposo, la otra punta a masa."
+],
+"953": [
+"no short",
+"sem curto",
+"sin corto"
+],
+"954": [
+"No short: suspect the 3.3 V regulator or whatever enables it.",
+"Sem curto: é o regulador dos 3,3 V ou o que autoriza a partida dele.",
+"Sin corto: es el regulador de 3,3 V o lo que le autoriza a arrancar."
+],
+"955": [
+"Short on the 3.3 V. Remove the Wi-Fi module and measure again: if the short is gone, it is the module or a capacitor on its back.",
+"Curto nos 3,3 V. Retire o módulo Wi-Fi e meça de novo: se o curto sumir, é ele ou um capacitor no verso dele.",
+"Corto en los 3,3 V. Retira el módulo Wi-Fi y vuelve a medir: si el corto desaparece, es él o un condensador en su reverso."
+],
+"956": [
+"Pin 16 (PG) of the TPS53219A",
+"Pino 16 (PG) do TPS53219A",
+"Pin 16 (PG) del TPS53219A"
+],
+"957": [
+"Chip marked 3219A. This signal enables the TLV62090 through its pin 13.",
+"CI com a marcação 3219A. Este sinal habilita o TLV62090 pelo pino 13.",
+"Chip marcado 3219A. Esta señal habilita el TLV62090 por su pin 13."
+],
+"958": [
+"above 1 V",
+"acima de 1 V",
+"por encima de 1 V"
+],
+"959": [
+"The signal is there: check pin 13 of the TLV62090, then replace it.",
+"O sinal chega: verifique o pino 13 do TLV62090 e depois troque-o.",
+"La señal llega: revisa el pin 13 del TLV62090 y luego cámbialo."
+],
+"960": [
+"Without this signal the TLV62090 does not start. Measure pin 16 to ground: about 20 Ω reveals a short (one case). On EDM-010, the TLV62090 is often the culprit.",
+"Sem este sinal, o TLV62090 não parte. Meça o pino 16 ao terra: cerca de 20 Ω denuncia um curto (um caso). Na EDM-010, o culpado costuma ser o TLV62090.",
+"Sin esta señal, el TLV62090 no arranca. Mide el pin 16 a masa: unos 20 Ω delatan un corto (un caso). En la EDM-010, el culpable suele ser el TLV62090."
+],
+"961": [
+"Pin 29 (EN1) of the RT5126 / DA9065",
+"Pino 29 (EN1) do RT5126 / DA9065",
+"Pin 29 (EN1) del RT5126 / DA9065"
+],
+"962": [
+"PMIC near the southbridge.",
+"PMIC perto do southbridge.",
+"PMIC cerca del southbridge."
+],
+"963": [
+"1.95 V",
+"1,95 V",
+"1,95 V"
+],
+"964": [
+"EN1 present: suspect the RT5126 / DA9065, or a short on one of its outputs.",
+"EN1 presente: suspeite do RT5126 / DA9065, ou de um curto em uma das saídas dele.",
+"EN1 presente: sospecha del RT5126 / DA9065, o de un corto en una de sus salidas."
+],
+"965": [
+"The 1.95 V regulator (TPS62823) is not giving its go-ahead: without it, the RT5126 does not start.",
+"O regulador de 1,95 V (TPS62823) não libera: sem ele, o RT5126 não parte.",
+"El regulador de 1,95 V (TPS62823) no da su visto bueno: sin él, el RT5126 no arranca."
+],
+"966": [
+"1.8 V standby",
+"1,8 V de standby",
+"1,8 V de reposo"
+],
+"967": [
+"Inductor near {F7002}, according to the forum.",
+"Indutor perto de {F7002}, segundo o fórum.",
+"Bobina cerca de {F7002}, según el foro."
+],
+"968": [
+"RT5126 / DA9065, pin 6.",
+"RT5126 / DA9065, pino 6.",
+"RT5126 / DA9065, pin 6."
+],
+"969": [
+"1.8 V capacitors, around the southbridge.",
+"Capacitores do 1,8 V, em volta do southbridge.",
+"Condensadores del 1,8 V, alrededor del southbridge."
+],
+"970": [
+"1.8 V, up to 2.0 V depending on the point",
+"1,8 V, até 2,0 V conforme o ponto",
+"1,8 V, hasta 2,0 V según el punto"
+],
+"971": [
+"About 3.3 V: you may be on the line next to it, the 3.3 V one.",
+"Cerca de 3,3 V: talvez você esteja na linha ao lado, a de 3,3 V.",
+"Unos 3,3 V: quizá estés en la línea de al lado, la de 3,3 V."
+],
+"972": [
+"No 1.8 V: the southbridge cannot start. Check its PMIC, then a short on this line.",
+"Sem 1,8 V: o southbridge não consegue partir. Verifique o PMIC dele e depois um curto nesta linha.",
+"Sin 1,8 V: el southbridge no puede arrancar. Revisa su PMIC y luego un corto en esta línea."
+],
+"973": [
+"3.3 V on pin 8 of the NOR",
+"3,3 V no pino 8 da NOR",
+"3,3 V en el pin 8 de la NOR"
+],
+"974": [
+"25Q16JV chip, near the southbridge.",
+"Chip 25Q16JV, perto do southbridge.",
+"Chip 25Q16JV, cerca del southbridge."
+],
+"975": [
+"The NOR is powered: read it twice and check it in the NOR tab.",
+"A NOR está alimentada: leia-a duas vezes e verifique-a na aba NOR.",
+"La NOR está alimentada: léela dos veces y compruébala en la pestaña NOR."
+],
+"976": [
+"The NOR has no power. Check {F7003} and the 3.3 V line.",
+"A NOR não está alimentada. Verifique {F7003} e a linha de 3,3 V.",
+"La NOR no está alimentada. Revisa {F7003} y la línea de 3,3 V."
+],
+"977": [
+"Resistors around the southbridge",
+"Resistores em volta do southbridge",
+"Resistencias alrededor del southbridge"
+],
+"978": [
+"Edges of the southbridge, one resistor after the other. Write down the lowest.",
+"Bordas do southbridge, um resistor após o outro. Anote o menor valor.",
+"Bordes del southbridge, una resistencia tras otra. Anota la más baja."
+],
+"979": [
+"0.45 to 0.50",
+"0,45 a 0,50",
+"0,45 a 0,50"
+],
+"980": [
+"Low value: southbridge or its PMIC leaking. Compare with a good board before removing anything.",
+"Valor baixo: southbridge ou o PMIC dele em fuga. Compare com uma placa boa antes de retirar.",
+"Valor bajo: southbridge o su PMIC con fuga. Compáralo con una placa sana antes de retirarlo."
+],
+"981": [
+"Open: check the point and the contact of the probes.",
+"Aberto: verifique o ponto e o contato das pontas.",
+"Abierto: revisa el punto y el contacto de las puntas."
+],
+"982": [
+"A bit high: compare with a good board.",
+"Um pouco alto: compare com uma placa boa.",
+"Un poco alto: compáralo con una placa sana."
+],
+"983": [
+"Board fuses",
+"Fusíveis da placa",
+"Fusibles de la placa"
+],
+"984": [
+"Continuity beep, on both sides. A fuse can beep fine and fail under load.",
+"No bipe, dos dois lados. Um fusível pode apitar bem e falhar sob carga.",
+"Con el pitido, a ambos lados. Un fusible puede pitar bien y fallar con carga."
+],
+"985": [
+"it beeps",
+"apita",
+"pita"
+],
+"986": [
+"HDMI port, pin by pin",
+"Porta HDMI, pino a pino",
+"Puerto HDMI, pin a pin"
+],
+"987": [
+"Diode mode, red probe to ground and black probe on the pin. Nothing plugged into the port.",
+"Modo diodo, ponta vermelha no terra e ponta preta no pino. Nada ligado na porta.",
+"Modo diodo, punta roja a masa y punta negra en el pin. Nada conectado al puerto."
+],
+"988": [
+"0.80 on the data lines",
+"0,80 nos dados",
+"0,80 en los datos"
+],
+"989": [
+"Inductors L3001 to L3004",
+"Indutores L3001 a L3004",
+"Bobinas L3001 a L3004"
+],
+"990": [
+"Between the HDMI encoder and the port. Write down the highest.",
+"Entre o encoder HDMI e a porta. Anote o maior valor.",
+"Entre el codificador HDMI y el puerto. Anota la más alta."
+],
+"991": [
+"about 2 Ω, all alike",
+"cerca de 2 Ω, todos iguais",
+"unos 2 Ω, todas iguales"
+],
+"992": [
+"Value too low: zero the probes again and compare all four.",
+"Valor baixo demais: zere as pontas de novo e compare os quatro.",
+"Valor demasiado bajo: vuelve a poner a cero las puntas y compara las cuatro."
+],
+"993": [
+"Inductor open or badly soldered: resolder or replace it.",
+"Indutor aberto ou mal soldado: refaça a solda ou troque-o.",
+"Bobina abierta o mal soldada: resuéldala o cámbiala."
+],
+"994": [
+"1.8 V of the HDMI encoder",
+"1,8 V do encoder HDMI",
+"1,8 V del codificador HDMI"
+],
+"995": [
+"Ferrite beads FB3001, FB3002 and FB3003.",
+"Ferrites FB3001, FB3002 e FB3003.",
+"Ferritas FB3001, FB3002 y FB3003."
+],
+"996": [
+"1.8 V ferrite beads, next to the HDMI encoder.",
+"Ferrites do 1,8 V, ao lado do encoder HDMI.",
+"Ferritas del 1,8 V, junto al codificador HDMI."
+],
+"997": [
+"1.8 V",
+"1,8 V",
+"1,8 V"
+],
+"998": [
+"The encoder is missing its 1.8 V. Measure the line to ground, then the regulator. The southbridge can also cut it when the encoder is in error.",
+"O encoder está sem o 1,8 V. Meça a linha ao terra e depois o regulador. O southbridge também pode cortá-la quando o encoder está em erro.",
+"Al codificador le falta su 1,8 V. Mide la línea a masa y luego el regulador. El southbridge también puede cortarla cuando el codificador da error."
+],
+"999": [
+"0.9 V of the HDMI encoder",
+"0,9 V do encoder HDMI",
+"0,9 V del codificador HDMI"
+],
+"1000": [
+"Ferrite beads FB3004 and FB3005.",
+"Ferrites FB3004 e FB3005.",
+"Ferritas FB3004 y FB3005."
+],
+"1001": [
+"0.9 V ferrite beads, next to the HDMI encoder.",
+"Ferrites do 0,9 V, ao lado do encoder HDMI.",
+"Ferritas del 0,9 V, junto al codificador HDMI."
+],
+"1002": [
+"0.9 V",
+"0,9 V",
+"0,9 V"
+],
+"1003": [
+"The encoder is missing its 0.9 V. On EDM-010, a short on this line can come from the encoder itself.",
+"O encoder está sem o 0,9 V. Na EDM-010, um curto nesta linha pode vir do próprio encoder.",
+"Al codificador le falta su 0,9 V. En la EDM-010, un corto en esta línea puede venir del propio codificador."
+],
+"1004": [
+"5 V on pin 18 of the HDMI port",
+"5 V no pino 18 da porta HDMI",
+"5 V en el pin 18 del puerto HDMI"
+],
+"1005": [
+"Pin 18, console on.",
+"Pino 18, console ligado.",
+"Pin 18, consola encendida."
+],
+"1006": [
+"5 V",
+"5 V",
+"5 V"
+],
+"1007": [
+"No 5 V on the port. Check the TPS2553 limiter and the pin 18 protection.",
+"Sem 5 V na porta. Verifique o limitador TPS2553 e a proteção do pino 18.",
+"Sin 5 V en el puerto. Revisa el limitador TPS2553 y la protección del pin 18."
+],
+"1008": [
+"DA9081, 0.8 V output",
+"DA9081, saída de 0,8 V",
+"DA9081, salida de 0,8 V"
+],
+"1009": [
+"SSD PMIC, next to the SSD controller.",
+"PMIC do SSD, ao lado do controlador do SSD.",
+"PMIC del SSD, junto al controlador del SSD."
+],
+"1010": [
+"0.8 V",
+"0,8 V",
+"0,8 V"
+],
+"1011": [
+"Output missing: this is the line of code 80918000. Measure to ground, then capacitors and SSD controller.",
+"Saída ausente: é a linha do código 80918000. Meça ao terra, depois capacitores e controlador do SSD.",
+"Salida ausente: es la línea del código 80918000. Mide a masa, luego condensadores y controlador del SSD."
+],
+"1012": [
+"DA9081, 1.2 V output",
+"DA9081, saída de 1,2 V",
+"DA9081, salida de 1,2 V"
+],
+"1013": [
+"1.2 V",
+"1,2 V",
+"1,2 V"
+],
+"1014": [
+"Output missing: this is the line of code 80910200, APU side. Measure to ground.",
+"Saída ausente: é a linha do código 80910200, lado do APU. Meça ao terra.",
+"Salida ausente: es la línea del código 80910200, lado del APU. Mide a masa."
+],
+"1015": [
+"DA9081, 1.8 / 2 V output",
+"DA9081, saída de 1,8 / 2 V",
+"DA9081, salida de 1,8 / 2 V"
+],
+"1016": [
+"1.8 to 2.0 V depending on the source",
+"1,8 a 2,0 V conforme as fontes",
+"1,8 a 2,0 V según las fuentes"
+],
+"1017": [
+"Output missing: this is the line of code 80910002. Measure to ground.",
+"Saída ausente: é a linha do código 80910002. Meça ao terra.",
+"Salida ausente: es la línea del código 80910002. Mide a masa."
+],
+"1018": [
+"DA9081, 2.5 V output",
+"DA9081, saída de 2,5 V",
+"DA9081, salida de 2,5 V"
+],
+"1019": [
+"2.5 V",
+"2,5 V",
+"2,5 V"
+],
+"1020": [
+"Output missing: this is the line of code 80912000. Measure to ground.",
+"Saída ausente: é a linha do código 80912000. Meça ao terra.",
+"Salida ausente: es la línea del código 80912000. Mide a masa."
+],
+"1021": [
+"1.35 V of the memory, to ground",
+"1,35 V da memória, ao terra",
+"1,35 V de la memoria, a masa"
+],
+"1022": [
+"Inductors of the GDDR6 supply, one after the other. Write down the lowest.",
+"Indutores da alimentação das GDDR6, um após o outro. Anote o menor valor.",
+"Bobinas de la alimentación de las GDDR6, una tras otra. Anota la más baja."
+],
+"1023": [
+"around 40 Ω on each inductor",
+"em torno de 40 Ω em cada indutor",
+"en torno a 40 Ω en cada bobina"
+],
+"1024": [
+"One inductor clearly lower than the others: lift one of its legs. If the resistance rises on the regulator side, the short is on the memory or APU side.",
+"Um indutor bem mais baixo que os outros: levante uma das pernas dele. Se a resistência subir do lado do regulador, o curto está do lado da memória ou do APU.",
+"Una bobina claramente más baja que las demás: levanta una de sus patas. Si la resistencia sube en el lado del regulador, el corto está en el lado de la memoria o del APU."
+],
+"1025": [
+"1.35 V of the GDDR6 memory",
+"1,35 V da memória GDDR6",
+"1,35 V de la memoria GDDR6"
+],
+"1026": [
+"Inductors of the GDDR6 supply. Multimeter in MIN/MAX: the board may cut off within a second.",
+"Indutores da alimentação das GDDR6. Multímetro em MIN/MAX: a placa pode desligar em um segundo.",
+"Bobinas de la alimentación de las GDDR6. Multímetro en MIN/MAX: la placa puede cortar en un segundo."
+],
+"1027": [
+"1.35 V",
+"1,35 V",
+"1,35 V"
+],
+"1028": [
+"No 1.35 V. If the board cuts off right away, this is not necessarily the cause: read the UART, then look for a short.",
+"Sem 1,35 V. Se a placa desliga na hora, não é necessariamente a causa: leia o UART e depois procure um curto.",
+"Sin 1,35 V. Si la placa corta enseguida, no es necesariamente la causa: lee el UART y luego busca un corto."
+],
+"1029": [
+"Pin 55 of the XDPE14286A, to ground",
+"Pino 55 do XDPE14286A, ao terra",
+"Pin 55 del XDPE14286A, a masa"
+],
+"1030": [
+"APU VRM controller: this is its 3.3V_VRM supply.",
+"Controlador do VRM do APU: é a alimentação 3,3V_VRM dele.",
+"Controlador del VRM del APU: es su alimentación 3,3V_VRM."
+],
+"1031": [
+"3.3V_VRM shorted: check its capacitors and the 6414A MOSFETs before replacing the XDPE.",
+"3,3V_VRM em curto: verifique os capacitores dela e os MOSFETs 6414A antes de trocar o XDPE.",
+"3,3V_VRM en corto: revisa sus condensadores y los MOSFET 6414A antes de cambiar el XDPE."
+],
+"1032": [
+"APU VCORE",
+"VCORE do APU",
+"VCORE del APU"
+],
+"1033": [
+"Inductors of the APU VRM, side A. Multimeter in MIN/MAX: the board may cut off within a second.",
+"Indutores do VRM do APU, face A. Multímetro em MIN/MAX: a placa pode desligar em um segundo.",
+"Bobinas del VRM del APU, cara A. Multímetro en MIN/MAX: la placa puede cortar en un segundo."
+],
+"1034": [
+"about 1 V",
+"cerca de 1 V",
+"alrededor de 1 V"
+],
+"1035": [
+"VCORE missing. If it never comes up: pin 55 of the XDPE14286A, phase MOSFETs, then APU.",
+"VCORE ausente. Se nunca sobe: pino 55 do XDPE14286A, MOSFETs de fase e depois o APU.",
+"VCORE ausente. Si nunca sube: pin 55 del XDPE14286A, MOSFET de fase y luego el APU."
+],
+"1036": [
+"VCORE to ground",
+"VCORE ao terra",
+"VCORE a masa"
+],
+"1037": [
+"Inductors of the APU VRM, other probe to ground.",
+"Indutores do VRM do APU, a outra ponta no terra.",
+"Bobinas del VRM del APU, la otra punta a masa."
+],
+"1038": [
+"very low, even on a good board",
+"muito baixo, mesmo em uma placa boa",
+"muy bajo, incluso en una placa sana"
+],
+"1039": [
+"This value alone does not accuse the APU: it is always very low. Compare with a good board of the same model.",
+"Este valor sozinho não acusa o APU: ele é sempre muito baixo. Compare com uma placa boa do mesmo modelo.",
+"Este valor por sí solo no acusa al APU: siempre es muy bajo. Compáralo con una placa sana del mismo modelo."
+],
+"1040": [
+"1.8 V SOC_V18_S5",
+"1,8 V SOC_V18_S5",
+"1,8 V SOC_V18_S5"
+],
+"1041": [
+"Capacitors around the APU: locate them on the boardview.",
+"Capacitores em volta do APU: localize-os no boardview.",
+"Condensadores alrededor del APU: localízalos en el boardview."
+],
+"1042": [
+"The APU 1.8 V is missing: look for a short, often a small capacitor near the APU or a GDDR6.",
+"1,8 V do APU ausente: procure um curto, muitas vezes um pequeno capacitor perto do APU ou de uma GDDR6.",
+"Falta el 1,8 V del APU: busca un corto, a menudo un pequeño condensador cerca del APU o de una GDDR6."
+],
+"1043": [
+"0.75 V of the APU",
+"0,75 V do APU",
+"0,75 V del APU"
+],
+"1044": [
+"On the back of the APU, near L711: regulator marked “504X” or “RJ=”.",
+"No verso do APU, perto de L711: regulador com a marcação “504X” ou “RJ=”.",
+"En el reverso del APU, cerca de L711: regulador marcado «504X» o «RJ=»."
+],
+"1045": [
+"0.75 V",
+"0,75 V",
+"0,75 V"
+],
+"1046": [
+"Check the 0.75 V regulator (MM3504A00RRE or RT9048A): boards came back to life after replacing it.",
+"Verifique o regulador de 0,75 V (MM3504A00RRE ou RT9048A): placas voltaram a funcionar depois da troca.",
+"Revisa el regulador de 0,75 V (MM3504A00RRE o RT9048A): hay placas que volvieron a funcionar al cambiarlo."
+],
+"1047": [
+"0.85 V SOC_VMEMP",
+"0,85 V SOC_VMEMP",
+"0,85 V SOC_VMEMP"
+],
+"1048": [
+"0.85 V",
+"0,85 V",
+"0,85 V"
+],
+"1049": [
+"0.85 V missing: look for a short on this line.",
+"0,85 V ausente: procure um curto nesta linha.",
+"Falta el 0,85 V: busca un corto en esta línea."
+],
+"1050": [
+"1.1 V",
+"1,1 V",
+"1,1 V"
+],
+"1051": [
+"1.1 V inductor: locate it on the boardview.",
+"Indutor do 1,1 V: localize-o no boardview.",
+"Bobina del 1,1 V: localízala en el boardview."
+],
+"1052": [
+"0 V in standby, 1.1 V after pressing",
+"0 V em standby, 1,1 V depois do aperto",
+"0 V en reposo, 1,1 V después de pulsar"
+],
+"1053": [
+"No 1.1 V after pressing: look for a short on this rail. On the bench it often shows 7 ↔ 12 mA in a loop.",
+"Sem 1,1 V depois do aperto: procure um curto nesta trilha. Na bancada, costuma dar 7 ↔ 12 mA em loop.",
+"Sin 1,1 V después de pulsar: busca un corto en este raíl. En el banco suele dar 7 ↔ 12 mA en bucle."
+],
+"1054": [
+"Open line: badly soldered pin, trace or inductor open.",
+"Linha aberta: pino mal soldado, trilha ou indutor aberto.",
+"Línea cortada: pin mal soldado, pista o bobina abierta."
+],
+"1055": [
+"Short to ground: port, protection or HDMI encoder.",
+"Curto ao terra: porta, proteção ou encoder HDMI.",
+"Corto a masa: puerto, protección o codificador HDMI."
+],
+"1056": [
+"Too low: protection or HDMI encoder leaking.",
+"Baixo demais: proteção ou encoder HDMI em fuga.",
+"Demasiado bajo: protección o codificador HDMI con fuga."
+],
+"1057": [
+"Differs from the other wire of the pair: compare both.",
+"Diferença em relação ao outro fio do par: compare os dois.",
+"Difiere del otro hilo del par: compara los dos."
+],
+"1058": [
+"A bit high: compare with the pins of the same group.",
+"Um pouco alto: compare com os pinos do mesmo grupo.",
+"Un poco alto: compáralo con los pines del mismo grupo."
+],
+"1059": [
+"Ground open: solder joint of the pin, or pad.",
+"Terra aberto: solda do pino ou ilha.",
+"Masa cortada: soldadura del pin o pad."
+],
+"1060": [
+"This pin should be open (OL).",
+"Este pino deveria estar aberto (OL).",
+"Este pin debería estar abierto (OL)."
+],
+"1061": [
+"Detection open: check the small diode marked 71 on the back of the port, and the trace.",
+"Detecção aberta: verifique o pequeno diodo com a marcação 71 no verso da porta e a trilha.",
+"Detección cortada: revisa el pequeño diodo marcado 71 detrás del puerto y la pista."
+],
+"1062": [
+"Install",
+"Instalar",
+"Instalar"
+],
+"1063": [
+"Customer and notes",
+"Cliente e notas",
+"Cliente y notas"
+],
+"1064": [
+"🎯 Measurements",
+"🎯 Medições",
+"🎯 Mediciones"
+],
+"1065": [
+"🖼 Board photos",
+"🖼 Fotos de placas",
+"🖼 Fotos de placas"
+],
+"1066": [
+"Measurements: from the current to the fault",
+"Medições: da corrente ao defeito",
+"Mediciones: de la corriente a la avería"
+],
+"1067": [
+"Type the current read on the bench, then follow the measurements in order. Each value is judged, and the suspect areas re-rank by themselves. It works even when the console writes no code.",
+"Digite a corrente lida na bancada e siga as medições em ordem. Cada valor é avaliado, e as áreas suspeitas se reclassificam sozinhas. Funciona mesmo quando o console não grava nenhum código.",
+"Escribe la corriente leída en el banco y sigue las mediciones en orden. Cada valor se evalúa, y las zonas sospechosas se reordenan solas. Funciona incluso cuando la consola no escribe ningún código."
+],
+"1068": [
+"At plug-in (mA)",
+"Ao ligar (mA)",
+"Al conectar (mA)"
+],
+"1069": [
+"A few seconds later (mA)",
+"Alguns segundos depois (mA)",
+"Unos segundos después (mA)"
+],
+"1070": [
+"Bench supply set to 12 V and 2 A, without pressing the button. Watch for 10 to 15 seconds.",
+"Fonte de bancada em 12 V e 2 A, sem apertar o botão. Observe de 10 a 15 segundos.",
+"Fuente de laboratorio a 12 V y 2 A, sin pulsar el botón. Observa de 10 a 15 segundos."
+],
+"1071": [
+"Board photos",
+"Fotos de placas",
+"Fotos de placas"
+],
+"1072": [
+"One photo per side, with your own markers on it. While you measure, the photo opens at the right spot. Photos stay on this PC unless you export them.",
+"Uma foto por face, com os seus marcadores. Durante as medições, a foto aparece no lugar certo. As fotos ficam neste PC enquanto você não as exportar.",
+"Una foto por cara, con tus marcas encima. Durante las mediciones, la foto se abre en el sitio correcto. Las fotos se quedan en este PC mientras no las exportes."
+],
+"1073": [
+"Export my photos",
+"Exportar minhas fotos",
+"Exportar mis fotos"
+],
+"1074": [
+"Installs Galaxy UART on this device: it also opens without Internet.",
+"Instala o Galaxy UART neste aparelho: ele também abre sem Internet.",
+"Instala Galaxy UART en este dispositivo: también se abre sin Internet."
+],
+"1075": [
+"e.g. 320",
+"ex. 320",
+"ej. 320"
+],
+"1076": [
+"e.g. 8",
+"ex. 8",
+"ej. 8"
+],
+"1077": [
+"VCORE to ground: always very low, compare with a good board of the same model.",
+"VCORE ao terra: sempre muito baixo, compare com uma placa boa do mesmo modelo.",
+"VCORE a masa: siempre muy bajo, compáralo con una placa sana del mismo modelo."
+]
+}

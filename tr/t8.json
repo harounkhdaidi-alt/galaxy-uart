@@ -1,0 +1,872 @@
+{
+"736": [
+"Measurements of the previous console saved in the Workshop.",
+"Medições do console anterior salvas na Oficina.",
+"Mediciones de la consola anterior guardadas en el Taller."
+],
+"737": [
+"This form already holds measurements ({b}). “Correct the form” keeps them. “New console” saves them in the Workshop and starts from an empty form.",
+"Esta ficha já contém medições ({b}). “Corrigir a ficha” as mantém. “Novo console” as salva na Oficina e começa com uma ficha vazia.",
+"Esta ficha ya contiene mediciones ({b}). «Corregir la ficha» las conserva. «Nueva consola» las guarda en el Taller y empieza con una ficha vacía."
+],
+"738": [
+"measurements",
+"medições",
+"mediciones"
+],
+"739": [
+"Measure step by step",
+"Medir passo a passo",
+"Medir paso a paso"
+],
+"740": [
+"Measurements taken",
+"Medições feitas",
+"Mediciones tomadas"
+],
+"741": [
+"Made with Galaxy UART Pro, a free tool by Galaxyphone (La Ferté-Saint-Aubin, France)",
+"Feito com o Galaxy UART Pro, ferramenta gratuita da Galaxyphone (La Ferté-Saint-Aubin, França)",
+"Hecho con Galaxy UART Pro, herramienta gratuita de Galaxyphone (La Ferté-Saint-Aubin, Francia)"
+],
+"742": [
+"Measurements",
+"Medições",
+"Mediciones"
+],
+"743": [
+"Anonymous text: no customer name, no serial number, no private notes. Only the board, symptom, bench, measurements, codes and repair. Read it before sending.",
+"Texto anônimo: sem nome de cliente, sem número de série, sem notas privadas. Só a placa, o sintoma, a bancada, as medições, os códigos e o reparo. Releia antes de enviar.",
+"Texto anónimo: sin nombre de cliente, sin número de serie, sin notas privadas. Solo la placa, el síntoma, el banco, las mediciones, los códigos y la reparación. Reléelo antes de enviar."
+],
+"744": [
+"Measurement",
+"Medição",
+"Medición"
+],
+"745": [
+"Name of your workshop, shown on your reports and images",
+"Nome da sua oficina, mostrado nos seus relatórios e imagens",
+"Nombre de tu taller, visible en tus informes e imágenes"
+],
+"746": [
+"e.g. Smith Repairs, Leeds",
+"ex. Oficina Silva, Curitiba",
+"ej. Taller García, Sevilla"
+],
+"747": [
+"Measurements without a UART reading",
+"Medições sem leitura UART",
+"Mediciones sin lectura UART"
+],
+"748": [
+"measurement: {n}",
+"medição: {n}",
+"medición: {n}"
+],
+"749": [
+"{f} open",
+"{f} aberto",
+"{f} abierto"
+],
+"750": [
+"HDMI port: pin(s) {p}",
+"porta HDMI: pino(s) {p}",
+"puerto HDMI: pin(es) {p}"
+],
+"751": [
+"Find the short downstream before replacing it, otherwise the new one will blow too.",
+"Ache o curto depois dele antes de trocá-lo, senão o novo também vai queimar.",
+"Busca el corto aguas abajo antes de cambiarlo; si no, el nuevo también saltará."
+],
+"752": [
+"HDMI port, pin(s) {p}",
+"Porta HDMI, pino(s) {p}",
+"Puerto HDMI, pin(es) {p}"
+],
+"753": [
+"{p} % compared with your good board",
+"{p} % em relação à sua placa boa",
+"{p} % respecto a tu placa sana"
+],
+"754": [
+"Front view of the port, wide side up.",
+"Vista frontal da porta, lado largo para cima.",
+"Vista frontal del puerto, lado ancho arriba."
+],
+"755": [
+"Tab moves to the next pin. Type the multimeter value: 0.812 or 812, OL if nothing passes.",
+"Tab passa para o próximo pino. Digite o valor do multímetro: 0,812 ou 812, OL se nada passar.",
+"Tab pasa al pin siguiente. Escribe el valor del multímetro: 0,812 o 812, OL si no pasa nada."
+],
+"756": [
+"Pin {p}",
+"Pino {p}",
+"Pin {p}"
+],
+"757": [
+"Good",
+"Bom",
+"Bien"
+],
+"758": [
+"Open",
+"Aberto",
+"Abierto"
+],
+"759": [
+"Choose the board at the top: where to probe depends on it.",
+"Escolha a placa no alto: o ponto de medição depende dela.",
+"Elige la placa arriba: el punto de medida depende de ella."
+],
+"760": [
+"Expected",
+"Esperado",
+"Esperado"
+],
+"761": [
+"Your good board",
+"Sua placa boa",
+"Tu placa sana"
+],
+"762": [
+"What you read",
+"O que você lê",
+"Lo que lees"
+],
+"763": [
+"Confirm",
+"Confirmar",
+"Confirmar"
+],
+"764": [
+"This board works: keep {v} as the good reference for {b}",
+"Esta placa funciona: guardar {v} como referência boa para {b}",
+"Esta placa funciona: guardar {v} como referencia sana para {b}"
+],
+"765": [
+"Lead found",
+"Pista encontrada",
+"Pista encontrada"
+],
+"766": [
+"Top area: {z}. Start with these checks",
+"Área no topo: {z}. Comece por estas verificações",
+"Zona principal: {z}. Empieza por estas comprobaciones"
+],
+"767": [
+"Chosen measurement",
+"Medição escolhida",
+"Medición elegida"
+],
+"768": [
+"Next, if needed",
+"Depois, se precisar",
+"Después, si hace falta"
+],
+"769": [
+"Measure now",
+"Medir agora",
+"Medir ahora"
+],
+"770": [
+"Back to the suggested order",
+"Voltar à ordem sugerida",
+"Volver al orden sugerido"
+],
+"771": [
+"Skip this measurement",
+"Pular esta medição",
+"Saltar esta medición"
+],
+"772": [
+"Repair this point first, then measure again: the next voltages depend on it.",
+"Repare primeiro este ponto e meça de novo: as tensões seguintes dependem dele.",
+"Repara primero este punto y vuelve a medir: las tensiones siguientes dependen de él."
+],
+"773": [
+"All the useful measurements are done. Look at the area ranking, then at the Assistant's checks.",
+"Todas as medições úteis foram feitas. Veja a classificação das áreas e depois as verificações do Assistente.",
+"Todas las mediciones útiles están hechas. Mira la clasificación de zonas y luego las comprobaciones del Asistente."
+],
+"774": [
+"All measurements",
+"Todas as medições",
+"Todas las mediciones"
+],
+"775": [
+"{n} of {t} done",
+"{n} de {t} feitas",
+"{n} de {t} hechas"
+],
+"776": [
+"done",
+"feito",
+"hecho"
+],
+"777": [
+"Delete this measurement",
+"Apagar esta medição",
+"Borrar esta medición"
+],
+"778": [
+"Enter the bench current, the symptom or a first measurement: the ranking fills in.",
+"Informe a corrente da bancada, o sintoma ou uma primeira medição: a classificação se preenche.",
+"Indica la corriente del banco, el síntoma o una primera medición: la clasificación se rellena."
+],
+"779": [
+"Saved with the reading",
+"Salvo com a leitura",
+"Guardado con la lectura"
+],
+"780": [
+"Clear the measurements",
+"Apagar as medições",
+"Borrar las mediciones"
+],
+"781": [
+"Your good values",
+"Seus valores bons",
+"Tus valores sanos"
+],
+"782": [
+"Share them with the community",
+"Compartilhar com a comunidade",
+"Compartirlos con la comunidad"
+],
+"783": [
+"Another board revision may differ. A value marked “to be confirmed” calls for a comparison with a good board before desoldering.",
+"Outra revisão da placa pode ser diferente. Um valor “a confirmar” pede comparação com uma placa boa antes de dessoldar.",
+"Otra revisión de la placa puede ser distinta. Un valor «por confirmar» pide compararlo con una placa sana antes de desoldar."
+],
+"784": [
+"Type a number, for example {e}.",
+"Digite um número, por exemplo {e}.",
+"Escribe un número, por ejemplo {e}."
+],
+"785": [
+"If you are sure of the point, confirm again.",
+"Se tiver certeza do ponto, confirme de novo.",
+"Si estás seguro del punto, confirma otra vez."
+],
+"786": [
+"Good values",
+"Valores bons",
+"Valores sanos"
+],
+"787": [
+"Measurements on a working board",
+"Medições em uma placa que funciona",
+"Mediciones en una placa que funciona"
+],
+"788": [
+"Multimeter used",
+"Multímetro usado",
+"Multímetro usado"
+],
+"789": [
+"Clear the measurements?",
+"Apagar as medições?",
+"¿Borrar las mediciones?"
+],
+"790": [
+"The values typed for this console will be lost. The codes and the form stay.",
+"Os valores digitados para este console serão perdidos. Os códigos e a ficha ficam.",
+"Los valores escritos para esta consola se perderán. Los códigos y la ficha se quedan."
+],
+"791": [
+"Clear",
+"Apagar",
+"Borrar"
+],
+"792": [
+"Healthy standby: the fault comes after the button press. Look at the APU, the VRM, the memory and the SSD.",
+"Standby saudável: o defeito vem depois do aperto. Veja o APU, o VRM, a memória e o SSD.",
+"Reposo sano: la avería llega después de pulsar. Mira el APU, el VRM, la memoria y el SSD."
+],
+"793": [
+"Areas concerned",
+"Áreas envolvidas",
+"Zonas implicadas"
+],
+"794": [
+"This is the closest known step, but it does not match exactly: take it as a lead.",
+"É o patamar conhecido mais próximo, mas não bate exatamente: use como pista.",
+"Es el escalón conocido más cercano, pero no encaja exactamente: tómalo como una pista."
+],
+"795": [
+"Rating",
+"Valor",
+"Calibre"
+],
+"796": [
+"Rating not published: read the marking on the board.",
+"Valor não publicado: leia a marcação na placa.",
+"Calibre no publicado: lee la marca de la placa."
+],
+"797": [
+"If open, it points to",
+"Aberto, ele aponta para",
+"Abierto, apunta a"
+],
+"798": [
+"Ratings from a list shared on Badcaps, given as not 100 % guaranteed. A fuse can beep fine and fail under load.",
+"Valores de uma lista compartilhada no Badcaps, sem garantia de 100 %. Um fusível pode apitar bem e falhar sob carga.",
+"Calibres de una lista compartida en Badcaps, sin garantía al 100 %. Un fusible puede pitar bien y fallar con carga."
+],
+"799": [
+"Bench current",
+"Corrente na bancada",
+"Corriente en el banco"
+],
+"800": [
+"{a} mA at plug-in, then {b} mA",
+"{a} mA ao ligar, depois {b} mA",
+"{a} mA al conectar, luego {b} mA"
+],
+"801": [
+"Fuses",
+"Fusíveis",
+"Fusibles"
+],
+"802": [
+"HDMI port",
+"Porta HDMI",
+"Puerto HDMI"
+],
+"803": [
+"To compare",
+"A comparar",
+"Por comparar"
+],
+"804": [
+"Bad",
+"Ruim",
+"Mal"
+],
+"805": [
+"ground",
+"terra",
+"masa"
+],
+"806": [
+"role not documented",
+"função não documentada",
+"función no documentada"
+],
+"807": [
+"DC voltage, black probe to ground",
+"Tensão contínua, ponta preta no terra",
+"Tensión continua, punta negra a masa"
+],
+"808": [
+"Resistance, black probe to ground",
+"Resistência, ponta preta no terra",
+"Resistencia, punta negra a masa"
+],
+"809": [
+"Diode mode, red probe to ground",
+"Modo diodo, ponta vermelha no terra",
+"Modo diodo, punta roja a masa"
+],
+"810": [
+"Open the full photo",
+"Abrir a foto inteira",
+"Abrir la foto completa"
+],
+"811": [
+"Replace the photo",
+"Trocar a foto",
+"Cambiar la foto"
+],
+"812": [
+"Add a photo",
+"Adicionar uma foto",
+"Añadir una foto"
+],
+"813": [
+"Choose the board first.",
+"Escolha primeiro a placa.",
+"Elige primero la placa."
+],
+"814": [
+"Drop the photo of this side here, or use “Add a photo”. Keep it straight, sharp to the edges and free of glare.",
+"Solte aqui a foto desta face, ou use “Adicionar uma foto”. Foto bem reta, nítida até as bordas, sem reflexo.",
+"Suelta aquí la foto de esta cara, o usa «Añadir una foto». Foto recta, nítida hasta los bordes y sin reflejos."
+],
+"815": [
+"Zoom in",
+"Aproximar",
+"Acercar"
+],
+"816": [
+"Zoom out",
+"Afastar",
+"Alejar"
+],
+"817": [
+"Whole board",
+"Placa inteira",
+"Placa completa"
+],
+"818": [
+"Click on the photo where this is: {n}",
+"Clique na foto onde fica: {n}",
+"Haz clic en la foto donde está: {n}"
+],
+"819": [
+"Place a marker…",
+"Colocar um marcador…",
+"Poner una marca…"
+],
+"820": [
+"Other name…",
+"Outro nome…",
+"Otro nombre…"
+],
+"821": [
+"Remove this marker",
+"Remover este marcador",
+"Quitar esta marca"
+],
+"822": [
+"No marker yet. Start with the fuses and the UART pads: they are useful on every console.",
+"Nenhum marcador. Comece pelos fusíveis e pelos pontos UART: eles servem em todos os consoles.",
+"Ninguna marca. Empieza por los fusibles y los puntos UART: sirven en cada consola."
+],
+"823": [
+"Photo by",
+"Foto de",
+"Foto de"
+],
+"824": [
+"your name, shown with the photo",
+"seu nome, mostrado com a foto",
+"tu nombre, visible con la foto"
+],
+"825": [
+"Marker name",
+"Nome do marcador",
+"Nombre de la marca"
+],
+"826": [
+"e.g. C7012",
+"ex. C7012",
+"ej. C7012"
+],
+"827": [
+"Continue",
+"Continuar",
+"Continuar"
+],
+"828": [
+"Photo not saved",
+"Foto não salva",
+"Foto no guardada"
+],
+"829": [
+"Unreadable photo",
+"Foto ilegível",
+"Foto ilegible"
+],
+"830": [
+"Use a JPG or PNG file. iPhone HEIC photos must be converted first.",
+"Use um arquivo JPG ou PNG. Fotos HEIC do iPhone precisam ser convertidas antes.",
+"Usa un archivo JPG o PNG. Las fotos HEIC del iPhone hay que convertirlas antes."
+],
+"831": [
+"Replace your photo?",
+"Trocar sua foto?",
+"¿Cambiar tu foto?"
+],
+"832": [
+"You already have a photo for {b}, {f}.",
+"Você já tem uma foto para {b}, {f}.",
+"Ya tienes una foto para {b}, {f}."
+],
+"833": [
+"Replace",
+"Trocar",
+"Cambiar"
+],
+"834": [
+"{n} photo(s) added.",
+"{n} foto(s) adicionada(s).",
+"{n} foto(s) añadida(s)."
+],
+"835": [
+"Board…",
+"Placa…",
+"Placa…"
+],
+"836": [
+"Delete this photo?",
+"Apagar esta foto?",
+"¿Borrar esta foto?"
+],
+"837": [
+"The photo and its markers will disappear from this PC.",
+"A foto e seus marcadores vão sumir deste PC.",
+"La foto y sus marcas desaparecerán de este PC."
+],
+"838": [
+"5 V standby input / SSD",
+"entrada de 5 V de standby / SSD",
+"entrada de 5 V de reposo / SSD"
+],
+"839": [
+"3.3 V and Wi-Fi",
+"3,3 V e Wi-Fi",
+"3,3 V y Wi-Fi"
+],
+"840": [
+"section that makes the UART answer",
+"parte que faz o UART responder",
+"parte que hace responder al UART"
+],
+"841": [
+"storage (Slim)",
+"armazenamento (Slim)",
+"almacenamiento (Slim)"
+],
+"842": [
+"external M.2",
+"M.2 externo",
+"M.2 externo"
+],
+"843": [
+"storage controller (Fat)",
+"controlador de armazenamento (Fat)",
+"controlador de almacenamiento (Fat)"
+],
+"844": [
+"APU (mentioned with C0020303)",
+"APU (citado com C0020303)",
+"APU (citado con C0020303)"
+],
+"845": [
+"12 V plugged in, button not pressed",
+"12 V ligado, sem apertar o botão",
+"12 V conectado, sin pulsar"
+],
+"846": [
+"Right after pressing the button",
+"Logo depois de apertar o botão",
+"Justo después de pulsar el botón"
+],
+"847": [
+"Board unplugged and discharged",
+"Placa desligada e descarregada",
+"Placa desconectada y descargada"
+],
+"848": [
+"repair.wiki, standby current draw",
+"repair.wiki, consumo em standby",
+"repair.wiki, consumos en reposo"
+],
+"849": [
+"Calvin, jkyoho and mrdobby, TronicsFix",
+"Calvin, jkyoho e mrdobby, TronicsFix",
+"Calvin, jkyoho y mrdobby, TronicsFix"
+],
+"850": [
+"jkyoho, TronicsFix",
+"jkyoho, TronicsFix",
+"jkyoho, TronicsFix"
+],
+"851": [
+"jkyoho, TronicsFix (EDM-041)",
+"jkyoho, TronicsFix (EDM-041)",
+"jkyoho, TronicsFix (EDM-041)"
+],
+"852": [
+"eluarna, spejoz91 and stetofix, GBAtemp",
+"eluarna, spejoz91 e stetofix, GBAtemp",
+"eluarna, spejoz91 y stetofix, GBAtemp"
+],
+"853": [
+"flip01002003 and Calvin, TronicsFix (EDM-010)",
+"flip01002003 e Calvin, TronicsFix (EDM-010)",
+"flip01002003 y Calvin, TronicsFix (EDM-010)"
+],
+"854": [
+"jacekelgda, TronicsFix (EDM-020)",
+"jacekelgda, TronicsFix (EDM-020)",
+"jacekelgda, TronicsFix (EDM-020)"
+],
+"855": [
+"KasynParts",
+"KasynParts",
+"KasynParts"
+],
+"856": [
+"TechTunnel",
+"TechTunnel",
+"TechTunnel"
+],
+"857": [
+"gmorb, NOR Studio (EDM-032)",
+"gmorb, NOR Studio (EDM-032)",
+"gmorb, NOR Studio (EDM-032)"
+],
+"858": [
+"jjloki222, GBAtemp",
+"jjloki222, GBAtemp",
+"jjloki222, GBAtemp"
+],
+"859": [
+"Badcaps, EDM-010 without 1 V or 1.35 V",
+"Badcaps, EDM-010 sem 1 V nem 1,35 V",
+"Badcaps, EDM-010 sin 1 V ni 1,35 V"
+],
+"860": [
+"Badcaps, diode 71 of the HDMI port",
+"Badcaps, diodo 71 da porta HDMI",
+"Badcaps, diodo 71 del puerto HDMI"
+],
+"861": [
+"Galaxy UART database",
+"Base Galaxy UART",
+"Base Galaxy UART"
+],
+"862": [
+"D2 +",
+"D2 +",
+"D2 +"
+],
+"863": [
+"D2 −",
+"D2 −",
+"D2 −"
+],
+"864": [
+"D1 +",
+"D1 +",
+"D1 +"
+],
+"865": [
+"D1 −",
+"D1 −",
+"D1 −"
+],
+"866": [
+"D0 +",
+"D0 +",
+"D0 +"
+],
+"867": [
+"D0 −",
+"D0 −",
+"D0 −"
+],
+"868": [
+"CLK +",
+"CLK +",
+"CLK +"
+],
+"869": [
+"CLK −",
+"CLK −",
+"CLK −"
+],
+"870": [
+"CEC",
+"CEC",
+"CEC"
+],
+"871": [
+"reserved",
+"reservado",
+"reservado"
+],
+"872": [
+"SCL",
+"SCL",
+"SCL"
+],
+"873": [
+"SDA",
+"SDA",
+"SDA"
+],
+"874": [
+"+5 V",
+"+5 V",
+"+5 V"
+],
+"875": [
+"HPD",
+"HPD",
+"HPD"
+],
+"876": [
+"12 V connector",
+"Conector de 12 V",
+"Conector de 12 V"
+],
+"877": [
+"5 V inductor (1R0)",
+"Indutor de 5 V (1R0)",
+"Bobina de 5 V (1R0)"
+],
+"878": [
+"TPS53219A",
+"TPS53219A",
+"TPS53219A"
+],
+"879": [
+"3.3 V inductor",
+"Indutor de 3,3 V",
+"Bobina de 3,3 V"
+],
+"880": [
+"TLV62090",
+"TLV62090",
+"TLV62090"
+],
+"881": [
+"RT5126 / DA9065",
+"RT5126 / DA9065",
+"RT5126 / DA9065"
+],
+"882": [
+"25 MHz crystal",
+"Cristal de 25 MHz",
+"Cuarzo de 25 MHz"
+],
+"883": [
+"32 kHz crystal",
+"Cristal de 32 kHz",
+"Cuarzo de 32 kHz"
+],
+"884": [
+"Wi-Fi module",
+"Módulo Wi-Fi",
+"Módulo Wi-Fi"
+],
+"885": [
+"HDMI encoder",
+"Encoder HDMI",
+"Codificador HDMI"
+],
+"886": [
+"TPS2553",
+"TPS2553",
+"TPS2553"
+],
+"887": [
+"GDDR6 bank 1",
+"GDDR6 banco 1",
+"GDDR6 banco 1"
+],
+"888": [
+"GDDR6 bank 2",
+"GDDR6 banco 2",
+"GDDR6 banco 2"
+],
+"889": [
+"GDDR6 bank 3",
+"GDDR6 banco 3",
+"GDDR6 banco 3"
+],
+"890": [
+"GDDR6 bank 4",
+"GDDR6 banco 4",
+"GDDR6 banco 4"
+],
+"891": [
+"GDDR6 bank 5",
+"GDDR6 banco 5",
+"GDDR6 banco 5"
+],
+"892": [
+"GDDR6 bank 6",
+"GDDR6 banco 6",
+"GDDR6 banco 6"
+],
+"893": [
+"GDDR6 bank 7",
+"GDDR6 banco 7",
+"GDDR6 banco 7"
+],
+"894": [
+"GDDR6 bank 8",
+"GDDR6 banco 8",
+"GDDR6 banco 8"
+],
+"895": [
+"1.35 V inductors",
+"Indutores de 1,35 V",
+"Bobinas de 1,35 V"
+],
+"896": [
+"XDPE14286A",
+"XDPE14286A",
+"XDPE14286A"
+],
+"897": [
+"VCORE inductors",
+"Indutores do VCORE",
+"Bobinas del VCORE"
+],
+"898": [
+"1.1 V inductor",
+"Indutor de 1,1 V",
+"Bobina de 1,1 V"
+],
+"899": [
+"SSD controller",
+"Controlador do SSD",
+"Controlador del SSD"
+],
+"900": [
+"DA9081",
+"DA9081",
+"DA9081"
+],
+"901": [
+"RT5127",
+"RT5127",
+"RT5127"
+],
+"902": [
+"NAND",
+"NAND",
+"NAND"
+],
+"903": [
+"UART TX",
+"UART TX",
+"UART TX"
+],
+"904": [
+"UART RX",
+"UART RX",
+"UART RX"
+],
+"905": [
+"UART GND",
+"UART GND",
+"UART GND"
+],
+"906": [
+"Fan",
+"Ventilador",
+"Ventilador"
+],
+"907": [
+"Coin battery",
+"Bateria",
+"Pila"
+],
+"908": [
+"Side A, APU side",
+"Face A, lado do APU",
+"Cara A, lado del APU"
+],
+"909": [
+"Side B, back",
+"Face B, verso",
+"Cara B, reverso"
+]
+}
