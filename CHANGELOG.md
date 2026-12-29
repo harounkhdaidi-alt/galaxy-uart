@@ -1,5 +1,44 @@
 # Changelog
 
+## 4.3 — 2026-12-29
+
+From the bench current to the fault. The code database (157 codes), the UART reader and the NOR tab are the same as in 4.2.2. Tried with the simulator and a fake PS5 on an imitated serial port, not yet on a real PS5.
+
+**New**
+
+- **Measurements tab.** Type the current read on the 12 V bench supply, then follow the measurements in order. For each one: where to put the probes (it changes with the board), the expected value and its source, a verdict on what you typed (`5,02`, `84k`, `595` in diode mode, `OL`), and the next measurement. The suspect areas are ranked again after each value. It works on a silent console, without any UART code. A 1.8 V read on the 3.3 V point asks you to check the point first.
+- **HDMI port, pin by pin,** in diode mode: each pin turns green, orange or red, and both wires of a pair are compared.
+- **Fuses of the board,** one by one, with their rating and role.
+- **Board photos tab:** one photo per side, with your own markers. While measuring, the photo opens at the right place. Photos stay on the device; they can be exported and imported.
+- **Your own healthy values:** keep them as a reference for each board, see how far a new reading is from them, and share them with the community.
+- **Offline use:** the online version opens without Internet after the first visit, and Chrome or Edge can install it.
+- **Phone layout:** one scrolling page, tabs on one line, larger fields.
+- **Your workshop's name** on your reports and images (*About*, *Settings*).
+- *Code database* search also finds fuses and measuring points.
+
+**Faster**
+
+- The Workshop no longer slows the tool down. On the same test machine with 50 readings in memory, opening the code database took several seconds and now takes about 10 ms. With 800 readings, version 4.2.2 had not finished after 100 seconds; every screen now opens in less than 0.05 s.
+
+**Safer**
+
+- The page tells the browser to block every connection except the code list on GitHub: it cannot send anything by itself.
+- Measurements typed without a reading are saved in the Workshop when you start a new console, instead of being lost. The current form survives a page reload.
+- Changing the board or the customer while measurements are in progress asks whether it is the same console. Escape or a click outside closes the question without changing anything.
+- Files imported from a colleague are rebuilt field by field.
+- When the Workshop is full, closed repairs are removed last.
+
+**Corrected**
+
+- VCORE to ground: a low resistance alone no longer accuses the APU, because a good board also reads very low.
+- English: decimal points in voltages and fuse ratings.
+- Simulated measurements never mix with a real console.
+
+**Windows program and project**
+
+- Starting a newer version replaces the one already open. The program has its icon and version details.
+- Automatic checks of the database, measurements and translations: `node tests/run.js`, also run by GitHub at every update.
+
 ## 4.2.2 — 2026-12-23
 
 Fix release. The code database (157 codes), decoding, the UART reader and the NOR tab are the same as in 4.2.1.

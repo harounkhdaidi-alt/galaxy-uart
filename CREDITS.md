@@ -13,6 +13,26 @@ Galaxy UART Pro is created by **Haroun Khdaidi**, **Galaxyphone / Galaxy Academy
 - **Console Therapy** (Simon) — PS5 repair videos ([YouTube](https://www.youtube.com/@ConsoleTherapy)), [PS5 UART code database](https://consoletherapy.co.uk/ps5-uart-database/), and feedback on version 4.2: clearer test warning, browser version first.
 - **MeoWDev-MOD** (ps5-hdmi-tool) and **InfinityGames** (PS5-HDMI-Converter) — identity block checksums.
 
+## Measurements shared by the community (4.3)
+
+The expected values of the *Measurements* tab come from these pages. Each value shows its source in the tool.
+
+| Values | Board | Shared by | Source |
+|---|---|---|---|
+| Standby current steps on a 12 V bench supply | all | **repair.wiki** | [repair.wiki](https://repair.wiki/w/PS5_Standby_Boot_Sequence_%26_Consumption_Analysis) |
+| 5 V and 3.3 V standby, TPS53219A and TLV62090 pins | EDM-010 | **Calvin**, **jkyoho**, **mrdobby** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-no-power-and-missing-3-3v-and-5v-rails/9702) |
+| Where 3.3 V and 1.8 V standby are made | EDM-010, EDM-020 | **jkyoho** | [TronicsFix](https://www.tronicsfixforum.com/t/3-3v-and-1-8v-standby-missing-doesnt-start-no-beep-edm-010-digital-edition/13649) |
+| 5 V and 3.3 V standby on the Slim | EDM-041 | **jkyoho** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-slim-edm-041-no-power/15137) |
+| RT5126 pins | EDM-031, EDM-033 | **eluarna**, **spejoz91**, **stetofix** | [GBAtemp](https://gbatemp.net/threads/ps5-edm-033-no-power-issue-after-southbridge-and-pmic-replacement.670424/) |
+| HDMI port in diode mode | EDM-010 | **flip01002003**, **Calvin** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-edm-010-fully-boots-no-image/17090) |
+| HDMI port, coils and ferrites | EDM-020 | **jacekelgda** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-hdmi-no-signal/17231) |
+| HDMI port and standby voltages | several | **KasynParts** | [KasynParts](https://kasynparts.com/ps5-standby-voltages-diode-readings-component-level-troubleshooting-guide/) |
+| HDMI port in diode mode | not stated | **TechTunnel** | [TechTunnel](https://www.techtunnel.co.nz/blogs/news/ps5-hdmi-diode-mode-measurements-repair-reference-guide) |
+| 1.35 V memory coils to ground | not stated | **jjloki222** | [GBAtemp](https://gbatemp.net/threads/ps5-blue-light-for-2-seconds-low-resistance-on-1-3v-rails-need-help-with-diagnosis.660367/) |
+| 1.35 V and VCORE inductors to ground | EDM-010 | see the thread | [Badcaps](https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3746190-ps5-edm-010-beeps-once-won-t-start-missing-1v-core-1-35v-gddr6-voltage) |
+| Small diode 71 on the HDMI detection pin | not stated | see the thread | [Badcaps](https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3210076-ps5-hdmi-port-diode-reading) |
+| Fuse ratings | several | list shared on Badcaps, author not noted: tell us if it is yours | — |
+
 ## Repairs shared by the community
 
 These members posted the repairs behind some of our codes and check steps. Each link leads to their own words.

@@ -13,12 +13,18 @@ The shared text is anonymous: board, symptom, bench current, codes, raw log line
 
 Use the *New / corrected code* issue template. Give the raw `OK 00000000 …` line, the board revision, the symptom and what fixed it. A code is marked **confirmed** once two independent cases agree.
 
+## Share the values of a good board
+
+In the *Measurements* tab, choose the board, type a value and click **This board works: keep…**. When you have a few, click **Share them with the community**. Say which multimeter you used: diode-mode values change from one to another.
+
 ## Code changes
 
 - Sources are in `src/`. `python3 build.py` assembles `index.html` (one self-contained file).
 - French is the reference language. New interface strings go through `T("…")`; run `node tr/extract.js` to list them, then add the English, Portuguese and Spanish translations to `tr/t*.json` (key = index in `tr/strings.json`).
 - Database entries: `src/db.js` (French) and `src/db_en.js` (English). Write descriptions in your own words and cite the source in the pull request.
-- The Windows launcher (`launcher/`) is a small Go program that serves `index.html` on `127.0.0.1` and opens Edge: `GOOS=windows go build -ldflags="-s -w -H windowsgui"`.
+- Measurements: `src/mes.js`. Each expected value needs a public source (`MSRC`) and a reliability (`k`: `c` confirmed, `p` probable, `i` to be confirmed).
+- Before a pull request: `python3 build.py`, then `node tests/run.js`. GitHub runs the same checks.
+- The Windows launcher (`launcher/`) is a small Go program that serves the page on `127.0.0.1` and opens Edge: `sh build_exe.sh`.
 
 ## Ground rules
 

@@ -20,13 +20,13 @@
 
 ---
 
-## ✅ VERSION 4.2.2, FREE AND OPEN SOURCE
+## ✅ VERSION 4.3, FREE AND OPEN SOURCE
 
-**Galaxy UART Pro** reads the PS5 error log over UART and helps you decide where to look on the board.
+**Galaxy UART Pro** reads the PS5 error log over UART, then guides your measurements one by one until you know where the fault is.
 
 * PS5 Fat (EDM-01x, 02x, 03x), Slim (EDM-04x, 05x) and Pro (VSM-010)
 * English, French, Brazilian Portuguese and Spanish
-* No account, no licence key. The tool never uploads anything by itself: it only downloads the latest code list
+* No account, no licence key. The tool never uploads anything by itself: it only downloads the latest code list, and the page tells the browser to block every other connection
 
 ---
 
@@ -61,15 +61,32 @@ For anyone getting started with PS5 repair, everything we prepared is in a singl
 
 ---
 
+## 🆕 NEW IN 4.3
+
+* **Guided measurements**: type the current you read on the 12 V bench supply, then follow the measurements one by one. For each one: where to put the probes on *your* board, the expected value with its source, a verdict, and what to measure next. It also works on a silent console, with no code at all.
+* **HDMI port, pin by pin**: each pin turns green, orange or red in diode mode.
+* **Your own board photos**: place markers on them, and the photo opens at the right spot while you measure.
+* **Without Internet**: open the online version once, and it keeps working offline. Chrome and Edge can also install it as an app.
+* **On a phone**: measurements and photos fit the screen, to keep them next to the board.
+
+<p align="center">
+  <img src="docs/screenshots/measurements.png" alt="Guided measurements: the 5 V standby is missing, the tool says what to measure next and ranks the suspect areas" width="90%">
+</p>
+
+<p align="center"><i>Measurements: the 5 V standby is missing, so the next step is to look for a short on it.</i></p>
+
+---
+
 ## 🔧 WHAT IT DOES
 
 * **UART reader**: works with a 3.3 V USB-serial adapter (CH340, CP2102, FT232), reads the whole log and checks every line.
 * **Live**: press the power button and each code shows up the moment the board writes it.
 * **Full decoding**: 157 exact codes, plus code families (GDDR6, SSD PMIC, C0… access errors), with the boot stage reached and the temperatures.
 * **Diagnostic assistant**: combines the codes, the symptom, the bench current and the board revision. It ranks the suspect areas and gives the checks in order.
+* **Guided measurements**: from the bench current to the fault, with the expected value of each point and who shared it.
 * **Incidents**: separates the cause of the fault from the codes that are only consequences.
 * **NOR**: reads the log from a 2 MB dump, checks the health of the dump and guides programming step by step.
-* **Workshop memory**: remembers what actually fixed the board.
+* **Workshop memory**: remembers what actually fixed the board, and the healthy values you measured yourself.
 * **Wiring test**: tells you if TX and RX are swapped or if the ground is bad.
 * **Simulator**: typical faults to practise without a console.
 
@@ -89,12 +106,18 @@ For anyone getting started with PS5 repair, everything we prepared is in a singl
 
 <p align="center"><i>Assistant: suspect areas ranked, and where to start.</i></p>
 
+<p align="center">
+  <img src="docs/screenshots/hdmi-port.png" alt="HDMI port pin by pin: pin 6 reads too low and turns red" width="90%">
+</p>
+
+<p align="center"><i>HDMI port: pin 6 reads too low, so the protection or the HDMI encoder is leaking.</i></p>
+
 ---
 
 ## 🚀 GETTING STARTED
 
-* **In your browser (recommended)**: open the [online version](https://harounkhdaidi-alt.github.io/galaxy-uart/) in Chrome or Edge, on a computer. Nothing to install.
-* **Windows program (optional)**: download `GalaxyUART-4.2.2-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
+* **In your browser (recommended)**: open the [online version](https://harounkhdaidi-alt.github.io/galaxy-uart/) in Chrome or Edge, on a computer. Nothing to install. On a phone, use it for the measurements and the photos, and read the UART from a computer.
+* **Windows program (optional)**: download `GalaxyUART-4.3-Windows.zip` from [Releases](../../releases/latest), unzip it and double-click `GalaxyUART.exe`. If Windows shows “Windows protected your PC”, click *More info*, then *Run anyway*: the program is not code-signed.
 * **Mac and Linux**: download `index.html` and open it in Chrome or Edge.
 * **Documentation (in French)**: `Pack-PS5-Galaxy-Academy-FR.zip` in [Releases](../../releases/latest), with the diagnostic guide, the code list and a printable workshop sheet.
 
@@ -124,23 +147,26 @@ This tool is made for repairers with microsoldering and electronic diagnostics s
 
 ## 🧪 CHECKS AND WORKSHOP FEEDBACK
 
-48 automated checks passed on the 4.1.1 base, using the simulator and a fake PS5 on a serial port.
+The code list, the measurement rules and the four languages are checked automatically at every update (`node tests/run.js`). Version 4.3 was also tried from end to end with the simulator, and with a fake PS5 on an imitated serial port: damaged line, lost answer, adapter unplugged.
+
+The expected values come from public repairs, not from Sony documents. A value marked “to be confirmed” calls for a comparison with a good board before you desolder anything.
 
 **Got an EDM-010, 020, 033 or another board?** Read it with the tool and send your result in an [issue](../../issues): board revision, codes read, fault found. Feedback will be added here.
 
 ---
 
-## 📷 NEXT VERSION: OUR OWN BOARD PHOTOS
+## 📷 NEXT: OUR OWN BOARD PHOTOS
 
-**If you like the tool**, the next version will add our own high-resolution photos of PS5 motherboards (EDM-010, 020, 033 and more). When a code points to an area, the tool will show you where it is on your board.
+The *Board photos* tab is ready, and you can already use your own photos in it. Next, we want to add our own high-resolution photos of PS5 motherboards (EDM-010, 020, 033 and more), with the markers already placed.
 
-**Want it?** ⭐ Star the repository and tell us which board you want first in an [issue](../../issues).
+**Want them?** ⭐ Star the repository and tell us which board you want first in an [issue](../../issues).
 
 ---
 
 ## 🤝 CONTRIBUTING
 
 * **An unknown code or a successful repair**: use the *Share with the community* button in the tool. The text is anonymous, with no customer name and no serial number.
+* **Values from a board that works**: keep them in the *Measurements* tab, then share them the same way. They help everyone more than anything else.
 * **A fix or a translation**: open an [issue](../../issues) or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
