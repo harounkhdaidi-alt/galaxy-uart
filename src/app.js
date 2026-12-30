@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
-const VERSION="4.3.1";
+const VERSION="4.3.2";
 const REPO="harounkhdaidi-alt/galaxy-uart";
 // Case vide = dépôt officiel : avant la 4.2, fermer « À propos » enregistrait un dépôt vide, et les mises à jour s'arrêtaient.
 const settings=()=>{const s=Object.assign({repo:REPO,autoUpdate:true},store.get("gu_settings",{}));if(!s.repo)s.repo=REPO;return s;};
@@ -592,7 +592,7 @@ function propreSession(s){const o={id:s.id,date:s.date,type:["lecture","essai","
   const c=s.closure;if(c&&connu(ZONES,c.zone))o.closure={zone:c.zone,fix:court(c.fix,300),ok:!!c.ok,date:court(c.date,40)};return o;}
 $("#hImp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const h=store.get("gu_sessions",[]),ids=new Set(h.map(x=>x.id));let n=0;(Array.isArray(d.sessions)?d.sessions:[]).filter(okSession).map(propreSession).forEach(s=>{if(!ids.has(s.id)){ids.add(s.id);h.push(s);n++;}});h.sort((a,b)=>b.date.localeCompare(a.date));store.set("gu_sessions",h);
   const notes=store.get("gu_notes",{});let k=0;Object.entries(d.notes||{}).filter(([c,t])=>/^[0-9A-F]{8}$/.test(c)&&typeof t==="string").forEach(([c,t])=>{if(!notes[c]){notes[c]=t;k++;}else if(!notes[c].includes(t)){notes[c]+="\n— "+T("importé")+COLON+t;k++;}});store.set("gu_notes",notes);
-  const sa=sainesDe();for(const b in d.saines||{})if(connu(BOARDS,b))sa[b]={...mesDe(d.saines[b]),...sa[b]};store.set("gu_saines",sa);
+  const sa=sainesDe();for(const b in d.saines||{})if(connu(BOARDS,b)){const i=mesDe(d.saines[b]);if(sa[b]&&sa[b].r135!==undefined)delete i.gd;sa[b]={...i,...sa[b]};}store.set("gu_saines",sa);
   modal(`<h2>${T("Import terminé")}</h2><p>${T("{n} lecture(s) et {k} note(s) ajoutées. Les réparations clôturées importées enrichissent l'Assistant.",{n,k})}</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="closeModal()">OK</button></div>`);renderAtelier();}catch(err){modal(`<h2>${T("Fichier illisible")}</h2><p>${esc(err.message)}</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">${T("Fermer")}</button></div>`);}e.target.value="";};
 
 /* ===== Mise à jour de la base depuis GitHub ===== */

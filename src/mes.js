@@ -13,6 +13,7 @@ const MSRC = {
  tt:["TechTunnel","https://www.techtunnel.co.nz/blogs/news/ps5-hdmi-diode-mode-measurements-repair-reference-guide"],
  nor:["gmorb, NOR Studio (EDM-032)","https://github.com/gmorb/nor-studio"],
  g13:["jjloki222, GBAtemp","https://gbatemp.net/threads/ps5-blue-light-for-2-seconds-low-resistance-on-1-3v-rails-need-help-with-diagnosis.660367/"],
+ c135:["Calvin, TronicsFix","https://www.tronicsfixforum.com/t/edm-010-healthy-boot-fear/17593"],
  b10:["Badcaps, EDM-010 sans 1 V ni 1,35 V","https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3746190-ps5-edm-010-beeps-once-won-t-start-missing-1v-core-1-35v-gddr6-voltage"],
  b71:["Badcaps, diode 71 du port HDMI","https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3210076-ps5-hdmi-port-diode-reading"],
  ga:["Base Galaxy UART",""]
@@ -26,7 +27,11 @@ const E3 = ["EDM-030","EDM-031","EDM-032","EDM-033"], E4 = ["EDM-040","EDM-041",
 /* ou : texte, ou { carte ou groupe : texte } avec "*" pour le reste. r : [min, max] sain. court : en dessous, court franc.
    si : ne la proposer que si une autre mesure est mauvaise. apres : passe après ces mesures. pour : zones que la mesure départage.
    ex : inutile tant que ces tensions manquent. sauf : inutile si ce court est trouvé. fin : mauvaise, elle désigne la panne.
-   sig : un signal, pas une alimentation. autre : [min, max, texte] une valeur qui trahit le point d'à côté. */
+   sig : un signal, pas une alimentation. autre : [min, max, texte] une valeur qui trahit le point d'à côté.
+   puces : ce qui change avec la marque des GDDR6 (gardée dans les mesures sous « gd »). entre : [à partir de, texte] d'une valeur douteuse. trop : texte d'une valeur trop haute. */
+/* 1,35 V des GDDR6 à la masse : la résistance saine dépend de la marque des puces. */
+const PUCES = ["Samsung","Micron","SK Hynix"];
+const P_HAUT = {att:"180 à 190 Ω",r:[100,null],entre:[5,"Trop bas pour des puces Micron ou SK Hynix : un court partiel est possible. Vérifie la marque, puis compare avec une carte saine du même modèle."],s:["c135"],k:"p"};
 const MES = [
  {id:"v12",fin:1,st:"veille",u:"V",n:"12 V à l'entrée",ou:"Condensateurs de filtrage, à côté du connecteur d'alimentation.",att:"12 V",r:[11.4,12.6],pour:{Alim:9,NOR:3,Southbridge:2},bon:{Alim:.9},
   bas:["Le 12 V n'entre pas. Contrôler le bloc d'alimentation, le connecteur, puis un court sur l'entrée 12 V.",{Alim:9}],s:["kas","rw"],k:"p",pt:["Connecteur 12 V"]},
@@ -70,8 +75,9 @@ const MES = [
   bas:["Sortie absente : c'est la ligne du code 80910002. Mesurer à la masse.",{SSD:8}],s:["ga"],k:"i",pt:["DA9081"]},
  {id:"da25",ex:["v5","v33"],fin:1,st:"on",u:"V",n:"DA9081, sortie 2,5 V",ou:"PMIC du SSD, à côté du contrôleur SSD.",att:"2,5 V",r:[2.35,2.65],apres:["fus"],pour:{SSD:8},bon:{SSD:.9},
   bas:["Sortie absente : c'est la ligne du code 80912000. Mesurer à la masse.",{SSD:8}],s:["ga"],k:"p",pt:["DA9081"]},
- {id:"r135",fin:1,st:"off",u:"Ω",n:"1,35 V de la mémoire, à la masse",ou:"Selfs de l'alimentation des GDDR6, l'une après l'autre. Note la plus basse.",att:"autour de 40 Ω sur chaque self",r:[20,null],court:5,pour:{"Mémoire":10,APU:3},
-  bas:["Une self nettement plus basse que les autres : lever une de ses pattes. Si la résistance remonte côté régulateur, le court est côté mémoire ou APU.",{"Mémoire":7,APU:3}],s:["g13"],k:"i",pt:["Selfs 1,35 V"]},
+ {id:"r135",fin:1,st:"off",u:"Ω",n:"1,35 V de la mémoire, à la masse",ou:"Selfs de l'alimentation des GDDR6, l'une après l'autre. Note la plus basse.",att:"Samsung : 35 à 40 Ω · Micron, SK Hynix : 180 à 190 Ω",r:[100,null],court:5,entre:[20,"Bon avec des puces Samsung, trop bas avec des Micron ou des SK Hynix : choisis la marque des puces."],pour:{"Mémoire":10,APU:3},
+  puces:{Samsung:{att:"35 à 40 Ω",r:[20,100],entre:null,trop:"Trop haut pour des puces Samsung : Micron et SK Hynix donnent 180 à 190 Ω. Vérifie la marque.",s:["g13","c135"],k:"p"},Micron:P_HAUT,"SK Hynix":P_HAUT},
+  bas:["Une self nettement plus basse que les autres : lever une de ses pattes. Si la résistance remonte côté régulateur, le court est côté mémoire ou APU.",{"Mémoire":7,APU:3}],s:["g13","c135"],k:"i",pt:["Selfs 1,35 V"]},
  {id:"v135",ex:["v5","v33"],st:"on",u:"V",n:"1,35 V de la mémoire GDDR6",ou:"Selfs de l'alimentation des GDDR6. Multimètre en MIN/MAX : la carte peut couper en une seconde.",att:"1,35 V",r:[1.28,1.42],apres:["r135"],pour:{"Mémoire":8,VRM:3,APU:2},
   bas:["Pas de 1,35 V. Si la carte coupe aussitôt, ce n'est pas forcément la cause : lire l'UART, puis chercher un court.",{"Mémoire":5,VRM:2,Alim:1}],s:["b10","ga"],k:"p",pt:["Selfs 1,35 V"]},
  {id:"x55",fin:1,st:"off",u:"Ω",n:"Broche 55 du XDPE14286A, à la masse",ou:"Contrôleur VRM de l'APU : c'est son alimentation 3,3V_VRM.",att:"pas de court",r:[100,null],court:10,pour:{VRM:9},
@@ -128,24 +134,27 @@ function dire(v,u){if(v==="OL")return "OL";const f=(x,n)=>Number(x.toFixed(n)).t
   if(u==="Ω")return v>=1e6?f(v/1e6,1)+" MΩ":v>=1e3?f(v/1e3,1)+" kΩ":f(v,v<10?2:0)+" Ω";return u==="diode"?f(v,3):f(v,2)+" V";}
 const selonCarte=(o,b)=>{if(typeof o==="string"||Array.isArray(o))return o;const t=BOARDS[b]&&BOARDS[b].type;return o[b]||(E3.includes(b)&&o.E3)||(E4.includes(b)&&o.E4)||o[t]||o["*"];};
 function avecFus(s,board){const b=BOARDS[board];s=selonCarte(s,board);return T(s).replace(/\{(F\d+)\}/g,(m,f)=>f+(b&&b.f[f]?` (${calibre(b.f[f])})`:""));}
-function verdict(m,v){ // bon, mal, doute
-  if(m.neutre)return {s:"doute",t:m.ok};
-  const [lo,hi]=m.r;if(v==="OL")return m.u==="diode"?{s:"doute",t:"Ouvert : vérifie le point et le contact des pointes."}:hi==null?{s:"bon",t:m.ok}:{s:"mal",t:(m.haut||m.bas)[0],z:(m.haut||m.bas)[1]};
-  if(m.court!=null&&v<lo&&v>=m.court)return {s:"doute",t:"Valeur douteuse : ni saine, ni en court franc. Compare avec une carte saine du même modèle."};
+const selonPuces=(m,mes)=>m.puces&&mes&&Object.hasOwn(m.puces,mes.gd)?{...m,...m.puces[mes.gd]}:m;
+const nomMes=(m,mes,board)=>avecFus(m.n,board)+(m.puces&&mes&&mes.gd?` (${mes.gd})`:""); // la marque suit la valeur dans les comptes rendus
+function verdict(m,v,mes){ // bon, mal, doute
+  if(m.neutre)return {s:"doute",t:m.ok};m=selonPuces(m,mes);
+  const [lo,hi]=m.r;if(v==="OL")return m.u==="diode"||m.puces?{s:"doute",t:"Ouvert : vérifie le point et le contact des pointes."}:hi==null?{s:"bon",t:m.ok}:{s:"mal",t:(m.haut||m.bas)[0],z:(m.haut||m.bas)[1]};
+  if(m.court!=null&&v<lo&&v>=m.court)return {s:"doute",t:m.entre&&v>=m.entre[0]?m.entre[1]:"Valeur douteuse : ni saine, ni en court franc. Compare avec une carte saine du même modèle."};
   if(v<lo&&m.u==="V"&&v>=lo*.95)return {s:"doute",t:"Un peu bas : à comparer avec une carte saine."};
   if(v<lo&&m.u==="V"&&!m.sig&&v>=lo*.15)return {s:"mal",mot:"Trop bas",t:"La tension est là, mais trop basse : quelque chose la tire vers le bas. Mesure cette ligne à la masse, carte débranchée, et cherche ce qui chauffe.",z:m.bas[1]};
   if(v<lo)return {s:Object.keys(m.bas[1]).length?"mal":"doute",mot:m.u!=="V"?"":v<lo*.15?"Absent":"Trop bas",t:m.bas[0],z:m.bas[1]};
-  if(hi!=null&&v>hi)return m.haut?{s:"mal",t:m.haut[0],z:m.haut[1]}:{s:"doute",t:m.u==="diode"?"Un peu haut : compare avec une carte saine.":"Trop haut : vérifie le point et le calibre, puis le régulateur de cette ligne."};
+  if(hi!=null&&v>hi)return m.haut?{s:"mal",t:m.haut[0],z:m.haut[1]}:{s:"doute",t:m.trop||(m.u==="diode"?"Un peu haut : compare avec une carte saine.":"Trop haut : vérifie le point et le calibre, puis le régulateur de cette ligne.")};
   return {s:"bon",t:m.ok};}
 
 /* Mesures d'une fiche, nettoyées : seulement des points connus, des nombres ou « OL » */
 function mesDe(o){const r={};if(o&&typeof o==="object")for(const k in o){const v=o[k];
   if(MES_BY[k]&&MES_BY[k].r||k==="rco"||/^H([1-9]|1\d)$/.test(k)){if(v==="OL"||(typeof v==="number"&&isFinite(v)&&v>=0))r[k]=v;}
   else if(/^c[AB]$/.test(k)){if(typeof v==="number"&&v>=0&&v<=20000)r[k]=v;} // courant du banc, en mA
-  else if(/^F\d{4}$/.test(k)&&(v==="bon"||v==="ouvert"))r[k]=v;}return r;}
+  else if(/^F\d{4}$/.test(k)&&(v==="bon"||v==="ouvert"))r[k]=v;
+  else if(k==="gd"&&PUCES.includes(v))r[k]=v;}return r;} // marque des GDDR6
 /* Ce que les mesures ajoutent au classement des zones */
 function mesEffets(mes,add,facteur){mes=mesDe(mes);
-  for(const m of MES){if(m.g||mes[m.id]===undefined)continue;const v=verdict(m,mes[m.id]);
+  for(const m of MES){if(m.g||mes[m.id]===undefined)continue;const v=verdict(m,mes[m.id],mes);
     if(v.s==="mal"&&v.z)Object.entries(v.z).forEach(([z,n])=>add(z,n*1.7,T("mesure : {n}",{n:avecFus(m.n).replace(/ \([^)]*\)/g,"")+" "+dire(mes[m.id],m.u)})));
     if(v.s==="bon"&&m.bon)Object.entries(m.bon).forEach(([z,f])=>facteur(z,f));}
   for(const f in FUS_Z)if(mes[f]==="ouvert")Object.entries(FUS_Z[f]).forEach(([z,n])=>add(z,n*1.7,T("{f} ouvert",{f})));
@@ -157,17 +166,17 @@ let mesPasse=new Set(),mesChoix=null,mesDernier=null,mesVoisin="";
 const mesFaite=(m,mes)=>m.g==="fus"?Object.keys(mes).some(k=>/^F\d/.test(k)):m.g==="hdmi"?Object.keys(mes).filter(k=>/^H\d/.test(k)).length>=8:mes[m.id]!==undefined;
 function mesVisible(m,mes,board,codes){if(m.b&&!(board?m.b.includes(board):m.id==="v5f"))return false;
   if(m.codes&&!codes.some(c=>m.codes.test(c)))return false;
-  if(m.si&&!m.si.some(id=>mes[id]!==undefined&&verdict(MES_BY[id],mes[id]).s==="mal"))return false;return true;}
+  if(m.si&&!m.si.some(id=>mes[id]!==undefined&&verdict(MES_BY[id],mes[id],mes).s==="mal"))return false;return true;}
 function mesOrdre(mes,d,rank,codes){
   const p={Alim:18,NOR:7,Southbridge:7,"Wi-Fi/BT":4,HDMI:3,SSD:4,"Mémoire":3,APU:2,VRM:2};rank.forEach(r=>p[r.z]=(p[r.z]||0)+r.p*1.6);
   const L=MES.filter(m=>mesVisible(m,mes,d.board,codes));const vis=new Set(L.map(m=>m.id));
   const sc=m=>{let s=0;for(const z in m.pour)s+=m.pour[z]*(p[z]||0);if(m.si)s*=2.2;if(mesDernier&&MES_BY[mesDernier]&&MES_BY[mesDernier].st===m.st)s*=1.15;return s;};
-  const mal=id=>mes[id]!==undefined&&verdict(MES_BY[id],mes[id]).s==="mal";
+  const mal=id=>mes[id]!==undefined&&verdict(MES_BY[id],mes[id],mes).s==="mal";
   const reste=L.filter(m=>!mesFaite(m,mes)&&!mesPasse.has(m.id)&&!(m.ex||[]).concat(m.sauf||[]).some(mal));const bloque=m=>(m.apres||[]).some(id=>vis.has(id)&&!mesFaite(MES_BY[id],mes)&&!mesPasse.has(id));
   return {tout:L,suite:reste.filter(m=>!bloque(m)).sort((a,b)=>sc(b)-sc(a)).concat(reste.filter(bloque).sort((a,b)=>sc(b)-sc(a)))};}
 
 /* ce que les mesures ont déjà trouvé */
-function mesPistes(mes,board){const L=[];for(const m of MES)if(m.fin&&mes[m.id]!==undefined){const v=verdict(m,mes[m.id]);if(v.s==="mal")L.push([avecFus(m.n,board)+COLON+dire(mes[m.id],m.u),avecFus(v.t,board)]);}
+function mesPistes(mes,board){const L=[];for(const m of MES)if(m.fin&&mes[m.id]!==undefined){const v=verdict(m,mes[m.id],mes);if(v.s==="mal")L.push([nomMes(m,mes,board)+COLON+dire(mes[m.id],m.u),avecFus(v.t,board)]);}
   for(const f in FUS_Z)if(mes[f]==="ouvert")L.push([T("{f} ouvert",{f}),T("Chercher le court en aval avant de le changer, sinon le neuf sautera aussi.")]);
   const h=new Map();Object.keys(mes).filter(k=>/^H\d/.test(k)).map(k=>+k.slice(1)).sort((x,y)=>x-y).forEach(n=>{const r=hdVerdict(n,mes["H"+n],mes);if(r.s==="mal")h.set(r.t,[...(h.get(r.t)||[]),n]);});
   h.forEach((n,t)=>L.push([T("Port HDMI, broche(s) {p}",{p:n.join(", ")}),T(t)]));return L;}
@@ -178,8 +187,9 @@ let mesNeuf=false; // des mesures tapées sans lecture, pas encore dans l'Atelie
 function mesEcrire(k,v){const x=typeof k==="object"?k:{[k]:v},o=current?(current.mes=mesDe(current.mes)):mesLibres;
   for(const i in x)if(x[i]==null)delete o[i];else o[i]=x[i];if(current)updateSession(current);else mesNeuf=true;
   majTout();}
+const mesVide=o=>!Object.keys(o).some(k=>k!=="gd"); // la marque des puces seule n'est pas une mesure
 /* Avant de vider la fiche : des mesures jamais enregistrées partent dans l'Atelier au lieu d'être perdues. */
-function mesGarde(){if(!mesNeuf||current||!Object.keys(mesLibres).length)return false;mesNeuf=false;return saveSession(newSession([],"mesures","mesures"));}
+function mesGarde(){if(!mesNeuf||current||mesVide(mesLibres))return false;mesNeuf=false;return saveSession(newSession([],"mesures","mesures"));}
 const depend=m=>!!m.b||m.g==="fus"||typeof m.ou!=="string"||/\{F/.test(m.n+m.ou); // le point change selon la carte
 const majMes=()=>{if($("#t-mesures").classList.contains("act"))renderMes();};
 const majTout=()=>{if(lastTarget&&current)rerender();else renderAssist();}; // l'Assistant redessine aussi les Mesures quand elles sont affichées
@@ -197,13 +207,14 @@ function hdmiHTML(mes){
    ${msg.map(([p,r])=>`<div class="piste ${r.s==="mal"?"hi":"mid"}"><b>${T("Broche {p}",{p})}</b>${COLON}${esc(T(r.t))}</div>`).join("")}`;}
 function fusHTML(mes,board){const b=BOARDS[board];
   return `<div class="fgrid">${fusiblesDe(board).map(f=>`<div class="fus ${mes[f]||""}"><b>${f}</b>${b&&b.f[f]?` <span class="mut small">${calibre(b.f[f])}</span>`:""}<div class="mut small">${esc(T(FUSE_ROLE[f]||"rôle non documenté"))}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-fu="${f}" data-e="bon" aria-pressed="${mes[f]==="bon"}">${T("Bon")}</button><button class="btn sm" data-fu="${f}" data-e="ouvert" aria-pressed="${mes[f]==="ouvert"}">${T("Ouvert")}</button></div></div>`).join("")}</div>`;}
-function carteMesure(m,mes,d){
-  const e=ETATS[m.st],v=mes[m.id],r=v===undefined?null:verdict(m,v),ref=(sainesDe()[d.board]||{})[m.id];
+const pucesHTML=mes=>`<div class="row puces"><span class="small">${T("Marque des puces GDDR6")}</span>${PUCES.map(p=>`<button class="btn sm" data-gd="${p}" aria-pressed="${mes.gd===p}">${p}</button>`).join("")}${mes.gd?"":`<span class="mut small aide">${T("Lis le marquage d'une puce : K4Z… = Samsung, D9… = Micron, H56… = SK Hynix.")}</span>`}</div>`;
+function carteMesure(m,mes,d){m=selonPuces(m,mes);
+  const e=ETATS[m.st],v=mes[m.id],r=v===undefined?null:verdict(m,v,mes),sa=sainesDe()[d.board]||{},ref=m.puces&&sa.gd!==mes.gd?undefined:sa[m.id]; // une carte saine à puces d'une autre marque ne se compare pas
   const tete=`${d.board||!depend(m)?"":`<div class="piste mid" style="margin:0 0 10px">${T("Choisis la carte en haut : l'endroit de la mesure en dépend.")}</div>`}<div class="row" style="gap:8px"><span class="etat" style="--c:${e.c}">${esc(T(e.l))}</span>${m.g?"":`<span class="etat" style="--c:#58627f">${esc(T(m.u==="V"?"Tension continue, noire à la masse":m.u==="Ω"?"Résistance, noire à la masse":"Mode diode, rouge à la masse"))}</span>`}</div>
-   <h3 class="mgros">${esc(avecFus(m.n,d.board))}</h3><p style="margin:4px 0 10px">${esc(avecFus(selonCarte(m.ou,d.board),d.board))}</p>`;
+   <h3 class="mgros">${esc(avecFus(m.n,d.board))}</h3><p style="margin:4px 0 10px">${esc(avecFus(selonCarte(m.ou,d.board),d.board))}</p>${m.puces?pucesHTML(mes):""}`;
   const src=`<p class="mut small" style="margin:12px 0 0">${T("Source")}${COLON}${sourcesHTML(m,d.board)} · ${relTxt(selonCarte(m.k,d.board))}</p>`;
   if(m.g==="hdmi")return tete+hdmiHTML(mes)+src;if(m.g==="fus")return tete+fusHTML(mes,d.board)+src;
-  return tete+`<div class="mval"><div><div class="mut small">${T("Attendu")}</div><div class="matt">${esc(T(m.att))}</div>${ref!==undefined?`<div class="small ok-t">${T("Ta carte saine")}${COLON}${esc(dire(ref,m.u))}</div>`:""}${ecartSain(ref,v)}</div>
+  return tete+`<div class="mval"><div><div class="mut small">${T("Attendu")}</div><div class="matt${m.att.includes(" · ")?" plusieurs":""}">${esc(T(m.att)).replace(" · ","<br>")}</div>${ref!==undefined?`<div class="small ok-t">${T("Ta carte saine")}${COLON}${esc(dire(ref,m.u))}</div>`:""}${ecartSain(ref,v)}</div>
    <div><label class="mut small" for="mv">${T("Ce que tu lis")}</label><div class="row" style="gap:8px"><input type="text" id="mv" class="min" inputmode="decimal" autocomplete="off" value="${v===undefined?"":esc(dire(v,m.u).replace(/ ?(V|Ω)$/,""))}" placeholder="${m.u==="V"?"V":m.u==="Ω"?"Ω, kΩ":"0,000"}">${m.u==="V"?"":`<button class="btn" id="mOL">OL</button>`}<button class="btn pri" id="mOk">${T("Valider")}</button></div><div id="mErr" class="small bad-t"></div></div></div>
    ${r?`<div class="piste ${r.s==="mal"?"hi":r.s==="doute"?"mid":"ok"}"><b style="color:${couleurV[r.s]}">${motV(r)}</b>${r.t?COLON+esc(avecFus(r.t,d.board)):""}</div>${d.board?`<button class="lien small" id="mRef">${T("Cette carte marche : garder {v} comme repère sain pour {b}",{v:esc(dire(v,m.u)),b:esc(d.board)})}</button>`:""}`:""}`+src;}
 function renderMes(){
@@ -211,20 +222,20 @@ function renderMes(){
   const entries=(current?current.raw:[]).map(decodeRecord),codes=entries.filter(e=>!isEmpty(e)).map(e=>e.code),a=diagnose(entries,{...d,mes});
   const o=mesOrdre(mes,d,a.rank,codes);let m=mesChoix&&o.tout.find(x=>x.id===mesChoix)||o.suite[0]||null;
   const faites=o.tout.filter(x=>!x.g&&mes[x.id]!==undefined);const der=mesDernier&&mes[mesDernier]!==undefined&&(!m||m.id!==mesDernier)?MES_BY[mesDernier]:null;
-  const saines=Object.entries(sainesDe()[d.board]||{}).filter(([k])=>MES_BY[k]);
+  const sa=sainesDe()[d.board]||{},saines=Object.entries(sa).filter(([k])=>MES_BY[k]);
   const pistes=mesPistes(mes,d.board),t0=a.rank[0]&&a.rank[0].z,sans=t0&&ZONE_STEPS[t0]&&!MES.some(x=>x.pour[t0]>=5)?t0:null;const ph=m&&typeof photoVue==="function"?photoVue(d.board,m.pt||[]):"";
   el.innerHTML=`<div class="mesg"><div>
    ${pistes.length?`<div class="card trouve"><div class="mut small">${T("Piste trouvée")}</div>${pistes.map(([n,t])=>`<div style="margin-top:6px"><b>${esc(n)}</b><br>${esc(t)}</div>`).join("")}</div>`:""}
-   ${der&&!(der.fin&&verdict(der,mes[der.id]).s==="mal")?(()=>{const r=verdict(der,mes[der.id]);return `<div class="piste ${r.s==="mal"?"hi":r.s==="doute"?"mid":"ok"}" style="margin-bottom:12px"><b>${esc(avecFus(der.n,d.board))}${COLON}${esc(dire(mes[der.id],der.u))}. <span style="color:${couleurV[r.s]}">${motV(r)}</span></b>${r.t?`<br>${esc(avecFus(r.t,d.board))}`:""}</div>`;})():""}
+   ${der&&!(der.fin&&verdict(der,mes[der.id],mes).s==="mal")?(()=>{const r=verdict(der,mes[der.id],mes);return `<div class="piste ${r.s==="mal"?"hi":r.s==="doute"?"mid":"ok"}" style="margin-bottom:12px"><b>${esc(nomMes(der,mes,d.board))}${COLON}${esc(dire(mes[der.id],der.u))}. <span style="color:${couleurV[r.s]}">${motV(r)}</span></b>${r.t?`<br>${esc(avecFus(r.t,d.board))}`:""}${der.puces?pucesHTML(mes):""}</div>`;})():""}
    ${sans?`<div class="card" style="border-left:4px solid ${ZONES[sans]}"><div class="mut small">${T("Zone en tête : {z}. Commence par ces contrôles",{z:T(sans)})}</div><ol style="margin:6px 0 0;padding-left:20px">${stepsFor(sans,d.board).slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}
    ${m?`<div class="card mnow"><div class="row"><span class="mut small">${mesChoix?T("Mesure choisie"):pistes.length?T("Ensuite, si besoin"):T("À mesurer maintenant")}</span><div class="spacer"></div>${mesChoix?`<button class="lien small" id="mAuto">${T("Revenir à l'ordre conseillé")}</button>`:`<button class="lien small" id="mSkip">${T("Passer cette mesure")}</button>`}</div>${carteMesure(m,mes,d)}</div>`:`<div class="msg info">${pistes.length?T("Répare d'abord ce point, puis remesure : les tensions suivantes en dépendent."):T("Toutes les mesures utiles sont faites. Regarde le classement des zones, puis les contrôles de l'Assistant.")}</div>`}
    <details class="card" ${store.get("gu_mesl",1)?"open":""} id="mListe"><summary><b>${T("Toutes les mesures")}</b> <span class="mut small">${T("{n} faite(s) sur {t}",{n:faites.length+["fus","hdmi"].filter(i=>mesFaite(MES_BY[i],mes)).length,t:o.tout.length})}</span></summary>
-    ${Object.keys(ETATS).map(st=>{const L=o.tout.filter(x=>x.st===st);return L.length?`<h3 class="mut small" style="margin:12px 0 4px">${esc(T(ETATS[st].l))}</h3>`+L.map(x=>{const v=mes[x.id],r=x.g||v===undefined?null:verdict(x,v);const etat=x.g?(mesFaite(x,mes)?`<span class="ok-t">${T("fait")}</span>`:""):r?`<b style="color:${couleurV[r.s]}">${esc(dire(v,x.u))}</b>`:"";return `<div class="ml ${m&&x.id===m.id?"act":""}"><button data-ml="${x.id}"><span>${esc(avecFus(x.n,d.board))}</span><span class="mut small">${esc(T(x.att))}</span></button><span class="mr">${etat}${r?` <button class="lien small" data-mx="${x.id}" title="${T("Effacer cette mesure")}" aria-label="${T("Effacer cette mesure")}">✕</button>`:""}</span></div>`;}).join(""):"";}).join("")}</details>
+    ${Object.keys(ETATS).map(st=>{const L=o.tout.filter(x=>x.st===st);return L.length?`<h3 class="mut small" style="margin:12px 0 4px">${esc(T(ETATS[st].l))}</h3>`+L.map(x=>{const v=mes[x.id],r=x.g||v===undefined?null:verdict(x,v,mes);const etat=x.g?(mesFaite(x,mes)?`<span class="ok-t">${T("fait")}</span>`:""):r?`<b style="color:${couleurV[r.s]}">${esc(dire(v,x.u))}</b>`:"";return `<div class="ml ${m&&x.id===m.id?"act":""}"><button data-ml="${x.id}"><span>${esc(avecFus(x.n,d.board))}</span><span class="mut small">${esc(T(selonPuces(x,mes).att))}</span></button><span class="mr">${etat}${r?` <button class="lien small" data-mx="${x.id}" title="${T("Effacer cette mesure")}" aria-label="${T("Effacer cette mesure")}">✕</button>`:""}</span></div>`;}).join(""):"";}).join("")}</details>
   </div><div>
    ${ph}
    <div class="card"><div class="mut small">${T("Zones suspectes")}</div>${a.rank.length?a.rank.slice(0,6).map(r=>`<div class="rank"><span class="nm">${tag(r.z)}</span><div class="bar"><div style="width:${r.p}%;background:${ZONES[r.z]||"#94a3b8"}"></div></div><span class="pct">${r.p}%</span></div><div class="why" style="margin-left:0">${esc(r.why.slice(0,4).join(" · "))}</div>`).join(""):`<p class="mut">${T("Donne le courant du banc, le symptôme ou une première mesure : le classement se remplit.")}</p>`}</div>
    <div class="row"><button class="btn" id="mSave">${current?T("Enregistré avec la lecture"):T("Enregistrer dans l'atelier")}</button><button class="btn" id="mRaz">${T("Effacer les mesures")}</button></div>
-   ${saines.length?`<div class="card" style="margin-top:14px"><b>${T("Tes valeurs saines")}</b> <span class="mut small">· ${esc(d.board)}</span>${saines.map(([k,v])=>`<div class="small">${esc(avecFus(MES_BY[k].n,d.board))}${COLON}${esc(dire(v,MES_BY[k].u))}</div>`).join("")}<button class="btn sm" id="mPart" style="margin-top:8px">${T("Les partager avec la communauté")}</button></div>`:""}
+   ${saines.length?`<div class="card" style="margin-top:14px"><b>${T("Tes valeurs saines")}</b> <span class="mut small">· ${esc(d.board)}</span>${saines.map(([k,v])=>`<div class="small">${esc(nomMes(MES_BY[k],sa,d.board))}${COLON}${esc(dire(v,MES_BY[k].u))}</div>`).join("")}<button class="btn sm" id="mPart" style="margin-top:8px">${T("Les partager avec la communauté")}</button></div>`:""}
    <p class="mut small">${T("Une révision de carte peut différer. Une valeur « à confirmer » demande une comparaison avec une carte saine avant de dessouder.")}</p>
   </div></div>`;
   if(ph)phCadrer(el);
@@ -233,16 +244,17 @@ function renderMes(){
   const poser=v=>{mesDernier=m.id;mesChoix=null;mesEcrire(m.id,v);const n=$("#mv");if(n)n.focus();};
   if($("#mOk")){$("#mOk").onclick=lire;$("#mv").onkeydown=e=>{if(e.key==="Enter")lire();};}
   if($("#mOL"))$("#mOL").onclick=()=>poser("OL");
-  if($("#mRef"))$("#mRef").onclick=()=>{const s=store.get("gu_saines",{});(s[d.board]=s[d.board]||{})[m.id]=mes[m.id];store.set("gu_saines",s);renderMes();};
-  if($("#mPart"))$("#mPart").onclick=()=>partager(`[${T("Valeurs saines")}] ${d.board}`,[T("Mesures sur une carte qui marche"),`${T("Carte")}${COLON}${d.board}`,"",...saines.map(([k,v])=>`- ${avecFus(MES_BY[k].n,d.board)}${COLON}${dire(v,MES_BY[k].u)}`),"",T("Multimètre utilisé")+COLON].join("\n"),"mesure");
+  if($("#mRef"))$("#mRef").onclick=()=>{const s=store.get("gu_saines",{});const b=s[d.board]=s[d.board]||{};b[m.id]=mes[m.id];if(m.puces){if(mes.gd)b.gd=mes.gd;else delete b.gd;}store.set("gu_saines",s);renderMes();};
+  if($("#mPart"))$("#mPart").onclick=()=>partager(`[${T("Valeurs saines")}] ${d.board}`,[T("Mesures sur une carte qui marche"),`${T("Carte")}${COLON}${d.board}`,"",...saines.map(([k,v])=>`- ${nomMes(MES_BY[k],sa,d.board)}${COLON}${dire(v,MES_BY[k].u)}`),"",T("Multimètre utilisé")+COLON].join("\n"),"mesure");
   if($("#mSkip"))$("#mSkip").onclick=()=>{mesPasse.add(m.id);renderMes();};if($("#mAuto"))$("#mAuto").onclick=()=>{mesChoix=null;renderMes();};
   $("#mListe").ontoggle=e=>store.set("gu_mesl",e.target.open?1:0);
   el.querySelectorAll("[data-ml]").forEach(b=>b.onclick=()=>{mesChoix=b.dataset.ml;renderMes();const c=$(".mnow");if(c)c.scrollIntoView({block:"nearest"});const i=$("#mv");if(i)i.focus();});
   el.querySelectorAll("[data-mx]").forEach(b=>b.onclick=()=>{mesPasse.delete(b.dataset.mx);mesEcrire(b.dataset.mx,null);});
+  el.querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{const i=$("#mv"),t=i?i.value:"";mesEcrire("gd",mes.gd===b.dataset.gd?null:b.dataset.gd);const n=$("#mv");if(n){if(t)n.value=t;if(m.puces)n.focus();}}); // la valeur en cours de frappe reste
   el.querySelectorAll("[data-fu]").forEach(b=>b.onclick=()=>{mesChoix="fus";mesDernier="fus";mesEcrire(b.dataset.fu,mes[b.dataset.fu]===b.dataset.e?null:b.dataset.e);});
   el.querySelectorAll("[data-hp]").forEach(i=>i.onchange=()=>{const p=i.dataset.hp,t=i.value.trim(),v=t?lireVal(t,"diode"):null;if(t&&v==null){i.classList.add("err");return;}mesChoix="hdmi";const suiv=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.hp;mesEcrire("H"+p,v);if(suiv){const n=$("#hp"+suiv);if(n){n.focus();n.select();}}});
   $("#mSave").onclick=()=>{if(current){$("#mSave").textContent=T("Enregistré ✓");return;}const s=newSession([],"mesures","mesures");s.mes=mesDe(mesLibres);if(saveSession(s)){current=s;lastTarget=null;mesNeuf=false;renderAssist();}};
-  $("#mRaz").onclick=async()=>{if(!Object.keys(mes).length||await confirmBox(T("Effacer les mesures ?"),`<p>${T("Les valeurs tapées pour cette console seront perdues. Les codes et la fiche restent.")}</p>`,T("Effacer"))){mesOublie();if(current){current.mes={};updateSession(current);}else{mesLibres={};mesNeuf=false;}montreCourant();majTout();}};
+  $("#mRaz").onclick=async()=>{if(mesVide(mes)||await confirmBox(T("Effacer les mesures ?"),`<p>${T("Les valeurs tapées pour cette console seront perdues. Les codes et la fiche restent.")}</p>`,T("Effacer"))){mesOublie();if(current){current.mes={};updateSession(current);}else{mesLibres={};mesNeuf=false;}montreCourant();majTout();}};
 }
 /* Courant du banc, tapé en chiffres : la fiche se règle et les deux valeurs sont gardées quand on quitte la case */
 const mALu=i=>{const t=$(i).value.trim().replace(",","."),v=parseFloat(t);return t&&isFinite(v)&&v>=0?Math.min(v,20000):null;};
@@ -255,11 +267,11 @@ async function poseCourant(){const a=mALu("#cA"),b=mALu("#cB"),k=a==null?"":pali
 /* Recherche par composant dans la Base : fusibles et points de mesure */
 function compTrouve(q){if(q.length<2)return [];const L=[];const norm=x=>x.toUpperCase();
   for(const f in FUS_Z)if(f.startsWith(q)||(q.length>3&&norm(T(FUSE_ROLE[f]||"")).includes(q)))L.push(["f",f,T(FUSE_ROLE[f]||"rôle non documenté")]);
-  for(const m of MES){const ou=typeof m.ou==="string"?[m.ou]:Object.values(m.ou);if(norm([m.n,...ou,...(m.pt||[])].map(x=>T(x)).join(" ")).includes(q))L.push(["m",m.id,avecFus(m.n)]);}return L;}
+  for(const m of MES){const ou=typeof m.ou==="string"?[m.ou]:Object.values(m.ou);if(norm([m.n,...ou,...(m.pt||[]),...Object.keys(m.puces||{})].map(x=>T(x)).join(" ")).includes(q))L.push(["m",m.id,avecFus(m.n)]);}return L;}
 function ficheFusible(f){const L=Object.entries(BOARDS).filter(([,b])=>b.f[f]);return `<div class="card"><h3 style="margin-top:0">${f}</h3><p>${esc(T(FUSE_ROLE[f]||"rôle non documenté"))}</p><table><thead><tr><th>${T("Carte")}</th><th>${T("Calibre")}</th></tr></thead><tbody>${L.map(([k,b])=>`<tr><td>${k}</td><td>${calibre(b.f[f])}</td></tr>`).join("")||`<tr><td colspan="2" class="mut">${T("Calibre non publié : lire le marquage de la carte.")}</td></tr>`}</tbody></table>
   <p class="small">${T("Ouvert, il fait penser à")}${COLON}${Object.keys(FUS_Z[f]).map(tag).join(" ")}</p><p class="mut small">${T("Calibres d'après une liste partagée sur Badcaps, donnée comme non garantie à 100 %. Un fusible peut sonner bon et lâcher en charge.")}</p></div>`;}
 const mesTexte=s=>{const mes=mesDe(s.mes),L=[];if(mes.cA!==undefined)L.push(`- ${T("Courant au banc")}${COLON}${mes.cB===undefined||mes.cB===mes.cA?mes.cA+" mA":T("{a} mA au branchement, puis {b} mA",{a:mes.cA,b:mes.cB})}`);
-  for(const m of MES)if(!m.g&&mes[m.id]!==undefined){const v=verdict(m,mes[m.id]);L.push(`- ${avecFus(m.n,s.board)}${COLON}${dire(mes[m.id],m.u)} (${motV(v).toLowerCase()})`);}
+  for(const m of MES)if(!m.g&&mes[m.id]!==undefined){const v=verdict(m,mes[m.id],mes);L.push(`- ${nomMes(m,mes,s.board)}${COLON}${dire(mes[m.id],m.u)} (${motV(v).toLowerCase()})`);}
   const f=Object.keys(mes).filter(k=>/^F\d/.test(k));if(f.length)L.push(`- ${T("Fusibles")}${COLON}${f.map(k=>k+" "+T(mes[k])).join(", ")}`);
   const h=Object.keys(mes).filter(k=>/^H\d/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1));if(h.length)L.push(`- ${T("Port HDMI")}${COLON}${h.map(k=>k.slice(1)+"="+dire(mes[k],"diode")).join(", ")}`);return L;};
 function initMes(){["#cA","#cB"].forEach(i=>{$(i).oninput=renderCourant;$(i).onchange=poseCourant;});

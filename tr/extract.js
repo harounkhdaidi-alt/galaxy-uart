@@ -25,7 +25,7 @@ add("Code inconnu de la base");add("Noter le code avec la révision de carte et 
 Object.values(X.FUSE_ROLE).forEach(add);Object.values(X.ETATS).forEach(e=>add(e.l));Object.values(X.MSRC).forEach(s=>add(s[0]));Object.values(X.HD_NOM).forEach(add);X.PH_PTS.forEach(add);Object.values(X.PH_FACES).forEach(add);
 ["bon","ouvert","masse","Bon","Mauvais","À comparer"].forEach(add);
 const VAL=["OL",0,.01,.03,.1,.2,.3,.4,.5,.6,.7,.75,.8,.85,.9,1,1.1,1.2,1.3,1.7,1.9,2.2,2.5,3,3.2,3.5,4,4.7,5,5.6,8,11,12,14,30,60,200,2e3,1e5];
-X.MES.forEach(m=>{add(m.n);(typeof m.ou==='string'?[m.ou]:Object.values(m.ou)).forEach(add);add(m.att);add(m.ok);if(m.autre)add(m.autre[2]);
+X.MES.forEach(m=>{add(m.n);(typeof m.ou==='string'?[m.ou]:Object.values(m.ou)).forEach(add);add(m.ok);if(m.autre)add(m.autre[2]);[m,...Object.values(m.puces||{})].forEach(p=>{add(p.att);if(p.entre)add(p.entre[1]);add(p.trop);});
   [m.bas,m.haut].forEach(b=>{if(b)(typeof b[0]==='string'?[b[0]]:Object.values(b[0])).forEach(add);});
   if(!m.g)VAL.forEach(v=>{const r=X.verdict(m,v);if(typeof r.t==='string')add(r.t);add(r.mot);});});
 for(let p=1;p<20;p++)VAL.forEach(v=>[{},{H1:.8,H3:.8,H4:.8,H6:.8,H7:.8,H9:.8,H10:.8,H12:.8,H15:.65,H16:.65}].forEach(mes=>add(X.hdVerdict(p,v,mes).t)));

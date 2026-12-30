@@ -838,5 +838,50 @@
 "VCORE to ground: always very low, compare with a good board of the same model.",
 "VCORE ao terra: sempre muito baixo, compare com uma placa boa do mesmo modelo.",
 "VCORE a masa: siempre muy bajo, compáralo con una placa sana del mismo modelo."
+],
+"1080": [
+"GDDR6 chip brand",
+"Marca dos chips GDDR6",
+"Marca de los chips GDDR6"
+],
+"1081": [
+"Read the marking on a chip: K4Z… = Samsung, D9… = Micron, H56… = SK Hynix.",
+"Leia a marcação de um chip: K4Z… = Samsung, D9… = Micron, H56… = SK Hynix.",
+"Lee el marcado de un chip: K4Z… = Samsung, D9… = Micron, H56… = SK Hynix."
+],
+"1082": [
+"Calvin, TronicsFix",
+"Calvin, TronicsFix",
+"Calvin, TronicsFix"
+],
+"1083": [
+"Samsung: 35 to 40 Ω · Micron, SK Hynix: 180 to 190 Ω",
+"Samsung: 35 a 40 Ω · Micron, SK Hynix: 180 a 190 Ω",
+"Samsung: 35 a 40 Ω · Micron, SK Hynix: 180 a 190 Ω"
+],
+"1084": [
+"Good with Samsung chips, too low with Micron or SK Hynix: choose the chip brand.",
+"Bom com chips Samsung, baixo demais com Micron ou SK Hynix: escolha a marca dos chips.",
+"Bien con chips Samsung, demasiado bajo con Micron o SK Hynix: elige la marca de los chips."
+],
+"1085": [
+"35 to 40 Ω",
+"35 a 40 Ω",
+"35 a 40 Ω"
+],
+"1086": [
+"Too high for Samsung chips: Micron and SK Hynix read 180 to 190 Ω. Check the brand.",
+"Alto demais para chips Samsung: Micron e SK Hynix dão 180 a 190 Ω. Confira a marca.",
+"Demasiado alto para chips Samsung: Micron y SK Hynix dan 180 a 190 Ω. Comprueba la marca."
+],
+"1087": [
+"180 to 190 Ω",
+"180 a 190 Ω",
+"180 a 190 Ω"
+],
+"1088": [
+"Too low for Micron or SK Hynix chips: a partial short is possible. Check the brand, then compare with a good board of the same model.",
+"Baixo demais para chips Micron ou SK Hynix: pode haver um curto parcial. Confira a marca e depois compare com uma placa boa do mesmo modelo.",
+"Demasiado bajo para chips Micron o SK Hynix: puede haber un corto parcial. Comprueba la marca y luego compáralo con una placa sana del mismo modelo."
 ]
 }

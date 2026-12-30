@@ -17,7 +17,7 @@ function load(lang) {
     "const store={get:(k,d)=>d,set:()=>true},atelierFor=()=>[],esc=s=>String(s);",
     part("/* ===== Protocole ===== */", "/* ===== Liaison série"), part("/* ===== Décodage ===== */", "/* ===== Lecture ===== */"),
     part("/* ===== Diagnostic croisé ===== */", "function assistHTML("),
-    "this.X={T,I18N,LANG,CODES,DB_EN,DB_VERSION,FAMILIES,ZONES,BOARDS,CONSO,SYMPTOMS,ZONE_STEPS,SEQ,SEQ_EN,lookupCode,MES,MES_BY,MSRC,FUS_Z,PH_PTS,verdict,hdVerdict,lireVal,dire,palierDe,selonCarte,avecFus,mesDe,mesPistes,mesOrdre,checksum,withCs,splitCs,decodeRecord,codeDe,isEmpty,incidents,diagnose};"].join("\n"), ctx);
+    "this.X={T,I18N,LANG,CODES,DB_EN,DB_VERSION,FAMILIES,ZONES,BOARDS,CONSO,SYMPTOMS,ZONE_STEPS,SEQ,SEQ_EN,lookupCode,MES,MES_BY,MSRC,FUS_Z,PH_PTS,verdict,hdVerdict,lireVal,dire,palierDe,selonCarte,avecFus,mesDe,nomMes,mesPistes,mesOrdre,checksum,withCs,splitCs,decodeRecord,codeDe,isEmpty,incidents,diagnose};"].join("\n"), ctx);
   return ctx.X;
 }
 const X = load("fr");
@@ -59,6 +59,13 @@ for (const m of X.MES) {
 eq(X.verdict(X.MES_BY.v33, 2.6).mot, "Trop bas", "tension tirée vers le bas"); eq(X.verdict(X.MES_BY.v33, 3.05).s, "doute", "tension un peu basse");
 eq([1, 2, 14, 18, 19].map(p => X.hdVerdict(p, { 1: .81, 2: 0, 14: "OL", 18: .53, 19: .66 }[p], {}).s), Array(5).fill("bon"), "port HDMI sain"); eq([[1, .3], [2, "OL"], [19, "OL"], [4, 0]].map(([p, v]) => X.hdVerdict(p, v, {}).s), Array(4).fill("mal"), "port HDMI en défaut");
 eq(X.mesDe({ v5: 5, F7001: "ouvert", H4: .8, H20: 1, cA: 35, x: "<b>", v33: "<img>", F1: "bon", v18: -1 }), { v5: 5, F7001: "ouvert", H4: .8, cA: 35 }, "mesures nettoyées");
+
+/* GDDR6 chip brand: the healthy value of the 1.35 V rail to ground depends on it */
+const r135 = X.MES_BY.r135, G = [3, 12, 38, 99, 185, "OL"], vg = gd => G.map(v => X.verdict(r135, v, { r135: v, gd }).s);
+eq(vg(), ["mal", "doute", "doute", "doute", "bon", "doute"], "1,35 V sans marque"); ok(/choisis la marque/.test(X.verdict(r135, 38, {}).t), "la marque est demandée");
+eq(vg("Samsung"), ["mal", "doute", "bon", "bon", "doute", "doute"], "1,35 V avec Samsung"); for (const b of ["Micron", "SK Hynix"]) eq(vg(b), ["mal", "doute", "doute", "doute", "bon", "doute"], "1,35 V avec " + b);
+eq(vg("<b>"), vg(), "marque inconnue ignorée"); eq(vg("constructor"), vg(), "marque inconnue ignorée");
+eq([X.mesDe({ r135: 40, gd: "Micron" }), X.mesDe({ r135: 40, gd: "<img>" })], [{ r135: 40, gd: "Micron" }, { r135: 40 }], "marque nettoyée"); ok(/\(SK Hynix\)/.test(X.mesPistes({ r135: 3, gd: "SK Hynix" }, "EDM-010")[0][0]), "marque dans la piste"); ok(!/\(/.test(X.nomMes(X.MES_BY.v135, { gd: "Micron" }, "EDM-010")), "marque réservée au 1,35 V à la masse");
 
 /* 4. Translations: every text, in the three other languages */
 const before = read("tr/strings.json"), out = execFileSync(process.execPath, [path.join(root, "tr/extract.js")], { encoding: "utf8" });
