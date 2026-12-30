@@ -56,6 +56,10 @@ These members posted the repairs behind some of our codes and check steps. Each 
 | 80C00136: broken line to the Wi-Fi module | EDM-010 | **gentleginger** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-edm-010-standby-270ma-for-20s-then-drops-to-2ma/17524) |
 | 80C00136: dead Wi-Fi module | EDM-051 | **Eemil** | [GBAtemp](https://gbatemp.net/threads/ps5-slim-cfi-2116-wifi-module.686543/) |
 | 80D004FD: ripped pad under the Wi-Fi module | EDM-040 | **stetofix** | [GBAtemp](https://gbatemp.net/threads/ps5-slim-edm-040-error-80d004fd.681262/) |
+| 808B0027 + 80C00136: Wi-Fi module replaced | EDM-020 | **mrdobby** | [TronicsFix](https://www.tronicsfixforum.com/t/ps5-uart-error-code/12986) |
+| C00C0002 + 80810001, three beeps: log cleared | EDM-010 | **SuperAman** | [Badcaps](https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3719995-ps5-edm-010-3-beeps) |
+| 80871055: SSD controller reflowed, then software reinstalled | not stated | **cene** | [GBAtemp](https://gbatemp.net/threads/ps5-slim-edm-040-error-80871055-0-170a-amp-draw-ssd-controller-replaced.683254/) |
+| No power: missing 1 µF capacitor near F7001 (TPS53219A bootstrap) | EDM-030 | **Repairman** | [TronicsFix](https://www.tronicsfixforum.com/t/edm-030-dead-no-beep-no-light/17148) |
 | SU-101265-5: update always stopping at the same percentage | EDM-030 | see the thread | [Badcaps](https://www.badcaps.net/forum/troubleshooting-hardware-devices-and-electronics-theory/troubleshooting-game-consoles-other-weird-devices/3911927-ps5-stuck-in-safe-mode-su-101265-5-while-preparing-to-update-system-software) |
 
 Thank you also to **jkyoho** and **stetofix** (GBAtemp) and **Calvin** (TronicsFix), who answer in many of these threads.

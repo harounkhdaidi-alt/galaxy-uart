@@ -20,7 +20,7 @@
 
 ---
 
-## ✅ VERSION 4.3, GRATUITE ET OPEN SOURCE
+## ✅ VERSION 4.3.1, GRATUITE ET OPEN SOURCE
 
 **Galaxy UART Pro** lit le journal d'erreurs de la PS5 par l'UART, puis te guide mesure après mesure jusqu'à la panne.
 
@@ -117,7 +117,7 @@ Pour ceux qui démarrent dans la PS5, tout ce qu'on a préparé tient dans un se
 ## 🚀 DÉMARRER
 
 * **Dans le navigateur (recommandé)** : ouvre la [version en ligne](https://harounkhdaidi-alt.github.io/galaxy-uart/) dans Chrome ou Edge, sur un ordinateur. Rien à installer. Sur un téléphone, sers-t'en pour les mesures et les photos, et lis l'UART depuis un ordinateur.
-* **Programme Windows (facultatif)** : télécharge `GalaxyUART-4.3-Windows.zip` dans les [Releases](../../releases/latest), décompresse-le et double-clique sur `GalaxyUART.exe`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires*, puis sur *Exécuter quand même* : le programme n'est pas signé.
+* **Programme Windows (facultatif)** : télécharge `GalaxyUART-4.3.1-Windows.zip` dans les [Releases](../../releases/latest), décompresse-le et double-clique sur `GalaxyUART.exe`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires*, puis sur *Exécuter quand même* : le programme n'est pas signé.
 * **Mac et Linux** : télécharge `index.html` et ouvre-le dans Chrome ou Edge.
 * **Documentation en français** : `Pack-PS5-Galaxy-Academy-FR.zip` dans les [Releases](../../releases/latest), avec le guide de diagnostic, la liste des codes et une fiche d'atelier à imprimer.
 

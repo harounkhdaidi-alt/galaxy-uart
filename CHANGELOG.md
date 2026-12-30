@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.3.1 — 2026-12-30
+
+Database release, built on the public 4.3. The program itself, the measurements, the UART reader and the NOR tab are unchanged (157 codes). It also brings the additions of 4.2.3, which was prepared but never published.
+
+- **80871055:** a repaired case (board not stated): reflowing the SSD controller, then reinstalling the system software, was enough. New first check step. A second console (EDM-030) with the same code is still not fixed after two SSD controllers, a memory chip and a reflow of every NAND.
+- **Power check step:** low 5 V standby and a new TPS53219A without effect: look on the back of the board, near F7001, for a missing 1 µF capacitor that makes the TPS53219A bootstrap voltage drop (EDM-030, one repaired case).
+- **Memory check step:** the healthy resistance to ground of the GDDR6 rail depends on the chip brand: about 35 to 40 Ω with Samsung, about 180 to 190 Ω with Micron or SK Hynix (one source).
+- From 4.2.3: **808B0027** new check step and repaired case (with 80C00136, good voltages on F7002: the Wi-Fi module itself, EDM-020); **80C00136** the same repair; **C00C0002** one EDM-010 case (three beeps, with 80810001) where clearing the log was enough, cause not found.
+- Credits: four more members who shared their repairs.
+- Translations: the new texts in English, Português (Brasil) and Español.
+
 ## 4.3 — 2026-12-29
 
 From the bench current to the fault. The code database (157 codes), the UART reader and the NOR tab are the same as in 4.2.2. Tried with the simulator and a fake PS5 on an imitated serial port, not yet on a real PS5.
