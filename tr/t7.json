@@ -168,5 +168,15 @@
 "Unknown error (8093 family), logged in standby",
 "Erro desconhecido (família 8093), registrado em standby",
 "Error desconocido (familia 8093), registrado en reposo"
+],
+"1078": [
+"Low 5 V standby and TPS53219A replaced without effect: look on the back of the board, near F7001, for a missing small 1 µF capacitor; without it the TPS53219A bootstrap voltage drops (EDM-030, one repaired case).",
+"5 V de standby baixo e TPS53219A trocado sem efeito: olhe no verso da placa, perto do F7001, se falta um pequeno capacitor de 1 µF; sem ele a tensão de bootstrap do TPS53219A cai (EDM-030, um caso reparado).",
+"5 V de reposo bajo y TPS53219A cambiado sin efecto: mira en la cara trasera de la placa, cerca de F7001, si falta un pequeño condensador de 1 µF; sin él cae la tensión de bootstrap del TPS53219A (EDM-030, un caso reparado)."
+],
+"1079": [
+"Healthy reading of this rail to ground, on the GDDR6 supply inductor: about 35 to 40 Ω with Samsung chips, about 180 to 190 Ω with Micron or SK Hynix (one source). Note the chip brand before comparing.",
+"Valor saudável deste rail ao terra, no indutor da alimentação das GDDR6: cerca de 35 a 40 Ω com chips Samsung, cerca de 180 a 190 Ω com Micron ou SK Hynix (uma fonte). Anote a marca dos chips antes de comparar.",
+"Valor sano de este rail a masa, en la bobina de la alimentación de las GDDR6: unos 35 a 40 Ω con chips Samsung, unos 180 a 190 Ω con Micron o SK Hynix (una fuente). Anota la marca de los chips antes de comparar."
 ]
 }
