@@ -1,6 +1,6 @@
 {
- "version": "4.2.2 · 2026-12-23",
- "updated": "2026-12-23",
+ "version": "4.3.1 · 2026-12-30",
+ "updated": "2026-12-30",
  "codes": {
   "80000001": {
    "t": "Capteur thermique inaccessible, ou erreur d'initialisation de l'APU",
@@ -512,11 +512,12 @@
    "g": 3,
    "k": "c",
    "v": [
+    "Reflow du contrôleur SSD, puis réinstallation du logiciel (un cas réparé, carte non précisée).",
     "Billes sous les NAND : reflow ou reballing.",
     "Rails du PMIC du SSD.",
     "Réseaux de résistances et filtrage sur les lignes NAND."
    ],
-   "cas": "EDM-040 à 170 mA puis figée : changer le contrôleur SSD n'a rien fait, donc NAND ou liaisons."
+   "cas": "EDM-040 à 170 mA puis figée : changer le contrôleur SSD n'a rien fait, donc NAND ou liaisons. Carte non précisée : reflow du contrôleur SSD, puis réinstallation du logiciel, réparée. EDM-030 avec le même code : contrôleur SSD changé deux fois, une puce mémoire changée et toutes les NAND refusionnées, sans effet (non résolu)."
   },
   "80871060": {
    "t": "Contrôleur SSD : échec d'entraînement (Slim)",
@@ -805,9 +806,11 @@
    "v": [
     "F7002 et tout ce qui est en aval.",
     "Condensateurs de la branche 5 V.",
-    "Aucun court et code seulement pendant une réinstallation : mesurer le 3,3 V et le 5 V à ce moment-là (à confirmer)."
+    "Aucun court et code seulement pendant une réinstallation : mesurer le 3,3 V et le 5 V à ce moment-là (à confirmer).",
+    "Avec 80C00136, tensions de F7002 bonnes et aucun condensateur en court sous le module : penser au module Wi-Fi lui-même (un cas réparé en le remplaçant)."
    ],
-   "n": "Un bip, aucune LED."
+   "n": "Un bip, aucune LED.",
+   "cas": "EDM-020 avec 80810001 et 80C00136 : tensions présentes sur F7002, aucun condensateur en court sous le module ; module Wi-Fi remplacé, réparée."
   },
   "808B0098": {
    "t": "DDR4 du SSD : communication",
@@ -1178,7 +1181,7 @@
     "Apparaît aussi quand le module est retiré.",
     "3,3 V présent et lignes bonnes : remplacer le module Wi-Fi par la même référence."
    ],
-   "cas": "Accompagne 80810001 quand le 3,3 V du Wi-Fi est en court. EDM-010 avec 80810001, séquence 217C, 270 mA pendant 20 s puis 2 mA : ligne coupée par la corrosion, pontée, réparée. EDM-051 avec 80810001, un bip : module J20H104 V1.5 mort, remplacé par un V1.0, réparée."
+   "cas": "Accompagne 80810001 quand le 3,3 V du Wi-Fi est en court. EDM-010 avec 80810001, séquence 217C, 270 mA pendant 20 s puis 2 mA : ligne coupée par la corrosion, pontée, réparée. EDM-051 avec 80810001, un bip : module J20H104 V1.5 mort, remplacé par un V1.0, réparée. EDM-020 avec 80810001 et 808B0027, tensions de F7002 bonnes : module Wi-Fi remplacé, réparée."
   },
   "80C00137": {
    "t": "Bluetooth : erreur diverse",
@@ -1367,7 +1370,7 @@
     "MOSFET 6414A côté A, sous l'inscription Sony Interactive Entertainment Inc.",
     "VCORE absent et rail très bas à la masse : penser à l'APU."
    ],
-   "cas": "BLOD 1 s : 6414A bons, VCORE à 0,3 Ω de la masse, APU mort. Vu aussi sur EDM-041 avec 80810001."
+   "cas": "BLOD 1 s : 6414A bons, VCORE à 0,3 Ω de la masse, APU mort. Vu aussi sur EDM-041 avec 80810001. EDM-010, trois bips au branchement et aucune lumière, avec 80810001 : journal effacé, la console est repartie (lumière blanche, plus de bip ni de code) ; cause non trouvée (un cas)."
   },
   "C00C0203": {
    "t": "Accès au contrôleur VRM, 2e tentative",
@@ -1959,11 +1962,12 @@
   "80871055": {
    "t": "I/O between SSD controller and NAND",
    "v": [
+    "Reflow the SSD controller, then reinstall the system software (one repaired case, board not stated).",
     "Balls under the NAND: reflow or reballing.",
     "SSD PMIC rails.",
     "Resistor networks and filtering on the NAND lines."
    ],
-   "cas": "EDM-040 at 170 mA then frozen: replacing the SSD controller changed nothing, so NAND or links."
+   "cas": "EDM-040 at 170 mA then frozen: replacing the SSD controller changed nothing, so NAND or links. Board not stated: SSD controller reflowed, then system software reinstalled, fixed. EDM-030 with the same code: SSD controller replaced twice, one memory chip replaced and every NAND reflowed, no effect (not solved)."
   },
   "80871060": {
    "t": "SSD controller: training failure (Slim)",
@@ -2165,9 +2169,11 @@
    "v": [
     "F7002 and everything downstream.",
     "Capacitors on the 5 V branch.",
-    "No short and the code only appears during a reinstall: measure 3.3 V and 5 V at that moment (unconfirmed)."
+    "No short and the code only appears during a reinstall: measure 3.3 V and 5 V at that moment (unconfirmed).",
+    "With 80C00136, good voltages on F7002 and no shorted capacitor under the module: suspect the Wi-Fi module itself (one case fixed by replacing it)."
    ],
-   "n": "One beep, no LED."
+   "n": "One beep, no LED.",
+   "cas": "EDM-020 with 80810001 and 80C00136: voltages present on F7002, no shorted capacitor under the module; Wi-Fi module replaced, fixed."
   },
   "808B0098": {
    "t": "SSD DDR4: communication",
@@ -2421,7 +2427,7 @@
     "Also appears when the module is removed.",
     "3.3 V present and lines good: replace the Wi-Fi module with the same reference."
    ],
-   "cas": "Comes with 80810001 when the Wi-Fi 3.3 V is shorted. EDM-010 with 80810001, sequence 217C, 270 mA for 20 s then 2 mA: line broken by corrosion, bridged, fixed. EDM-051 with 80810001, one beep: dead J20H104 V1.5 module, replaced with a V1.0, fixed."
+   "cas": "Comes with 80810001 when the Wi-Fi 3.3 V is shorted. EDM-010 with 80810001, sequence 217C, 270 mA for 20 s then 2 mA: line broken by corrosion, bridged, fixed. EDM-051 with 80810001, one beep: dead J20H104 V1.5 module, replaced with a V1.0, fixed. EDM-020 with 80810001 and 808B0027, good voltages on F7002: Wi-Fi module replaced, fixed."
   },
   "80C00137": {
    "t": "Bluetooth: miscellaneous error",
@@ -2553,7 +2559,7 @@
     "6414A MOSFETs on side A, under the Sony Interactive Entertainment Inc. print.",
     "VCORE missing and rail very low to ground: think APU."
    ],
-   "cas": "1 s BLOD: 6414A good, VCORE at 0.3 Ω to ground, dead APU. Also seen on EDM-041 with 80810001."
+   "cas": "1 s BLOD: 6414A good, VCORE at 0.3 Ω to ground, dead APU. Also seen on EDM-041 with 80810001. EDM-010, three beeps on plug-in and no light, with 80810001: log cleared, the console started again (white light, no more beeps or codes); cause not found (one case)."
   },
   "C00C0203": {
    "t": "VRM controller access, attempt 2",
