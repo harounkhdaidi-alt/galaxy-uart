@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.3.2 — 2026-12-30
+
+Measurements release, built on 4.3.1. The code database (157 codes), the UART reader and the NOR tab are unchanged.
+
+- **GDDR6 chip brand.** The healthy resistance to ground of the 1.35 V memory rail depends on the chips: about 35 to 40 Ω with Samsung, about 180 to 190 Ω with Micron or SK Hynix (one source). In *Measurements*, choose Samsung, Micron or SK Hynix: the expected value and the verdict follow. A line tells how to recognise the chips by their marking (K4Z…, D9…, H56…).
+- **Corrected:** this measurement accepted any reading above 20 Ω, whatever the chips, so 40 Ω on a Micron or SK Hynix board could hide a partial short. It is now reported as too low for these chips. When no brand is chosen and the reading is between 20 and 100 Ω, the tool asks for the brand instead of calling the value good.
+- The brand is written next to the value in your reports, and it is kept and shared with your healthy values. A healthy value taken with another brand is no longer compared.
+- An open reading (`OL`) on this rail asks you to check the point and the probes.
+- Credits: Calvin (TronicsFix), for the values and the Micron marking.
+- Translations: the new texts in English, Português (Brasil) and Español.
+
 ## 4.3.1 — 2026-12-30
 
 Database release, built on the public 4.3. The program itself, the measurements, the UART reader and the NOR tab are unchanged (157 codes). It also brings the additions of 4.2.3, which was prepared but never published.
